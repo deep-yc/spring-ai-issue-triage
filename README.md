@@ -61,7 +61,31 @@ flowchart TB
 
 ## Java 服务
 
-### 运行
+### 一键启动
+
+```bash
+# Windows：双击 start.bat，或者在终端里
+.\start.bat
+
+# Linux / macOS
+./start.sh
+```
+
+脚本自动完成：**检查 JDK → 加载 `.env` → 需要时 Maven 打包 → 启动服务**。
+
+| 命令 | 作用 |
+| --- | --- |
+| `start.bat` / `./start.sh` | 起服务（`:8080`） |
+| `start.bat -Eval` / `./start.sh --eval` | 跑离线评测（146 条） |
+| `start.bat -Eval -Limit 5` / `./start.sh --eval 5` | 只评测前 5 条 |
+| `start.bat -Rebuild` / `./start.sh --rebuild` | 强制重新打包 |
+| `start.bat -SkipBuild` / `./start.sh --skip-build` | 跳过打包，直接跑现有 jar |
+
+> Windows 上直接执行 `.ps1` 可能被执行策略拦住，用 `start.bat` 即可——它会带 `-ExecutionPolicy Bypass`。
+>
+> **两个脚本都是纯 ASCII**：Windows PowerShell 5.1 在没有 UTF-8 BOM 时按 GBK 解码 `.ps1`，中文会导致解析失败。
+
+### 手动运行
 
 ```bash
 cd service

@@ -30,7 +30,7 @@ public class LlmClient {
 
     public String chat(List<Map<String, String>> messages) {
         if (props.apiKey() == null || props.apiKey().isBlank()) {
-            throw new IllegalStateException("缺少 API key：设置环境变量 TRIAGE_LLM_API_KEY");
+            throw new IllegalStateException("Missing API key: set TRIAGE_LLM_API_KEY");
         }
         Map<String, Object> body = Map.of(
                 "model", props.model(),
@@ -55,18 +55,18 @@ public class LlmClient {
                 sleep(500L * (attempt + 1));
             }
         }
-        throw new IllegalStateException("LLM 调用失败: "
+        throw new IllegalStateException("LLM call failed: "
                 + (last == null ? "unknown" : last.getMessage()), last);
     }
 
     @SuppressWarnings("unchecked")
     private String extractContent(Map<?, ?> resp) {
         if (resp == null) {
-            throw new IllegalStateException("空响应");
+            throw new IllegalStateException("Empty response");
         }
         List<Map<String, Object>> choices = (List<Map<String, Object>>) resp.get("choices");
         if (choices == null || choices.isEmpty()) {
-            throw new IllegalStateException("响应里没有 choices");
+            throw new IllegalStateException("No choices in response");
         }
         Map<String, Object> message = (Map<String, Object>) choices.get(0).get("message");
         return String.valueOf(message.get("content"));

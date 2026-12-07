@@ -28,8 +28,8 @@ public class IssueStore {
 
     private List<Issue> load(Path path, ObjectMapper mapper) throws IOException {
         if (!Files.exists(path)) {
-            throw new IllegalStateException("数据文件不存在: " + path.toAbsolutePath()
-                    + "（先跑 python tools/fetch_issues.py）");
+            throw new IllegalStateException("Data file not found: " + path.toAbsolutePath()
+                    + "  (run: python scripts/fetch_issues.py --repo spring-projects/spring-ai --out data/issues.jsonl)");
         }
         List<Issue> out = new ArrayList<>();
         for (String line : Files.readAllLines(path, StandardCharsets.UTF_8)) {

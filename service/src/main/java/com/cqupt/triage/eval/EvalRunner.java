@@ -59,7 +59,7 @@ public class EvalRunner implements ApplicationRunner {
             items = items.subList(0, limit);
         }
 
-        System.out.printf("[eval] 样本 %d 条，开始调用服务%n", items.size());
+        System.out.printf("[eval] %d items, calling the service%n", items.size());
 
         List<String> gold = new ArrayList<>();
         List<String> pred = new ArrayList<>();
@@ -79,13 +79,13 @@ public class EvalRunner implements ApplicationRunner {
         double seconds = (System.nanoTime() - start) / 1e9;
 
         System.out.println();
-        System.out.println("================ Java 评测结果 ================");
-        System.out.printf("样本: %d   耗时: %.1fs   %.2f s/条%n", rep.n(), seconds,
+        System.out.println("================ Java evaluation ================");
+        System.out.printf("items: %d   elapsed: %.1fs   %.2f s/item%n", rep.n(), seconds,
                 rep.n() == 0 ? 0 : seconds / rep.n());
         System.out.printf("accuracy = %.4f%n", rep.accuracy());
         System.out.printf("macro-F1 = %.4f%n", rep.macroF1());
         System.out.println();
-        System.out.printf("%-16s %8s %10s %10s %10s%n", "类别", "support", "precision", "recall", "F1");
+        System.out.printf("%-16s %8s %10s %10s %10s%n", "label", "support", "precision", "recall", "F1");
         for (Metrics.ClassMetrics c : rep.perClass()) {
             System.out.printf("%-16s %8d %10.3f %10.3f %10.3f%n",
                     c.label(), c.support(), c.precision(), c.recall(), c.f1());
@@ -111,7 +111,7 @@ public class EvalRunner implements ApplicationRunner {
         Path dest = Path.of("../reports/java_eval.json");
         Files.createDirectories(dest.getParent());
         mapper.writerWithDefaultPrettyPrinter().writeValue(dest.toFile(), out);
-        System.out.println("结果已写入 " + dest.toAbsolutePath());
+        System.out.println("written to " + dest.toAbsolutePath());
 
         // 逐条预测，用于和 Python 侧 diff —— 只有能逐条对比，才谈得上「可复现」
         Path predFile = Path.of("../reports/java_pred.jsonl");
@@ -125,14 +125,14 @@ public class EvalRunner implements ApplicationRunner {
                 w.write("\n");
             }
         }
-        System.out.println("逐条预测已写入 " + predFile.toAbsolutePath());
+        System.out.println("per-item predictions written to " + predFile.toAbsolutePath());
 
         System.exit(0);
     }
 
     private List<EvalItem> load(Path path) throws Exception {
         if (!Files.exists(path)) {
-            throw new IllegalStateException("评测集不存在: " + path.toAbsolutePath());
+            throw new IllegalStateException("Eval set not found: " + path.toAbsolutePath());
         }
         List<EvalItem> out = new ArrayList<>();
         for (String line : Files.readAllLines(path, StandardCharsets.UTF_8)) {
