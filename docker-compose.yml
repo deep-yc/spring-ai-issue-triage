@@ -1,0 +1,27 @@
+# 用法：
+#   docker compose up --build
+#   然后打开 http://localhost:8080/swagger-ui.html
+#
+# 前置条件：
+#   1. data/ 下要有 issues.jsonl 和 fewshot_v1.jsonl（见 data/README.md）
+#   2. 仓库根目录有 .env，里面至少要有 DEEPSEEK_API_KEY
+#      （compose 会自动读 .env 做变量替换，不会把文件本身传进容器）
+
+services:
+  triage:
+    build:
+      context: ./service
+    image: spring-ai-issue-triage:0.1.0
+    container_name: triage
+    ports:
+      - "8080:8080"
+    environment:
+      TRIAGE_LLM_API_KEY: ${DEEPSEEK_API_KEY:-}
+      TRIAGE_LLM_MODEL: ${TRIAGE_LLM_MODEL:-deepseek-chat}
+      TRIAGE_ISSUES: /data/issues.jsonl
+      TRIAGE_FEWSHOT: /data/fewshot_v1.jsonl
+      TRIAGE_EVAL: /data/split_type_test_nonempty.jsonl
+    volumes:
+      # 只读挂载，容器不会改语料
+      - ./data:/data:ro
+    restart: unless-stopped

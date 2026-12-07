@@ -92,12 +92,31 @@ flowchart TB
 
 ```bash
 cd service
-mvn package
+./mvnw package
 export TRIAGE_LLM_API_KEY=sk-...          # DeepSeek / 任意 OpenAI 兼容端点
 java -jar target/triage-service-0.1.0.jar
 ```
 
 服务起在 `:8080`，启动时把 3027 条 issue 载入内存并建好 BM25 索引（约 2 秒）。
+
+### Docker
+
+```bash
+# 前置：data/ 下要有 issues.jsonl + fewshot_v1.jsonl，仓库根目录要有 .env
+docker compose up --build
+```
+
+`data/` 以只读方式挂到容器的 `/data`，镜像本身不含语料。容器用非 root 用户运行，
+`JAVA_OPTS` 默认 `-XX:MaxRAMPercentage=75`。
+
+> Dockerfile 采用多阶段构建：`eclipse-temurin:21-jdk` 里用 Maven wrapper 打包，
+> 再拷到 `eclipse-temurin:21-jre` 运行。**本机没有 Docker 环境，这条路径没有实跑验证过**；
+> 非 Docker 方式（上面的手动运行 / 一键启动）是验证过的。
+
+### 接口文档
+
+启动后打开 **<http://localhost:8080/swagger-ui.html>**，OpenAPI JSON 在 `/api-docs`。
+
 
 ### 接口
 
@@ -131,7 +150,7 @@ curl -X POST localhost:8080/api/triage -H 'Content-Type: application/json' -d '{
 
 > 这两个正是评测集里发现的真实重复对。检索能力在服务里是可用的，不是只存在于报告里。
 
-**`GET /api/stats`**、`GET /actuator/health|metrics`
+**`GET /api/stats`**、`GET /actuator/health|metrics`、`GET /api-docs`、`GET /swagger-ui.html`
 
 ### 工程要点
 
@@ -262,13 +281,15 @@ python scripts/find_contrib.py --validate 8
 ├── service/                 Java · Spring Boot 服务（主项目）
 │   ├── pom.xml
 │   ├── mvnw / mvnw.cmd      Maven wrapper（CI 用它构建）
+│   ├── Dockerfile           多阶段构建（未在本机实测）
 │   └── src/main/java/com/cqupt/triage/
 │       ├── web/             控制器与 DTO
 │       ├── service/         分诊编排
 │       ├── retrieval/       BM25 索引与分词
 │       ├── llm/             模型调用、提示词、输出解析
-│       ├── config/          配置与缓存
+│       ├── config/          配置、缓存、OpenAPI
 │       └── eval/            评测入口与指标
+├── docker-compose.yml       一条命令起服务（data/ 只读挂载）
 ├── scripts/                 Python · 离线数据与评测
 ├── data/                    语料（不入库，见 data/README.md）
 ├── reports/                 73 份评测报告（有索引：[reports/README.md](reports/README.md)）
