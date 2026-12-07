@@ -5,7 +5,20 @@
 
 一个可运行的分诊后端：给一条新 issue，返回**类型判断**和**最相似的历史 issue**。
 
-![Swagger UI](docs/images/swagger.png)
+![Web UI](docs/images/ui.png)
+
+## 它是干什么的
+
+仓库维护者每天收到几十条新 issue，每条都要先判断两件事：
+
+1. **这是 bug、需求、文档问题，还是纯提问？** —— 决定谁来看、优先级多高
+2. **是不是已经有人报过了？** —— 重复的直接关掉，省下时间
+
+这个服务把这两件事自动化。**打开 <http://localhost:8080> 就是上面这个页面**：
+粘一条 issue 进去，点「分诊」，拿到类型 + 最相似的 5 条历史 issue（可直接点开原链接）。
+
+不需要 Postman，不需要 curl，不需要懂 API。
+
 语料是 `spring-projects/spring-ai` 仓库的 **3027 条真实 issue**，没有编造场景，也没有编造指标。
 
 > **技术栈**：Java 21 · Spring Boot 3.3 · Maven ｜ 离线数据与评测用 Python
@@ -138,6 +151,9 @@ docker run -d --name triage -p 8080:8080 \
 ### 接口文档
 
 启动后打开 **<http://localhost:8080/swagger-ui.html>**，OpenAPI JSON 在 `/api-docs`。
+每一个接口都能在页面上直接点「Try it out」调用。
+
+![Swagger UI](docs/images/swagger.png)
 
 
 ### 接口

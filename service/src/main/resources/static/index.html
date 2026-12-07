@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue 分诊</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --line: #d8dee4;
+    --text: #1f2328;
+    --muted: #656d76;
+    --accent: #1f6feb;
+    --bug: #cf222e;
+    --enh: #8250df;
+    --doc: #0969da;
+    --que: #9a6700;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    background: #24292f;
+    color: #fff;
+    padding: 18px 24px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 19px; font-weight: 600; }
+  header p { margin: 0; font-size: 13px; color: #b1bac4; }
+  main {
+    max-width: 1120px;
+    margin: 24px auto 60px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+  input, textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 9px 11px;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+  }
+  textarea { min-height: 170px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid #9fc3f5; border-color: var(--accent); }
+  .row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 9px 16px;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: #f6f8fa;
+    color: var(--text);
+  }
+  button:hover { background: #eef1f4; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #1a5fd0; }
+  button:disabled { opacity: .55; cursor: default; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 30px 0; text-align: center; }
+  .verdict { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .badge {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: #fff;
+  }
+  .badge.bug { background: var(--bug); }
+  .badge.enhancement { background: var(--enh); }
+  .badge.documentation { background: var(--doc); }
+  .badge.question { background: var(--que); }
+  .badge.unknown { background: #6e7781; }
+  .meta { font-size: 13px; color: var(--muted); }
+  ol.similar { list-style: none; margin: 0; padding: 0; }
+  ol.similar li {
+    border-top: 1px solid var(--line);
+    padding: 11px 0;
+  }
+  ol.similar li:first-child { border-top: none; }
+  ol.similar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  ol.similar a:hover { text-decoration: underline; }
+  .score { float: right; font-size: 12px; color: var(--muted); }
+  .err {
+    background: #ffebe9;
+    border: 1px solid #ff8182;
+    color: #82071e;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Issue 分诊</h1>
+  <p>粘一条新 issue 进来，告诉你它是哪一类，以及历史上哪几条跟它重复 · 语料 <span id="corpus">…</span> 条</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>输入</h2>
+    <label for="title">标题</label>
+    <input id="title" placeholder="例：MCP client hangs on startup">
+    <label for="body">正文</label>
+    <textarea id="body" placeholder="把 issue 的正文粘进来。正文越具体，判断越准。"></textarea>
+    <div class="row">
+      <button class="primary" id="go">分诊</button>
+      <button id="dup">只查重（不调用模型，免费）</button>
+      <button id="sample">填个示例</button>
+    </div>
+    <p class="hint">
+      「分诊」会调用大模型判断类型，产生少量费用；「只查重」只做本地检索，不花钱。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>结果</h2>
+    <div id="out" class="empty">还没有结果。填好左边，点「分诊」。</div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LABEL_CN = {
+  bug: '🐛 缺陷',
+  enhancement: '✨ 需求',
+  documentation: '📄 文档',
+  question: '❓ 提问',
+  unknown: '未知'
+};
+const SAMPLE = {
+  title: 'MCP client hangs on startup',
+  body: 'When I create the MCP client with the standard transport, the application blocks forever '
+      + 'and never logs anything. Using spring-ai 2.0.0, the stack trace shows it stuck in transport init.'
+};
+
+async function loadCorpus() {
+  try {
+    const r = await fetch('/api/stats');
+    const d = await r.json();
+    $('corpus').textContent = d.corpusSize;
+  } catch { $('corpus').textContent = '?'; }
+}
+
+function card(html) {
+  $('out').classList.remove('empty');
+  $('out').innerHTML = html;
+}
+function fail(msg) {
+  card('<div class="err">' + msg + '</div>');
+}
+function similarList(items) {
+  if (!items || !items.length) return '<p class="meta">没有找到相似的历史 issue。</p>';
+  return '<ol class="similar">' + items.map((s) =>
+    '<li><span class="score">' + s.score.toFixed(1) + '</span>'
+    + '<a href="https://github.com/spring-projects/spring-ai/issues/' + s.number +
+    '" target="_blank" rel="noopener">#' + s.number + '</a> — ' + s.title
+    + '</li>').join('') + '</ol>';
+}
+
+async function triage() {
+  const title = $('title').value.trim();
+  if (!title) { fail('标题不能为空。'); return; }
+  $('go').disabled = true;
+  card('<p class="meta">调用模型中…</p>');
+  try {
+    const r = await fetch('/api/triage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, body: $('body').value })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    card(
+      '<div class="verdict">'
+      + '<span class="badge ' + d.label + '">' + (LABEL_CN[d.label] || d.label) + '</span>'
+      + '<span class="meta">耗时 ' + d.latencyMs + ' ms'
+      + (d.cacheHit ? ' · 命中缓存' : '') + '</span></div>'
+      + '<h2 style="margin-top:22px">最相似的历史 issue</h2>'
+      + similarList(d.similar)
+    );
+  } catch (e) {
+    fail('请求失败：' + e.message + '（检查服务是否在运行、API key 是否配置）');
+  } finally {
+    $('go').disabled = false;
+  }
+}
+
+async function dupOnly() {
+  const q = ($('title').value + ' ' + $('body').value).trim();
+  if (!q) { fail('标题或正文至少要填一个。'); return; }
+  $('dup').disabled = true;
+  card('<p class="meta">检索中…</p>');
+  try {
+    const r = await fetch('/api/similar?q=' + encodeURIComponent(q) + '&k=5');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    card('<h2>相似的历史 issue（纯检索，未调用模型）</h2>' + similarList(d));
+  } catch (e) {
+    fail('请求失败：' + e.message);
+  } finally {
+    $('dup').disabled = false;
+  }
+}
+
+function fillSample() {
+  $('title').value = SAMPLE.title;
+  $('body').value = SAMPLE.body;
+}
+
+$('go').addEventListener('click', triage);
+$('dup').addEventListener('click', dupOnly);
+$('sample').addEventListener('click', fillSample);
+
+loadCorpus();
+
+// ?demo=1 时自动填示例并跑一次，方便截图和演示
+if (new URLSearchParams(location.search).get('demo') === '1') {
+  fillSample();
+  triage();
+}
+</script>
+</body>
+</html>
