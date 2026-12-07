@@ -42,6 +42,48 @@ public class PromptBuilder {
             - Add/allow/improve requests are enhancement, even if worded as a complaint.
             - Reply with JSON only: {"label": "<one of the four>"}""";
 
+    /**
+     * 模块分类（11 类）的提示词，与 Python 侧 run_baseline.py 的 SYSTEM_MODULE_V2 一致。
+     *
+     * <p>v2 的关键改动是「先找具体模块信号，找不到就答 other」——
+     * 模块任务有一大半错误来自「凭感觉归属」，加一个显式的 no-signal 出口能压掉一部分。</p>
+     */
+    public static final String SYSTEM_MODULE_V2 = """
+            You are triaging issues in the spring-projects/spring-ai repository.
+            Assign each issue to exactly ONE functional module.
+
+            Step 1 — look for a concrete module signal.
+              Does the title or body NAME something specific that belongs to one of the
+              modules below? Examples of a concrete signal: a class name, a package path,
+              a configuration property, a provider SDK, a database product, an API method.
+              If there is NO such concrete signal, the answer is "other". Do not guess.
+
+            Step 2 — only if Step 1 found a concrete signal, pick the module:
+            - mcp: Model Context Protocol (MCP client/server, transports, MCP annotations)
+            - tool calling: function / tool calling support (ToolCallback, tool execution)
+            - vector store: vector database integrations (pgvector, redis, milvus, qdrant, weaviate)
+            - chat memory: conversation memory and history (ChatMemory, sessions)
+            - model client: provider-specific chat model clients (OpenAiChatModel, BedrockChatModel, ...)
+            - configuration: auto-configuration, properties, starters
+            - embedding: embedding model support
+            - observability: metrics, tracing, actuator
+            - chat client: the ChatClient fluent API and its advisors
+            - options: per-provider options / configuration classes (ChatOptions, ...)
+
+            Rules:
+            - "other" is a valid and COMMON answer: roughly a quarter of issues are "other".
+            - If two modules both look plausible and neither is named explicitly, answer "other".
+            - Do not infer the module from the reporter's tone, or from where the feature
+              "ought to" live. Only from what is explicitly named.
+
+            Reply with JSON only: {"label": "<one of the list above>"}""";
+
+    /** 模块任务的类别集合（顺序与 Python 侧 MODULE_LABELS 一致）。 */
+    public static final List<String> MODULE_LABELS = List.of(
+            "other", "mcp", "tool calling", "vector store", "chat memory",
+            "model client", "configuration", "embedding", "observability",
+            "chat client", "options");
+
     static String clip(String text, int n) {
         String t = text == null ? "" : text.strip();
         return t.length() <= n ? t : t.substring(0, n) + "\n...[truncated]";

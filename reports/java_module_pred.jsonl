@@ -1,0 +1,623 @@
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"configuration"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"configuration"}
+{"gold":"mcp","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"model client","pred":"model client"}
+{"gold":"model client","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"model client","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"configuration","pred":"options"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"chat client","pred":"model client"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"model client","pred":"options"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat client","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"model client","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"chat client","pred":"model client"}
+{"gold":"other","pred":"chat client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"other","pred":"other"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"vector store","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"observability"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"configuration"}
+{"gold":"observability","pred":"options"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"tool calling","pred":"observability"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"options","pred":"model client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"tool calling"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"other"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"observability","pred":"observability"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"other","pred":"vector store"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat memory","pred":"configuration"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"configuration"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"options","pred":"options"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"model client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat client","pred":"configuration"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"embedding","pred":"options"}
+{"gold":"observability","pred":"observability"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"model client","pred":"model client"}
+{"gold":"other","pred":"options"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"model client","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"configuration","pred":"options"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"model client","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"chat client","pred":"model client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"model client","pred":"tool calling"}
+{"gold":"configuration","pred":"model client"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"embedding"}
+{"gold":"observability","pred":"observability"}
+{"gold":"other","pred":"chat client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"chat client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"other"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"chat client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"other","pred":"options"}
+{"gold":"vector store","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"vector store"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"model client","pred":"other"}
+{"gold":"embedding","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"options","pred":"options"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"mcp"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"observability","pred":"observability"}
+{"gold":"other","pred":"other"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"options","pred":"options"}
+{"gold":"chat client","pred":"model client"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"configuration"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"configuration","pred":"mcp"}
+{"gold":"observability","pred":"observability"}
+{"gold":"observability","pred":"observability"}
+{"gold":"other","pred":"model client"}
+{"gold":"options","pred":"options"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"model client","pred":"model client"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"model client","pred":"model client"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"model client","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"configuration","pred":"model client"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"other"}
+{"gold":"model client","pred":"embedding"}
+{"gold":"chat client","pred":"configuration"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"chat memory"}
+{"gold":"other","pred":"chat client"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"options","pred":"options"}
+{"gold":"other","pred":"other"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"observability","pred":"observability"}
+{"gold":"chat client","pred":"model client"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"options"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"model client"}
+{"gold":"vector store","pred":"configuration"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"model client","pred":"model client"}
+{"gold":"other","pred":"chat client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"options"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"model client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"vector store"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"other","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"options"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"chat client"}
+{"gold":"options","pred":"options"}
+{"gold":"mcp","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"model client","pred":"options"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"observability","pred":"observability"}
+{"gold":"other","pred":"mcp"}
+{"gold":"options","pred":"options"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"chat client","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"tool calling","pred":"chat client"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"embedding","pred":"vector store"}
+{"gold":"embedding","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"embedding"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"configuration","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"model client","pred":"model client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"options"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"vector store"}
+{"gold":"model client","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"model client","pred":"options"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"model client","pred":"model client"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"other","pred":"other"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"model client","pred":"configuration"}
+{"gold":"other","pred":"other"}
+{"gold":"chat client","pred":"model client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"vector store","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"chat client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"embedding","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"chat client"}
+{"gold":"vector store","pred":"embedding"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"other","pred":"model client"}
+{"gold":"options","pred":"options"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"options","pred":"model client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"options"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"vector store"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"tool calling"}
+{"gold":"tool calling","pred":"observability"}
+{"gold":"other","pred":"chat client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"vector store"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"options"}
+{"gold":"model client","pred":"observability"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"other","pred":"tool calling"}
+{"gold":"observability","pred":"observability"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"options","pred":"options"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"configuration"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"vector store","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"tool calling","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"vector store"}
+{"gold":"other","pred":"vector store"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"model client","pred":"model client"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"configuration","pred":"model client"}
+{"gold":"model client","pred":"configuration"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"chat memory"}
+{"gold":"model client","pred":"model client"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"model client","pred":"model client"}
+{"gold":"embedding","pred":"embedding"}
+{"gold":"other","pred":"model client"}
+{"gold":"model client","pred":"model client"}
+{"gold":"chat client","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"options"}
+{"gold":"observability","pred":"observability"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"options","pred":"options"}
+{"gold":"other","pred":"chat client"}
+{"gold":"tool calling","pred":"chat client"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"chat client"}
+{"gold":"embedding","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"observability","pred":"observability"}
+{"gold":"other","pred":"model client"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"embedding","pred":"configuration"}
+{"gold":"observability","pred":"observability"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"other"}
+{"gold":"chat memory","pred":"chat client"}
+{"gold":"vector store","pred":"embedding"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"model client"}
+{"gold":"configuration","pred":"tool calling"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"vector store","pred":"chat memory"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"other","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"mcp","pred":"configuration"}
+{"gold":"mcp","pred":"configuration"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"model client"}
+{"gold":"tool calling","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"model client"}
+{"gold":"mcp","pred":"tool calling"}
+{"gold":"embedding","pred":"observability"}
+{"gold":"model client","pred":"other"}
+{"gold":"other","pred":"vector store"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"other","pred":"chat memory"}
+{"gold":"other","pred":"other"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"other"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"other"}
+{"gold":"tool calling","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"model client"}
+{"gold":"chat memory","pred":"chat memory"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"other","pred":"vector store"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"options","pred":"options"}
+{"gold":"observability","pred":"tool calling"}
+{"gold":"chat client","pred":"chat client"}
+{"gold":"configuration","pred":"configuration"}
+{"gold":"other","pred":"chat client"}
+{"gold":"options","pred":"options"}
+{"gold":"tool calling","pred":"tool calling"}
+{"gold":"vector store","pred":"vector store"}
+{"gold":"other","pred":"model client"}
+{"gold":"mcp","pred":"mcp"}
+{"gold":"other","pred":"chat memory"}
