@@ -1,0 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,md}]
+indent_size = 2
+
+[*.java]
+max_line_length = 120
+
+[*.{bat,cmd,ps1}]
+# Windows 脚本用 CRLF，并且必须保持纯 ASCII
+end_of_line = crlf
+
+[makefile]
+indent_style = tab
