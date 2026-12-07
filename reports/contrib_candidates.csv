@@ -1,0 +1,26 @@
+number,score,created_at,labels,title,url
+1165,5.00,2024-08-05,"help wanted|azure|speech","Support for Azure Cognitive Services Speech SDK",https://github.com/spring-projects/spring-ai/issues/1165
+4405,5.00,2025-09-16,"","MCP and AOP cannot be used simultaneously.",https://github.com/spring-projects/spring-ai/issues/4405
+6052,5.00,2026-05-16,"","Data Minimization: deterministic redaction for ETL  RAG  and ChatClient (no extra LLM calls)",https://github.com/spring-projects/spring-ai/issues/6052
+6372,5.00,2026-06-10,"","Unhandled event type: CONTENT_BLOCK_STOP",https://github.com/spring-projects/spring-ai/issues/6372
+6435,5.00,2026-06-16,"","Provide a Tool Execution Callback API After `streamToolCallResponses` Removal",https://github.com/spring-projects/spring-ai/issues/6435
+6620,5.00,2026-07-15,"","[openai] ChatClient.mutate() do not override the default values from application.yaml",https://github.com/spring-projects/spring-ai/issues/6620
+6633,5.00,2026-07-16,"","Invalid tool JSON Schema: $defs nested under a parameter property  $ref points at (missing) root $defs",https://github.com/spring-projects/spring-ai/issues/6633
+6683,5.00,2026-07-24,"","[Feature Request] Governance Advisor for tool-call authorization  PII scanning  and cost budget enforcement",https://github.com/spring-projects/spring-ai/issues/6683
+6740,5.00,2026-08-05,"","MCP server - Support OAuth scopes",https://github.com/spring-projects/spring-ai/issues/6740
+6915,5.00,2026-09-03,"","Since 2.0.1  OpenAI per-request timeout silently drops to 60s for any Prompt carrying options (DEFAULT_TIMEOUT overrides the configured client timeout)",https://github.com/spring-projects/spring-ai/issues/6915
+6950,5.00,2026-09-09,"","MCP generateOutputSchema produces an unsatisfiable schema for optional/nullable fields (non-nullable type + required)",https://github.com/spring-projects/spring-ai/issues/6950
+6996,5.00,2026-09-15,"","Streaming + tool calling: per-round Usage is lost on 2.0.1 (OpenAI and Anthropic)",https://github.com/spring-projects/spring-ai/issues/6996
+7018,5.00,2026-09-21,"","Feature Request: Add Support for System One (JEV) for Routing  Orchestration  Compaction  and Post-Processing",https://github.com/spring-projects/spring-ai/issues/7018
+7105,5.00,2026-10-06,"","OpenAI: tool call with null id from an OpenAI-compatible gateway NPEs when building the follow-up request",https://github.com/spring-projects/spring-ai/issues/7105
+7239,5.00,2026-10-28,"","Expose MCP tool annotations from SyncMcpToolCallback and AsyncMcpToolCallback",https://github.com/spring-projects/spring-ai/issues/7239
+7277,5.00,2026-10-30,"","Support persisting ToolCallingChatOptions and ChatResponse for cross-JVM tool-call confirmation",https://github.com/spring-projects/spring-ai/issues/7277
+7321,5.00,2026-11-04,"","Feature Request: Add lightweight LangGraph-style state graph orchestration (non-core agent runtime  align with Spring AI’s positioning)",https://github.com/spring-projects/spring-ai/issues/7321
+7323,5.00,2026-11-04,"","StructuredOutputValidationAdvisor: allow custom validators in addition to JSON Schema",https://github.com/spring-projects/spring-ai/issues/7323
+7360,5.00,2026-11-10,"","`ToolCallingAdvisor` executes tool calls from a response truncated by the token limit",https://github.com/spring-projects/spring-ai/issues/7360
+7414,5.00,2026-11-17,"","GoogleGenAI streaming: tool calls are lost when an empty text generation precedes them",https://github.com/spring-projects/spring-ai/issues/7414
+2441,4.00,2025-03-11,"","Unable to use spring ai with LMStudio using spring-ai openai module",https://github.com/spring-projects/spring-ai/issues/2441
+2512,4.00,2025-03-18,"mcp","server.servlet.context-path not properly factoring into SSE MCP server path",https://github.com/spring-projects/spring-ai/issues/2512
+2758,4.00,2025-04-16,"mcp","SSE方式接入高德MCP报错",https://github.com/spring-projects/spring-ai/issues/2758
+2818,4.00,2025-04-21,"mcp","当需要调用MCP Server的多个tool时，MCP Client在调用第二个tool时出现反序列化错误（When multiple tools of the MCP Server need to be called  the MCP Client encounters a deserialization error when calling the second tool.）",https://github.com/spring-projects/spring-ai/issues/2818
+3566,4.00,2025-06-17,"","Feature Request: Add a Property to Disable All AI Models at Once",https://github.com/spring-projects/spring-ai/issues/3566

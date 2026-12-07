@@ -112,6 +112,7 @@ def normalize(issue, repo):
         "created_at": issue.get("created_at"),
         "closed_at": issue.get("closed_at"),
         "labels": [lb["name"] for lb in issue.get("labels", [])],
+        "assignees": [a.get("login") for a in (issue.get("assignees") or []) if a],
         "comments": issue.get("comments"),
         "author": (issue.get("user") or {}).get("login"),
         "is_pull_request": "pull_request" in issue,
@@ -135,6 +136,8 @@ def save_state(path, state):
 
 
 def fetch_all(repo, out, token, per_page, state_path, max_pages=0):
+    # 断点文件不存在 = 从头拉，必须覆盖而不是追加，否则数据翻倍
+    fresh = not os.path.exists(state_path)
     state = load_state(state_path)
     if state.get("done"):
         print(f"[skip] {state_path} 显示已完成；删除该文件可重跑")
@@ -143,7 +146,7 @@ def fetch_all(repo, out, token, per_page, state_path, max_pages=0):
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     kept = skipped_pr = 0
 
-    with open(out, "a", encoding="utf-8") as fh:
+    with open(out, "w" if fresh else "a", encoding="utf-8") as fh:
         page = int(state.get("page", 1))
         while True:
             url = (

@@ -1,0 +1,9 @@
+number,score,created_at,labels,title,url
+2512,4.00,2025-03-18,"mcp","server.servlet.context-path not properly factoring into SSE MCP server path",https://github.com/spring-projects/spring-ai/issues/2512
+2758,4.00,2025-04-16,"mcp","SSE方式接入高德MCP报错",https://github.com/spring-projects/spring-ai/issues/2758
+2818,4.00,2025-04-21,"mcp","当需要调用MCP Server的多个tool时，MCP Client在调用第二个tool时出现反序列化错误（When multiple tools of the MCP Server need to be called  the MCP Client encounters a deserialization error when calling the second tool.）",https://github.com/spring-projects/spring-ai/issues/2818
+2740,3.00,2025-04-15,"mcp","After restarting the mcp server  the previous client will not automatically reconnect",https://github.com/spring-projects/spring-ai/issues/2740
+2785,3.00,2025-04-17,"mcp","MCPServer Redeployment causes this behavior 'Error sending message: 404' in  MCPClient",https://github.com/spring-projects/spring-ai/issues/2785
+3299,3.00,2025-05-23,"mcp","Can multiple MCP servers with different endpoints be published in one service?",https://github.com/spring-projects/spring-ai/issues/3299
+2650,2.00,2025-04-05,"mcp","MCP Multiple tools with same name",https://github.com/spring-projects/spring-ai/issues/2650
+2801,2.00,2025-04-18,"mcp","There is an error in the address conversion of the SSE connection method.",https://github.com/spring-projects/spring-ai/issues/2801

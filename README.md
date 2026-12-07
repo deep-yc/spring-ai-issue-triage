@@ -185,6 +185,47 @@ python scripts/run_all.py               # 数据集 + 检索评测（跳过已�
 
 ---
 
+## 附加能力：可贡献 issue 选题器
+
+分诊系统能回答「这条是什么」，回答不了「这条还值不值得做」。
+真去提 PR 之前，必须排除三种情况：**已有人认领**、**已经有代码引用它**、**维护者其实不想要**。
+
+```bash
+# 全量候选
+python scripts/find_contrib.py --enrich 120 --top 25
+
+# 只看自己关心的模块
+python scripts/find_contrib.py --module mcp --enrich 40 --top 10
+
+# 不调 API 的快速版
+python scripts/find_contrib.py --skip-enrich
+
+# 验证 timeline 提取逻辑（抽查已关闭 issue）
+python scripts/find_contrib.py --validate 8
+```
+
+三个信号：
+
+| 信号 | 来源 | 怎么用 |
+| --- | --- | --- |
+| **assignee** | `issues.jsonl` 的 `assignees` 字段 | 非空 → 排除 |
+| **是否有代码引用** | 调 `/issues/{n}/timeline` | 出现 `referenced` / `connected` / `cross-referenced` → 排除 |
+| **贡献标签** | `good first issue` / `help wanted` | 加权（+5 / +4） |
+
+> **一个坑**：REST 的 issue timeline 里，同仓库 PR 关闭 issue 的关系**并不出现在
+> `connected` 或 `cross-referenced` 里**。实测已关闭的 issue（如 #11 Add Redis as a Vector Store）
+> 两个事件都没有，只有 `referenced`（引用它的 commit）。所以这里用「有没有任何提交/PR 引用过它」
+> 作为「有人在动」的代理信号，并用 `--validate` 在已关闭 issue 上验证过（5 条里 4 条 refs > 0）。
+
+实测（spring-ai）：**open 1035 → 无人认领 977 → 无代码引用 924**，
+只看 `mcp` 模块是 **30 → 20**。
+
+> ⚠️ **工具只解决「选哪个」。** 读懂代码、写对修复、过 review 一点都省不了。
+> 挑中之后仍要：看最新评论有没有人说「我在做」、搜一下是否已有 PR、
+> 读 CONTRIBUTING.md、先在 issue 下留言。
+
+---
+
 ## 诚实的局限
 
 1. **没有人工验证。** 全部裁定来自两个 LLM，虽不同家族但同属当前一代。
