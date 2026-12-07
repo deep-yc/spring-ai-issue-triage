@@ -55,7 +55,7 @@
     letter-spacing: .04em;
   }
   label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
-  input, textarea {
+  input, textarea, select {
     width: 100%;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -64,6 +64,7 @@
     color: inherit;
     background: #fff;
   }
+  select { width: auto; padding: 8px 10px; }
   textarea { min-height: 170px; resize: vertical; }
   input:focus, textarea:focus { outline: 2px solid #9fc3f5; border-color: var(--accent); }
   .row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
@@ -133,7 +134,14 @@
     <div class="row">
       <button class="primary" id="go">分诊</button>
       <button id="dup">只查重（不调用模型，免费）</button>
-      <button id="sample">填个示例</button>
+      <select id="sampleSel" title="选一条真实 issue 填进来">
+        <option value="">— 选个样例 —</option>
+        <option value="0">🐛 缺陷</option>
+        <option value="1">✨ 需求</option>
+        <option value="2">📄 文档</option>
+        <option value="3">❓ 提问</option>
+        <option value="4">🎯 演示（不会匹配到自己）</option>
+      </select>
     </div>
     <p class="hint">
       「分诊」会调用大模型判断类型，产生少量费用；「只查重」只做本地检索，不花钱。
@@ -155,11 +163,40 @@ const LABEL_CN = {
   question: '❓ 提问',
   unknown: '未知'
 };
-const SAMPLE = {
-  title: 'MCP client hangs on startup',
-  body: 'When I create the MCP client with the standard transport, the application blocks forever '
-      + 'and never logs anything. Using spring-ai 2.0.0, the stack trace shows it stuck in transport init.'
-};
+const SAMPLES = [
+  { // 0 真实 issue #6565，金标 bug
+    title: 'Handle null fields in Mistral AI moderation `Categories` and `CategoryScores`',
+    body: "The Mistral AI moderation API can return null for individual fields in both the `categories` "
+        + "and `category_scores` response objects. Since Jackson 3's `FAIL_ON_NULL_FOR_PRIMITIVES` is "
+        + "enabled by default, mapping a JSON null into a primitive field was throwing an "
+        + "`HttpMessageNotReadableException`."
+  },
+  { // 1 真实 issue #6552，金标 enhancement
+    title: 'Remove explicit `protobuf-java` version properties',
+    body: "Currently, Spring AI defines `protobuf-java.version` (3.25.8) - used by qdrant and Milvus "
+        + "vector stores, and `pinecone.protobuf-java-util.version` (4.29.3) used by pinecone. The "
+        + "`protobuf-java` should be managed by Spring Boot."
+  },
+  { // 2 真实 issue #6352，金标 documentation
+    title: 'Rewrite `CONTRIBUTING.adoc` and convert it to `CONTRIBUTING.md`',
+    body: "The goal is to provide up-to-date contribution guideline for issues, PRs, commits, code "
+        + "style and how to work with the code. Should be useful for both humans and agents. "
+        + "`README.md` is also refined accordingly."
+  },
+  { // 3 真实 issue #5727，金标 question（但我们审计认为这条金标本身有问题）
+    title: 'Support for Google ADK for Java 1.0.0',
+    body: "Google has just released ADK for Java 1.0.0 yesterday. Can we have a Spring AI support "
+        + "for the same. Thanks!"
+  },
+  { // 4 虚构样例：不在语料里，所以不会匹配到自己
+    title: 'MCP client hangs on startup',
+    body: "When I create the MCP client with the standard transport, the application blocks forever "
+        + "and never logs anything. Using spring-ai 2.0.0, the stack trace shows it stuck in "
+        + "transport init."
+  }
+];
+
+const SAMPLE = SAMPLES[4];
 
 async function loadCorpus() {
   try {
@@ -230,20 +267,24 @@ async function dupOnly() {
   }
 }
 
-function fillSample() {
-  $('title').value = SAMPLE.title;
-  $('body').value = SAMPLE.body;
+function fillSample(i) {
+  const s = SAMPLES[i];
+  if (!s) return;
+  $('title').value = s.title;
+  $('body').value = s.body;
 }
 
 $('go').addEventListener('click', triage);
 $('dup').addEventListener('click', dupOnly);
-$('sample').addEventListener('click', fillSample);
+$('sampleSel').addEventListener('change', (e) => {
+  if (e.target.value !== '') fillSample(Number(e.target.value));
+});
 
 loadCorpus();
 
-// ?demo=1 时自动填示例并跑一次，方便截图和演示
+// ?demo=1 时自动填演示样例并跑一次，方便截图和现场演示
 if (new URLSearchParams(location.search).get('demo') === '1') {
-  fillSample();
+  fillSample(4);
   triage();
 }
 </script>
