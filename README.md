@@ -5,6 +5,7 @@
 
 > 语料：`spring-projects/spring-ai`（3027 条 issue）+ `langchain4j/langchain4j`（2846 条，仅用于跨仓库验证）
 > 模型：`deepseek-chat`（few-shot）｜ 审计：`qwen-plus` + `glm-4-plus`
+> 仓库：<https://github.com/deep-yc/spring-ai-issue-triage>
 
 ---
 
