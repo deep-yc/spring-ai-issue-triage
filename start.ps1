@@ -57,15 +57,31 @@ if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME 'bin\java.exe'))) {
 }
 if (-not $javaExe) { Die "Java not found. Install JDK 21+ and set JAVA_HOME." }
 
-$prevEap = $ErrorActionPreference
-$ErrorActionPreference = 'SilentlyContinue'
-$verText = (& $javaExe -version 2>&1 | Out-String)
-$ErrorActionPreference = $prevEap
-if ($verText -match 'version "(\d+)') {
-    $major = [int]$matches[1]
-    if ($major -lt 21) { Warn "Java $major (21+ recommended)" } else { Ok "Java $major" }
+# Read the version from $JAVA_HOME/release instead of parsing `java -version`:
+# the latter writes to stderr, which ErrorActionPreference can swallow.
+$major = 0
+if ($env:JAVA_HOME) {
+    $releaseFile = Join-Path $env:JAVA_HOME 'release'
+    if (Test-Path $releaseFile) {
+        $hit = Select-String -Path $releaseFile -Pattern '^JAVA_VERSION="(\d+)' -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+        if ($hit) { $major = [int]$hit.Matches[0].Groups[1].Value }
+    }
+}
+if ($major -eq 0) {
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $verText = (& $javaExe -version 2>&1 | Out-String)
+    $ErrorActionPreference = $prevEap
+    if ($verText -match 'version "(\d+)') { $major = [int]$matches[1] }
+}
+
+if ($major -eq 0) {
+    Warn "Could not determine the Java version (continuing anyway)"
+} elseif ($major -lt 21) {
+    Warn "Java $major (21+ recommended)"
 } else {
-    Warn "Could not read the Java version"
+    Ok "Java $major"
 }
 
 # ---------- 2. config ----------

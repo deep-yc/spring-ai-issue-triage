@@ -2,7 +2,7 @@
   "n" : 2,
   "accuracy" : 1.0,
   "macroF1" : 0.25,
-  "seconds" : 1.8933307,
+  "seconds" : 1.9830869,
   "perClass" : [ {
     "label" : "bug",
     "support" : 2,
