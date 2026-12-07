@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 一个可运行的分诊后端：给一条新 issue，返回**类型判断**和**最相似的历史 issue**。
+
+![Swagger UI](docs/images/swagger.png)
 语料是 `spring-projects/spring-ai` 仓库的 **3027 条真实 issue**，没有编造场景，也没有编造指标。
 
 > **技术栈**：Java 21 · Spring Boot 3.3 · Maven ｜ 离线数据与评测用 Python
