@@ -1,0 +1,36 @@
+# ===== 密钥 =====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ===== 数据（用脚本重新生成，不入库）=====
+# 原始语料 30MB+，切分产物可由 run_all.py 复现
+data/*
+# 例外：这个是交付物，保留
+!data/backlog_triage.csv
+!data/README.md
+
+# 向量缓存（几 MB，可重算）
+*.npz
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# ===== 临时 =====
+*.tmp
+*.log
+reports/*.tmp

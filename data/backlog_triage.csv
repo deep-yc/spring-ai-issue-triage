@@ -1,0 +1,1090 @@
+issue_number,created_at,title,suggested_label,url
+947,2024-06-24,"Suggestion: StructuredOutputConverter implementations could have configured amount of retries when convert() is failing to parse response",enhancement,https://github.com/spring-projects/spring-ai/issues/947
+982,2024-06-29,"milvus multiple vector fields  in the same collection",enhancement,https://github.com/spring-projects/spring-ai/issues/982
+1764,2024-11-19,"Code Duplication in Event Type Checks",enhancement,https://github.com/spring-projects/spring-ai/issues/1764
+1879,2024-12-05,"Make embedding model name match its enum value",bug,https://github.com/spring-projects/spring-ai/issues/1879
+1886,2024-12-07,"Redis documentation does not show the required JedisConnectionFactory declaration",documentation,https://github.com/spring-projects/spring-ai/issues/1886
+1935,2024-12-15,"Caused by: org.postgresql.util.PSQLException: ERROR: type 'vector' already exists         reason:           bad SQL grammar [CREATE EXTENSION IF NOT EXISTS vector]              ",bug,https://github.com/spring-projects/spring-ai/issues/1935
+1968,2024-12-18,"After updating the Document in spring ai core  I encountered the following problem",bug,https://github.com/spring-projects/spring-ai/issues/1968
+1969,2024-12-18,"Make expectations in FactCheckingEvaluator's prompt more explicit",enhancement,https://github.com/spring-projects/spring-ai/issues/1969
+1984,2024-12-20,"ollama dependences report Could not transfer artifact org.springframework.ai:spring-ai-ollama-spring-boot-starter:pom:1.0.0-M4 from/to spring-milestones (https://repo.spring.io/milestone):。 (repo.spring.io)",question,https://github.com/spring-projects/spring-ai/issues/1984
+1996,2024-12-21,"Similarity search threshold can be a float instead of a double",enhancement,https://github.com/spring-projects/spring-ai/issues/1996
+1999,2024-12-23,"In the text content read by TikaDocumentReader  text and metadata are mixed together",bug,https://github.com/spring-projects/spring-ai/issues/1999
+2011,2024-12-26,"io.grpc.StatusRuntimeException: INTERNAL: Encountered end-of-stream mid-frame",bug,https://github.com/spring-projects/spring-ai/issues/2011
+2027,2025-01-02,"Add IBM Granite Model to Supported Models List",enhancement,https://github.com/spring-projects/spring-ai/issues/2027
+2031,2025-01-03,"ChatResponse cannot get the ToolResponseMessage of the functionCallings that has been executed historically",bug,https://github.com/spring-projects/spring-ai/issues/2031
+2042,2025-01-06,"Integration Issue: Spring AI Embedding with VLLM OpenAI API Compatibility",bug,https://github.com/spring-projects/spring-ai/issues/2042
+2043,2025-01-06,"ollama + opensearch as vectorstore does not work",question,https://github.com/spring-projects/spring-ai/issues/2043
+2047,2025-01-06,"Ollama tools is not compatible with a json shema containing an array in a 'type' field (kotlin)",bug,https://github.com/spring-projects/spring-ai/issues/2047
+2067,2025-01-14,"Remove search condition from VectorStoreDocumentRetriever",enhancement,https://github.com/spring-projects/spring-ai/issues/2067
+2073,2025-01-15,"Response format for OpenAiAudioTranscriptionOptions is ignored",bug,https://github.com/spring-projects/spring-ai/issues/2073
+2079,2025-01-16,"Embedded model Does not support multimodality",enhancement,https://github.com/spring-projects/spring-ai/issues/2079
+2097,2025-01-22,"Double remote call on DefaultChatClient with content and chatResponse",bug,https://github.com/spring-projects/spring-ai/issues/2097
+2141,2025-01-28,"Feature Request: Support for VertexGemini Labels",enhancement,https://github.com/spring-projects/spring-ai/issues/2141
+2152,2025-01-31,"ONNX Embedding Model Thread-Safety Issue",bug,https://github.com/spring-projects/spring-ai/issues/2152
+2181,2025-02-06,"SimpleVectorStore: expose JSON String serialization features",enhancement,https://github.com/spring-projects/spring-ai/issues/2181
+2191,2025-02-07,"Enhance Tool Calling with Parameter Binding and Authentication Support",enhancement,https://github.com/spring-projects/spring-ai/issues/2191
+2197,2025-02-08,"OllamaEmbeddingModel - Duration validation not aligned with the Ollama Docs",bug,https://github.com/spring-projects/spring-ai/issues/2197
+2204,2025-02-10,"Add role 'documents' to support Granite RAG",enhancement,https://github.com/spring-projects/spring-ai/issues/2204
+2214,2025-02-11,"JSON Truncation in Spring AI Streaming Response with Large Sets",bug,https://github.com/spring-projects/spring-ai/issues/2214
+2230,2025-02-13,"chatClientBuilder in org.springframework.ai.autoconfigure.chat.client.ChatClientAutoConfiguration required a single bean  but more were found:",bug,https://github.com/spring-projects/spring-ai/issues/2230
+2243,2025-02-14,"`QueryTransformer` Throws 'Unsupported parameter: 'temperature'' for Reasoning Models",bug,https://github.com/spring-projects/spring-ai/issues/2243
+2247,2025-02-14,"Stack overflow exception in trimAdjacentBlankLines() method due to inefficient regex in ExtractedTextFormatter",bug,https://github.com/spring-projects/spring-ai/issues/2247
+2252,2025-02-16,"VectorStore ChromaVectorStoreAutoConfiguration cannot unpack non-iterable coroutine object",bug,https://github.com/spring-projects/spring-ai/issues/2252
+2279,2025-02-19,"Bug: Document class causes assertion failure when 'content' is missing in JSON",bug,https://github.com/spring-projects/spring-ai/issues/2279
+2288,2025-02-20,"Use of FilterExpression for multiple conditional queries",question,https://github.com/spring-projects/spring-ai/issues/2288
+2302,2025-02-24,"redis vector Store Failed to delete documents by filter",bug,https://github.com/spring-projects/spring-ai/issues/2302
+2310,2025-02-25,"MultiModality [500] Internal Server Error - {'error':'POST predict: Post \'http://127.0.0.1:54956/completion\': EOF'}",bug,https://github.com/spring-projects/spring-ai/issues/2310
+2312,2025-02-25,"Spring ai chroma store spring boot starter startup error",bug,https://github.com/spring-projects/spring-ai/issues/2312
+2316,2025-02-25,"Add a feature in pgvector to support pgvectorscale.",enhancement,https://github.com/spring-projects/spring-ai/issues/2316
+2322,2025-02-26,"EsVectorStore Search Error",bug,https://github.com/spring-projects/spring-ai/issues/2322
+2325,2025-02-26,"OpenSearch Client manual config",bug,https://github.com/spring-projects/spring-ai/issues/2325
+2351,2025-03-01,"After an interrupt request  the request to Ollama was not properly terminated.",bug,https://github.com/spring-projects/spring-ai/issues/2351
+2375,2025-03-03,"Garbage collected without being shut down! ~*~*~*     Make sure to call shutdown()/shutdownNow()",bug,https://github.com/spring-projects/spring-ai/issues/2375
+2377,2025-03-03,"There are too few ways to split the document.",enhancement,https://github.com/spring-projects/spring-ai/issues/2377
+2379,2025-03-04,"The Tool Usage Of Spring AI May Have Some Change",question,https://github.com/spring-projects/spring-ai/issues/2379
+2380,2025-03-04,"MistralAiChatModel returns an error if MessageChatMemoryAdvisor is used",bug,https://github.com/spring-projects/spring-ai/issues/2380
+2381,2025-03-04,"Parallelize TokenTextSplitter",enhancement,https://github.com/spring-projects/spring-ai/issues/2381
+2383,2025-03-04,"In Spring AI  if a functioncall's return value doesn't match its description  it can trigger an infinite loop by repeatedly accumulating and calling the large model interface with the incorrect return value",bug,https://github.com/spring-projects/spring-ai/issues/2383
+2389,2025-03-05,"Voice parameter in SpeechRequest to be a free form text param instead of restricted enum",enhancement,https://github.com/spring-projects/spring-ai/issues/2389
+2402,2025-03-07,"Add Filter for Modifying Response Body in OpenAiApi#chatCompletionStream",enhancement,https://github.com/spring-projects/spring-ai/issues/2402
+2421,2025-03-09,"Missing hints for Pinecone native image compilation",bug,https://github.com/spring-projects/spring-ai/issues/2421
+2437,2025-03-11,"MessageChatMemoryAdvisor and PromptChatMemoryAdvisor lack a way to pass custom Message metadata",enhancement,https://github.com/spring-projects/spring-ai/issues/2437
+2441,2025-03-11,"Unable to use spring ai with LMStudio using spring-ai openai module",bug,https://github.com/spring-projects/spring-ai/issues/2441
+2442,2025-03-11,"Allow custom fields on ChatCompletion",enhancement,https://github.com/spring-projects/spring-ai/issues/2442
+2445,2025-03-11,"ChatClient streaming does not work with LM Studio Local LLM API Server",bug,https://github.com/spring-projects/spring-ai/issues/2445
+2454,2025-03-12,"There is no possibility to create an instance of AzureOpenAiEmbeddingModel using the OpenAIAsyncClient",enhancement,https://github.com/spring-projects/spring-ai/issues/2454
+2457,2025-03-13,"UrlToolCallback needed",enhancement,https://github.com/spring-projects/spring-ai/issues/2457
+2459,2025-03-13,"Gets the progress of tool calls  in scenarios where multiple tool calls are required for a session",enhancement,https://github.com/spring-projects/spring-ai/issues/2459
+2475,2025-03-14,"PGVector schema initialization doesn't work when datasource auto-commit is disabled.",bug,https://github.com/spring-projects/spring-ai/issues/2475
+2479,2025-03-15,"pdfDocumentReader error: `java.lang.IllegalArgumentException: Comparison method violates its general contract!`",bug,https://github.com/spring-projects/spring-ai/issues/2479
+2497,2025-03-17,"Tool Calling  `String` inputType method with json-style String LLM response causing Jackson parse exception.",bug,https://github.com/spring-projects/spring-ai/issues/2497
+2499,2025-03-17,"Gemini and function calling: function call may be discarded.",bug,https://github.com/spring-projects/spring-ai/issues/2499
+2501,2025-03-18,"Unable to read collectionName using spring ai milvus store spring boot starter",bug,https://github.com/spring-projects/spring-ai/issues/2501
+2502,2025-03-18,"Text Formatting Issue in RelevancyEvaluator",documentation,https://github.com/spring-projects/spring-ai/issues/2502
+2511,2025-03-18,"External controlled tool calling with `ToolCallingManager` cannot really work.",bug,https://github.com/spring-projects/spring-ai/issues/2511
+2514,2025-03-19,"RedisVectorStore search incorrect",bug,https://github.com/spring-projects/spring-ai/issues/2514
+2516,2025-03-19,"ChatMemory set max-length",enhancement,https://github.com/spring-projects/spring-ai/issues/2516
+2525,2025-03-20,"advisors can't search two vector store",question,https://github.com/spring-projects/spring-ai/issues/2525
+2527,2025-03-20,"ToolContext does not contain conversation history on a tool call.",bug,https://github.com/spring-projects/spring-ai/issues/2527
+2529,2025-03-20,"Unable to build a proper ChatMemory including ToolCalls requests and responses.",bug,https://github.com/spring-projects/spring-ai/issues/2529
+2538,2025-03-21,"Clarification on OpenAiChatModel Constructor Discrepancy Between Documentation and Code Example",documentation,https://github.com/spring-projects/spring-ai/issues/2538
+2539,2025-03-21,"Structured Output with few shot JSON Example not working",bug,https://github.com/spring-projects/spring-ai/issues/2539
+2555,2025-03-23,"allow to add vector embeddings and metadata without content in vector databases.",enhancement,https://github.com/spring-projects/spring-ai/issues/2555
+2576,2025-03-27,"If both 'format' and 'tool' parameters are present in the request-body  the 'tool_calls' node is not returned",bug,https://github.com/spring-projects/spring-ai/issues/2576
+2579,2025-03-27,"Handling of meta data is inconsistent between different embedding models.",bug,https://github.com/spring-projects/spring-ai/issues/2579
+2594,2025-03-29,"io.grpc.StatusRuntimeException: INTERNAL: Encountered end-of-stream mid-frame",bug,https://github.com/spring-projects/spring-ai/issues/2594
+2595,2025-03-29,"o3-mini returns Unsupported parameter: 'temperature' is not supported with this model.",bug,https://github.com/spring-projects/spring-ai/issues/2595
+2610,2025-03-31,"Supporting multiple LLMs in auto-config",enhancement,https://github.com/spring-projects/spring-ai/issues/2610
+2614,2025-04-02,"Hope to add ExpressionType for easier filtering of documents",enhancement,https://github.com/spring-projects/spring-ai/issues/2614
+2617,2025-04-02,"The generateSchema function of SpringBeanToolCallbackResolver works as not expected",bug,https://github.com/spring-projects/spring-ai/issues/2617
+2627,2025-04-03,"Incorrect merge of ChatCompletionFunction's in OpenAiApi Stream ToolCall",bug,https://github.com/spring-projects/spring-ai/issues/2627
+2645,2025-04-05,"Fixing Deserialization Failure for Enum with Empty String finish_reason",bug,https://github.com/spring-projects/spring-ai/issues/2645
+2648,2025-04-05,"Chroma vectorstore not working after updating chroma db to version 1.0.0",bug,https://github.com/spring-projects/spring-ai/issues/2648
+2671,2025-04-08,"Prompt and completion tokens (including corresponding prometheus metrics) not tracking when streaming chat client's response",bug,https://github.com/spring-projects/spring-ai/issues/2671
+2698,2025-04-11,"The KeywordMetadataEnricher processes Chinese documents  but the generated keywords are in English.",question,https://github.com/spring-projects/spring-ai/issues/2698
+2713,2025-04-12,"ollama  embedding  cannot set dimensions",bug,https://github.com/spring-projects/spring-ai/issues/2713
+2714,2025-04-12,"Tools MethodToolCallback throwing an IllegalArgumentException",bug,https://github.com/spring-projects/spring-ai/issues/2714
+2745,2025-04-15,"ToolCallbacks.from(objects) can not deal with a proxy bean",bug,https://github.com/spring-projects/spring-ai/issues/2745
+2746,2025-04-15,"How to dynamically increase the list returned by tools/list?",question,https://github.com/spring-projects/spring-ai/issues/2746
+2763,2025-04-16,"It seems that LLM struggle to comprehend JSON schemas that include Java-type definitions?",question,https://github.com/spring-projects/spring-ai/issues/2763
+2765,2025-04-16,"NPE in id field of streaming responses for some models (e.g.  deepseekR1)",bug,https://github.com/spring-projects/spring-ai/issues/2765
+2770,2025-04-17,"Support for New OpenAI Models (o3  o4-mini  gpt4.1)",enhancement,https://github.com/spring-projects/spring-ai/issues/2770
+2772,2025-04-17,"Tool calling support in IBM WatsonX",enhancement,https://github.com/spring-projects/spring-ai/issues/2772
+2807,2025-04-19,"Add more flexbile support of multiple database vendors for JdbcChatMemory",bug,https://github.com/spring-projects/spring-ai/issues/2807
+2810,2025-04-19,"chatModel cannot be null",question,https://github.com/spring-projects/spring-ai/issues/2810
+2813,2025-04-19,"Cannot invoke 'String.equals(Object)' because 'toolName' is null",bug,https://github.com/spring-projects/spring-ai/issues/2813
+2828,2025-04-21,"Please make EmbeddingModel asynchronous",enhancement,https://github.com/spring-projects/spring-ai/issues/2828
+2836,2025-04-22,"STException ''object'' came as a complete surprise to me`",bug,https://github.com/spring-projects/spring-ai/issues/2836
+2837,2025-04-22,"CassandraVectorStore missing table name when table does not exists",bug,https://github.com/spring-projects/spring-ai/issues/2837
+2860,2025-04-23,"Customize request parameters",enhancement,https://github.com/spring-projects/spring-ai/issues/2860
+2866,2025-04-23,"@ToolParam description not applied to nested data class parameters",bug,https://github.com/spring-projects/spring-ai/issues/2866
+2870,2025-04-24,"openai edit image",enhancement,https://github.com/spring-projects/spring-ai/issues/2870
+2878,2025-04-25,"spring.ai.model.chat",question,https://github.com/spring-projects/spring-ai/issues/2878
+2903,2025-04-26,"Add support for 'halfvec' for vector embeddings and distance functions in PgVectorStore",enhancement,https://github.com/spring-projects/spring-ai/issues/2903
+2905,2025-04-27,"After importing milvus's dependencies  my project size increased by more than 100 megabytes",question,https://github.com/spring-projects/spring-ai/issues/2905
+2908,2025-04-27,"Why can't I use the CompressionQueryTransformer when I imported spring-ai-advisors-vector-store",question,https://github.com/spring-projects/spring-ai/issues/2908
+2912,2025-04-27,"Allow defining multiple MCP servers in a single application  with parametrized paths",enhancement,https://github.com/spring-projects/spring-ai/issues/2912
+2917,2025-04-28,"Add Support for Customization to McpClientTransport",enhancement,https://github.com/spring-projects/spring-ai/issues/2917
+2918,2025-04-28,"Failed to send message to session a2c5cfa1-2c59-4c5a-9724-c2ae3578be40: The response object has been recycled and is no longer associated with this facade",bug,https://github.com/spring-projects/spring-ai/issues/2918
+2919,2025-04-28,"Missing getter methods in CategoryScores",bug,https://github.com/spring-projects/spring-ai/issues/2919
+2923,2025-04-28,"Model tokens usage in ChatMemory",enhancement,https://github.com/spring-projects/spring-ai/issues/2923
+2924,2025-04-28,"NPE when providing list of messages (using Ollama 0.6.6)",bug,https://github.com/spring-projects/spring-ai/issues/2924
+2932,2025-04-29,"Multiple tools with the same name",bug,https://github.com/spring-projects/spring-ai/issues/2932
+2935,2025-04-29,"How to obtain non user input parameters during Function Call?",question,https://github.com/spring-projects/spring-ai/issues/2935
+2937,2025-04-29,"mcp mvc server ToolContext not acquire request header info",bug,https://github.com/spring-projects/spring-ai/issues/2937
+2941,2025-04-29,"add enable_thinking to OpenAiChatOptions and ChatCompletionRequest",enhancement,https://github.com/spring-projects/spring-ai/issues/2941
+2944,2025-04-30,"Ollama inference thread not terminating after HTTP request is interrupted  causing GPU resource leak",bug,https://github.com/spring-projects/spring-ai/issues/2944
+2945,2025-04-30,"Redis Vector Library Filtering Problem",bug,https://github.com/spring-projects/spring-ai/issues/2945
+2951,2025-04-30,"TopK issue with OpenAiChatOptions when using the ChatOptions or ToolCallingChatOptions builders",bug,https://github.com/spring-projects/spring-ai/issues/2951
+2967,2025-05-02,"MCP Context Propagation",enhancement,https://github.com/spring-projects/spring-ai/issues/2967
+2978,2025-05-03,"QuestionAnswerAdvisor 为什么找不到",question,https://github.com/spring-projects/spring-ai/issues/2978
+2985,2025-05-04,"OpenSearchVectorStore Does Not Fully Apply Mapping Configuration During Index Initialization",bug,https://github.com/spring-projects/spring-ai/issues/2985
+2988,2025-05-04,"proper handling of nativeUsage in UsageUtils.getCumulativeUsage",bug,https://github.com/spring-projects/spring-ai/issues/2988
+3012,2025-05-06,"MethodToolCallback extractToolArguments not reuse of the ObjectMapper of MpcServer and client config",bug,https://github.com/spring-projects/spring-ai/issues/3012
+3018,2025-05-07,"[JdbcChatMemory] Initialize database schema under different user",enhancement,https://github.com/spring-projects/spring-ai/issues/3018
+3022,2025-05-07,"Allow using OpenAI tools like 'web_search_preview'",enhancement,https://github.com/spring-projects/spring-ai/issues/3022
+3023,2025-05-07,"When the MCP calls a tool and returns an error message  it causes the entire process to be interrupted.",bug,https://github.com/spring-projects/spring-ai/issues/3023
+3032,2025-05-07,"(Feature request) Add support for latency optimized performanceConfig (AWS bedrock converse)",enhancement,https://github.com/spring-projects/spring-ai/issues/3032
+3044,2025-05-08,"Vertex AI Gemini: The ChatClient/LLM does not make use of the provided tool/s",bug,https://github.com/spring-projects/spring-ai/issues/3044
+3047,2025-05-08,"Add support context propagation",enhancement,https://github.com/spring-projects/spring-ai/issues/3047
+3049,2025-05-08,"CHAT_MEMORY_RETRIEVE_SIZE_KEY is not effective.",question,https://github.com/spring-projects/spring-ai/issues/3049
+3058,2025-05-09,"[MCP] When I connect to Python Server using Java Client  I get a 'Received request before initialization was complete' exception.",bug,https://github.com/spring-projects/spring-ai/issues/3058
+3061,2025-05-09,"Failed to send message to session xxx: Response not usable after response errors.",bug,https://github.com/spring-projects/spring-ai/issues/3061
+3063,2025-05-09,"CompressionQueryTransformer sometimes fails to correctly transform user issues",bug,https://github.com/spring-projects/spring-ai/issues/3063
+3074,2025-05-09,"Investigate overlapping packages in modules.",enhancement,https://github.com/spring-projects/spring-ai/issues/3074
+3080,2025-05-10,"Do you support dynamic model versions and url addresses?",question,https://github.com/spring-projects/spring-ai/issues/3080
+3134,2025-05-13,"Can't get complete content by Message:getText() in ChatMemory",bug,https://github.com/spring-projects/spring-ai/issues/3134
+3234,2025-05-18,"Why toolCallArguments cannot be null or empty?",bug,https://github.com/spring-projects/spring-ai/issues/3234
+3238,2025-05-18,"chatMemory.get(conversationId) returns unexpected timestamp",bug,https://github.com/spring-projects/spring-ai/issues/3238
+3248,2025-05-19,"A strange problem for tool calling",bug,https://github.com/spring-projects/spring-ai/issues/3248
+3254,2025-05-19,"Add `isPreventDefaultMerge` flag for models options",enhancement,https://github.com/spring-projects/spring-ai/issues/3254
+3255,2025-05-19,"Spring AI vector store operations not reactive-friendly",bug,https://github.com/spring-projects/spring-ai/issues/3255
+3260,2025-05-20,"Is it considered to support AG-UI Protocol?",question,https://github.com/spring-projects/spring-ai/issues/3260
+3261,2025-05-20,"Suggestions for the Improvement of QuestionAnswerAdvisor",enhancement,https://github.com/spring-projects/spring-ai/issues/3261
+3269,2025-05-21,"Problems with qwen3 function calls deployed using ollama",bug,https://github.com/spring-projects/spring-ai/issues/3269
+3272,2025-05-21,"Support for the @PreAuthorize annotation in @Tool Components",bug,https://github.com/spring-projects/spring-ai/issues/3272
+3273,2025-05-21,"【bug】After I requested llm  the serialization of the returned content failed",bug,https://github.com/spring-projects/spring-ai/issues/3273
+3286,2025-05-22,"Message metadata should be returned when calling Chatclient.call()",enhancement,https://github.com/spring-projects/spring-ai/issues/3286
+3287,2025-05-22,"MCP integration using WebMVC SSE",bug,https://github.com/spring-projects/spring-ai/issues/3287
+3288,2025-05-22,"Limited Extensibility in ChatMemoryRepository Design",enhancement,https://github.com/spring-projects/spring-ai/issues/3288
+3289,2025-05-22,"ChatClient returns 401 Invalid API Key when using Groq as OpenAI-compatible provider",bug,https://github.com/spring-projects/spring-ai/issues/3289
+3297,2025-05-23,"this is a bug for spring-ai-mcp-client  of deepseek-v3 by flux type",bug,https://github.com/spring-projects/spring-ai/issues/3297
+3302,2025-05-23,"ChatClient Vision Capability Fails Without Explicit CallAdvisor - java.lang.IllegalStateException: No CallAdvisors available to execute",bug,https://github.com/spring-projects/spring-ai/issues/3302
+3313,2025-05-24,"Vertex AI Streaming not working",bug,https://github.com/spring-projects/spring-ai/issues/3313
+3317,2025-05-24,"Pluggable Java-method tool-definition strategies & typed inputSchema in MCP",enhancement,https://github.com/spring-projects/spring-ai/issues/3317
+3324,2025-05-26,"Hope to support Whisper in the future",enhancement,https://github.com/spring-projects/spring-ai/issues/3324
+3327,2025-05-26,"Application does not start when using 2GB+ models",bug,https://github.com/spring-projects/spring-ai/issues/3327
+3330,2025-05-26,"用SpringAI实现一个MCP Server，怎么接收客户端传递过来的env",question,https://github.com/spring-projects/spring-ai/issues/3330
+3333,2025-05-26,"Max tool calls / Max internalCall limit",enhancement,https://github.com/spring-projects/spring-ai/issues/3333
+3337,2025-05-27,"After the mcp server restarts  the client will return 404.",bug,https://github.com/spring-projects/spring-ai/issues/3337
+3338,2025-05-27,"Why is `ToolMetadata` not designed as extensible  currently only has one `returnDirect` attribute?",enhancement,https://github.com/spring-projects/spring-ai/issues/3338
+3339,2025-05-27,"ToolResponseMessage results in null content  causing SQLIntegrityConstraintViolationException in JdbcChatMemoryRepository",bug,https://github.com/spring-projects/spring-ai/issues/3339
+3342,2025-05-27,"Support persisting tool_calls in JdbcChatMemoryRepository",enhancement,https://github.com/spring-projects/spring-ai/issues/3342
+3345,2025-05-27,"When using `MultiQueryExpander`  if the model's response contains empty newlines  the query expansion fails and returns the original query unchanged. The current implementation doesn't properly handle or filter out empty lines from the model's response.",bug,https://github.com/spring-projects/spring-ai/issues/3345
+3363,2025-05-28,"How to set metadata data information when calling MCP?",question,https://github.com/spring-projects/spring-ai/issues/3363
+3385,2025-05-30,"Two types of vectordatabase are imported into the project pom.xml. When starting the project  an error is reported  indicating that vectorstore has been defined.",question,https://github.com/spring-projects/spring-ai/issues/3385
+3388,2025-05-30,"AssistantMessage supports reasoningContent",enhancement,https://github.com/spring-projects/spring-ai/issues/3388
+3394,2025-05-30,"Add stream_options Record to ChatCompletionRequest in Spring AI DeepSeek Provider",enhancement,https://github.com/spring-projects/spring-ai/issues/3394
+3405,2025-06-01,"Cannot retrieve the called tool from ChatClientResponse  but the return value inside ChatClientResponse contains the toolCalls field",bug,https://github.com/spring-projects/spring-ai/issues/3405
+3406,2025-06-01,"OpenAI Audio: JSON transcription responses discard non-text metadata",bug,https://github.com/spring-projects/spring-ai/issues/3406
+3407,2025-06-01,"pgvector initialization failure",bug,https://github.com/spring-projects/spring-ai/issues/3407
+3410,2025-06-02,"部分mcp配置启动错误",bug,https://github.com/spring-projects/spring-ai/issues/3410
+3412,2025-06-02,"Question about vllm LLM models",question,https://github.com/spring-projects/spring-ai/issues/3412
+3418,2025-06-03,"Implement Guardrail Functionality for Content Validation",enhancement,https://github.com/spring-projects/spring-ai/issues/3418
+3420,2025-06-03,"Qdrant vector source unsupport null value in metadata",bug,https://github.com/spring-projects/spring-ai/issues/3420
+3422,2025-06-03,"exchangeSink how to return tools",question,https://github.com/spring-projects/spring-ai/issues/3422
+3423,2025-06-03,"A ChatMemory implementation based on token size control is required.",enhancement,https://github.com/spring-projects/spring-ai/issues/3423
+3425,2025-06-03,"PGVector not using Threshold",bug,https://github.com/spring-projects/spring-ai/issues/3425
+3426,2025-06-03,"Missing Documentation for Removal of CallAroundAdvisor and StreamAroundAdvisor in v1.0.0-RC1",documentation,https://github.com/spring-projects/spring-ai/issues/3426
+3427,2025-06-03,"AutoConfiguration of ChromaVectorStore lacks tenant and database definition",bug,https://github.com/spring-projects/spring-ai/issues/3427
+3430,2025-06-03,"Sub-properties of response-format are not currently supported with auto-completion",enhancement,https://github.com/spring-projects/spring-ai/issues/3430
+3437,2025-06-04,"when use deepseek-r1 mode in mcp call return the error of 400 Bad Request",bug,https://github.com/spring-projects/spring-ai/issues/3437
+3438,2025-06-04,"Spring AI fails on second vLLM call with 400 due to malformed tool_calls",bug,https://github.com/spring-projects/spring-ai/issues/3438
+3444,2025-06-05,"Spring.ai.model.chat=none configuration does not take effect",bug,https://github.com/spring-projects/spring-ai/issues/3444
+3449,2025-06-05,"spring-ai-alibaba-starter-nacos2-mcp-server sdk work with nacos-client 3.0.1 produce an error",bug,https://github.com/spring-projects/spring-ai/issues/3449
+3450,2025-06-05,"Unable to startup the Chat App when setting up the JdbcChatMemoryRepository with Vertex AI model",bug,https://github.com/spring-projects/spring-ai/issues/3450
+3451,2025-06-05,"OpenAI：support configure audio paths（audioSpeechPath、audioTranscriptionPath）",enhancement,https://github.com/spring-projects/spring-ai/issues/3451
+3453,2025-06-05,"Unable to start application : VertexAiEmbeddingConnectionAutoConfiguration.class: Failed to instantiate | ClassNotFoundException: com.google.auth.oauth2.SecureSessionAgent",bug,https://github.com/spring-projects/spring-ai/issues/3453
+3455,2025-06-06,"ollama+mcp不能流返回",bug,https://github.com/spring-projects/spring-ai/issues/3455
+3456,2025-06-06,"How can I monitor the process of MCP service calls",question,https://github.com/spring-projects/spring-ai/issues/3456
+3457,2025-06-06,"MCP server - access to request/session scope beans",enhancement,https://github.com/spring-projects/spring-ai/issues/3457
+3462,2025-06-06,"Please include pdf document generator in spring-ai-docs module",enhancement,https://github.com/spring-projects/spring-ai/issues/3462
+3471,2025-06-08,"Ollama: Support custom Ollama API paths",enhancement,https://github.com/spring-projects/spring-ai/issues/3471
+3472,2025-06-08,"MCP Server stdio Communication Polluted by Maven Build Logs when using spring-boot:run",bug,https://github.com/spring-projects/spring-ai/issues/3472
+3473,2025-06-08,"Observation can distinguish between different ChatModel or ChatClient instances",enhancement,https://github.com/spring-projects/spring-ai/issues/3473
+3474,2025-06-08,"Jackson 2.18.4 version: java.lang.AbstractMethodError",bug,https://github.com/spring-projects/spring-ai/issues/3474
+3475,2025-06-08,"How to add multi-model support via Spring AI 1.0.0 custom configurations for Azure OpenAI?",question,https://github.com/spring-projects/spring-ai/issues/3475
+3476,2025-06-08,"Add Headers (Authorization) to ToolContext to be used by tool call back method",enhancement,https://github.com/spring-projects/spring-ai/issues/3476
+3480,2025-06-09,"org.springframework.web.client.ResourceAccessException: I/O error on POST request for 'https://api.siliconflow.cn/v1/chat/completions': Timeout on blocking read for 5000000000 NANOSECONDS",question,https://github.com/spring-projects/spring-ai/issues/3480
+3482,2025-06-09,"Generic problems with FilterExpressionBuilder",bug,https://github.com/spring-projects/spring-ai/issues/3482
+3485,2025-06-09,"Unable to use Tools - No @Tool annotated methods found",bug,https://github.com/spring-projects/spring-ai/issues/3485
+3486,2025-06-09,"Documentation: The example code for Vision in the OpenAI reference documentation is incorrect.",documentation,https://github.com/spring-projects/spring-ai/issues/3486
+3492,2025-06-10,"The SQL statement of MariaDB vector MariaDBSchema Validator needs to be enclosed in quotation marks",bug,https://github.com/spring-projects/spring-ai/issues/3492
+3495,2025-06-10,"How to passthrough Tool Calling SSE response as the final result?",question,https://github.com/spring-projects/spring-ai/issues/3495
+3496,2025-06-10,"Version 1.0.0 will trigger the error 'evalDuration is null' once the tool is called using the Olama model",bug,https://github.com/spring-projects/spring-ai/issues/3496
+3497,2025-06-10,"Disable thinking mode for models used through Ollama like qwen3:0.6b",enhancement,https://github.com/spring-projects/spring-ai/issues/3497
+3500,2025-06-10,"ElasticsearchVectorStoreProperties missing embeddingFieldName property mapping",bug,https://github.com/spring-projects/spring-ai/issues/3500
+3503,2025-06-10,"toolContext(...) not propagated into ReactiveSecurityContextHolder during tool execution",bug,https://github.com/spring-projects/spring-ai/issues/3503
+3504,2025-06-10,"Get information about tool calls made within ChatClient call",enhancement,https://github.com/spring-projects/spring-ai/issues/3504
+3505,2025-06-11,"ToolContext is not supported by the MCP tools",question,https://github.com/spring-projects/spring-ai/issues/3505
+3506,2025-06-11,"In the latest snapshot version 1.1.0  the model is unable to send MCP tool call requests",bug,https://github.com/spring-projects/spring-ai/issues/3506
+3508,2025-06-11,"Using `spring.ai.azure.openai.chat.options.response-format=json` won't allow Arrays",bug,https://github.com/spring-projects/spring-ai/issues/3508
+3509,2025-06-11,"The FilterExpressionTextParser cannot parse Long type values",bug,https://github.com/spring-projects/spring-ai/issues/3509
+3510,2025-06-11,"ToolContext没有被传递",bug,https://github.com/spring-projects/spring-ai/issues/3510
+3514,2025-06-12,"The SimpleLoggerAdvisor and the custom advisor have failed.",bug,https://github.com/spring-projects/spring-ai/issues/3514
+3515,2025-06-12,"spring ai mcp server multi-instance solution",question,https://github.com/spring-projects/spring-ai/issues/3515
+3518,2025-06-12,"Auto-Configuration for Multiple Beans of the Same Type",enhancement,https://github.com/spring-projects/spring-ai/issues/3518
+3519,2025-06-12,"I want to have a function that I can define as a tool for tool invocation. The parameter of the function is an object type  such as public String test(User user). How should I define this tool?",question,https://github.com/spring-projects/spring-ai/issues/3519
+3522,2025-06-12,"Getting Error: getting embedding channel not registered to an event loop when calling model.embed (azure open ai)",bug,https://github.com/spring-projects/spring-ai/issues/3522
+3527,2025-06-13,"We need the Spring AI framework to support java8 我们需要spring ai框架支持java8",enhancement,https://github.com/spring-projects/spring-ai/issues/3527
+3528,2025-06-13,"OpenAI API returns body as empty",bug,https://github.com/spring-projects/spring-ai/issues/3528
+3530,2025-06-13,"feat support ChatResponse revert to ChatCompletion",question,https://github.com/spring-projects/spring-ai/issues/3530
+3534,2025-06-13,"ToolCalling fail on vLLM server 0.9.1",bug,https://github.com/spring-projects/spring-ai/issues/3534
+3537,2025-06-14,"Bug: DefaultAroundAdvisorChain fails to maintain immutability across multiple calls",bug,https://github.com/spring-projects/spring-ai/issues/3537
+3549,2025-06-16,"调用工具流式输出会报空指针异常： Cannot invoke 'java.time.Duration.plus(java.time.Duration)' because 'evalDuration' is null",bug,https://github.com/spring-projects/spring-ai/issues/3549
+3551,2025-06-16,"调用阿里百炼大模型的时候，调用工具流式输出会报错：Cannot invoke 'String.equals(Object)' because 'toolName' is null",bug,https://github.com/spring-projects/spring-ai/issues/3551
+3559,2025-06-17,"Modify the DefaultToolCallResultConverter.convert method and add filtering code",bug,https://github.com/spring-projects/spring-ai/issues/3559
+3561,2025-06-17,"spring.ai.chat.client.enable=false not working",bug,https://github.com/spring-projects/spring-ai/issues/3561
+3563,2025-06-17,"The maven dependency `spring-ai-mcp-server-spring-boot-starter` for studio MCP server is missing in org.springframework.ai BOM v1.0.0",bug,https://github.com/spring-projects/spring-ai/issues/3563
+3565,2025-06-17,"Automatically generate conversionId and return suggestions in the message body",enhancement,https://github.com/spring-projects/spring-ai/issues/3565
+3567,2025-06-17,"WebClientResponseException$UnprocessableEntity: 422 Unprocessable Entity",bug,https://github.com/spring-projects/spring-ai/issues/3567
+3572,2025-06-17,"When calling the Ollama chat model  Ollama responds slowly  causing a read timeout error.",bug,https://github.com/spring-projects/spring-ai/issues/3572
+3573,2025-06-17,"When calling the Ollama chat model  Ollama responds slowly  causing a read timeout error",enhancement,https://github.com/spring-projects/spring-ai/issues/3573
+3586,2025-06-18,"SafeGuardAdvisor lacks logs",enhancement,https://github.com/spring-projects/spring-ai/issues/3586
+3596,2025-06-18,"Search failed in RagFlow's ElasticSearch  returned 400",bug,https://github.com/spring-projects/spring-ai/issues/3596
+3611,2025-06-19,"ToolCalling fail on vLLM server 0.9.1",bug,https://github.com/spring-projects/spring-ai/issues/3611
+3630,2025-06-21,"Is the `embeddingDistance` Method in `PgVectorStore` Necessary?",question,https://github.com/spring-projects/spring-ai/issues/3630
+3631,2025-06-21,"NullPointerException org.springframework.ai.ollama.OllamaChatModel.from(OllamaChatModel.java:174)",bug,https://github.com/spring-projects/spring-ai/issues/3631
+3647,2025-06-23,"mcp server header data deliver to tools",question,https://github.com/spring-projects/spring-ai/issues/3647
+3685,2025-06-26,"Adding multiple mcp server-configuration in a claude desktop json format doesn't work.",bug,https://github.com/spring-projects/spring-ai/issues/3685
+3702,2025-06-28,"spring ai doc is wrong",documentation,https://github.com/spring-projects/spring-ai/issues/3702
+3709,2025-06-30,"when process toolcall and 'Map<String  Object> toolArguments = extractToolArguments(toolInput);' throws error",bug,https://github.com/spring-projects/spring-ai/issues/3709
+3715,2025-07-01,"spring ai doc is wrong",documentation,https://github.com/spring-projects/spring-ai/issues/3715
+3748,2025-07-04,"com.fasterxml.jackson.databind.JsonMappingException: Unexpected end-of-input: was expecting closing quote for a string value  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 43  column: 43]",question,https://github.com/spring-projects/spring-ai/issues/3748
+3749,2025-07-04,"run license:update-file-header faild",question,https://github.com/spring-projects/spring-ai/issues/3749
+3761,2025-07-08,"TransformersEmbeddingModel and configuration of Threads",enhancement,https://github.com/spring-projects/spring-ai/issues/3761
+3763,2025-07-08,"A few minutes after the mcp client connects  the server will be disconnected",bug,https://github.com/spring-projects/spring-ai/issues/3763
+3767,2025-07-08,"Streaming with tools not working with Anthropic ChatClient",bug,https://github.com/spring-projects/spring-ai/issues/3767
+3774,2025-07-10,"When I use Gemini  if I am not configured in the configuration file  I cannot start how to close it  because I want to create it through the application.",question,https://github.com/spring-projects/spring-ai/issues/3774
+3775,2025-07-10,"Please confirm if it is a bug Springai encountered an error while calling VLLM",bug,https://github.com/spring-projects/spring-ai/issues/3775
+3776,2025-07-10,"Question about Tool Call Information in Multi-Turn Conversations",question,https://github.com/spring-projects/spring-ai/issues/3776
+3785,2025-07-10,"Unable to start app after setting up opensearch vector store",bug,https://github.com/spring-projects/spring-ai/issues/3785
+3786,2025-07-11,"Add Support for OpenAI based64 format embedding responses",enhancement,https://github.com/spring-projects/spring-ai/issues/3786
+3788,2025-07-11,"response.getEvalDuration(); threw a NullPointerException.",bug,https://github.com/spring-projects/spring-ai/issues/3788
+3790,2025-07-11,"Add ChatClient getChatModel() method",enhancement,https://github.com/spring-projects/spring-ai/issues/3790
+3793,2025-07-11,"open ai + vllm 工具调用模型死循环不返回",bug,https://github.com/spring-projects/spring-ai/issues/3793
+3797,2025-07-11,"Feature Request: Allow configuration of payload content key for QdrantVectorStore",enhancement,https://github.com/spring-projects/spring-ai/issues/3797
+3800,2025-07-12,"StTemplateRenderer delimiter token allows multiple characters",enhancement,https://github.com/spring-projects/spring-ai/issues/3800
+3812,2025-07-14,"The prefixedToolName method of the McpToolUtils class limits its length to 64 bits",bug,https://github.com/spring-projects/spring-ai/issues/3812
+3815,2025-07-14,"Startup error when mcp server and mcp client are in the same spring boot project",bug,https://github.com/spring-projects/spring-ai/issues/3815
+3819,2025-07-14,"MCP Server: Circular Reference when setting ToolCallbackProvider when ChatClient is used for Tools",bug,https://github.com/spring-projects/spring-ai/issues/3819
+3821,2025-07-15,"在Ubuntu 22.04.4 LTS使用Spring AI调用GUPtack中qwen3-embedding-8b模型报HTTP 400 - Invalid HTTP request received.异常",question,https://github.com/spring-projects/spring-ai/issues/3821
+3825,2025-07-16,"Neo4j ChatMemoryRepository throw Exception: Invalid input '$'",bug,https://github.com/spring-projects/spring-ai/issues/3825
+3826,2025-07-16,"ES 混合检索 IN语句失败 search_phase_execution_exception",bug,https://github.com/spring-projects/spring-ai/issues/3826
+3832,2025-07-16,"Tool annotation name validation",enhancement,https://github.com/spring-projects/spring-ai/issues/3832
+3834,2025-07-17,"Vector store support for S3-Vectors",enhancement,https://github.com/spring-projects/spring-ai/issues/3834
+3838,2025-07-17,"Oracle Vector Store - METADATA IGNORED",bug,https://github.com/spring-projects/spring-ai/issues/3838
+3842,2025-07-18,"The Bedrock Converse document needs to be updated",documentation,https://github.com/spring-projects/spring-ai/issues/3842
+3845,2025-07-18,"How to get this assitantMessage in the streaming response",question,https://github.com/spring-projects/spring-ai/issues/3845
+3847,2025-07-18,"Error occurred while using BGE model",bug,https://github.com/spring-projects/spring-ai/issues/3847
+3849,2025-07-18,"Add Thinking Config and Content Caching to the Google Gen AI Module",enhancement,https://github.com/spring-projects/spring-ai/issues/3849
+3853,2025-07-20,"Feature Request: Add tool success/failure metrics for production monitoring",enhancement,https://github.com/spring-projects/spring-ai/issues/3853
+3854,2025-07-20,"Multiple tools with the same name",bug,https://github.com/spring-projects/spring-ai/issues/3854
+3857,2025-07-20,"Enhance AI Error Classification with Message Content Analysis for Smarter Retry Decisions",enhancement,https://github.com/spring-projects/spring-ai/issues/3857
+3858,2025-07-20,"Feature Proposal: Add Retry Support to ChatClient Fluent API",enhancement,https://github.com/spring-projects/spring-ai/issues/3858
+3859,2025-07-20,"怎样在已经启动的应用中，用指定的sseendpoint名，再创建一个新的McpSyncServer",question,https://github.com/spring-projects/spring-ai/issues/3859
+3863,2025-07-21,"Abnormal connection to mcpserver",bug,https://github.com/spring-projects/spring-ai/issues/3863
+3864,2025-07-21,"argument 'content' is null",bug,https://github.com/spring-projects/spring-ai/issues/3864
+3865,2025-07-21,"Add Agent End-to-End Execution Time Metrics for Complex AI Workflows",enhancement,https://github.com/spring-projects/spring-ai/issues/3865
+3866,2025-07-21,"Upgrade SDK to Support Protocol Version",enhancement,https://github.com/spring-projects/spring-ai/issues/3866
+3868,2025-07-21,"Spring AI MCP Server does not properly work when using spring.main.lazy-initialization=true",bug,https://github.com/spring-projects/spring-ai/issues/3868
+3871,2025-07-21,"Response from `ChatClient` Ends Before Entire Response Received (Observed w/Amazon Nova Pro)",bug,https://github.com/spring-projects/spring-ai/issues/3871
+3872,2025-07-21,"500 Internal Server Error When Calling OpenAI-Compatible API via WebClient in Docker  But Not Locally",question,https://github.com/spring-projects/spring-ai/issues/3872
+3873,2025-07-21,"API version not supported",bug,https://github.com/spring-projects/spring-ai/issues/3873
+3875,2025-07-22,"OpenAiChatModel observation lost response data for stream calling",bug,https://github.com/spring-projects/spring-ai/issues/3875
+3876,2025-07-22,"Vector Store Filter Expression does not support boolean types",bug,https://github.com/spring-projects/spring-ai/issues/3876
+3877,2025-07-22,"Auth (and others) context lost on MCP Tool call when using streaming chat model",bug,https://github.com/spring-projects/spring-ai/issues/3877
+3878,2025-07-22,"OpenAiApi object is not registered as a bean via AutoConfiguration",bug,https://github.com/spring-projects/spring-ai/issues/3878
+3879,2025-07-22,"SSE Server drops client connection at 5 min.",bug,https://github.com/spring-projects/spring-ai/issues/3879
+3880,2025-07-22,"When I specify the default Advisor myself  if I don't explicitly specify the default Advisor for the framework again  I will report an error when calling ChatClient.",bug,https://github.com/spring-projects/spring-ai/issues/3880
+3882,2025-07-22,"Can I contribute vLLM model support to Spring AI?",enhancement,https://github.com/spring-projects/spring-ai/issues/3882
+3890,2025-07-23,"Tool call results returned via ChatResponse lack identification metadata",enhancement,https://github.com/spring-projects/spring-ai/issues/3890
+3893,2025-07-23,"Tools Not Available when `ChatOptions` Set on Prompt",bug,https://github.com/spring-projects/spring-ai/issues/3893
+3895,2025-07-23,"ChatClient structured output - No access to metadata/token usage with .entity()",bug,https://github.com/spring-projects/spring-ai/issues/3895
+3897,2025-07-23,"Expose original tool name and client identifier in SyncMcpToolCallback’s & AsyncMcpToolCallback's ToolDefinition",enhancement,https://github.com/spring-projects/spring-ai/issues/3897
+3908,2025-07-25,"How to expose the tools defined by ToolCalling in Springai to users? What tools are available?",question,https://github.com/spring-projects/spring-ai/issues/3908
+3909,2025-07-25,"Problems existing in memory and tool display",bug,https://github.com/spring-projects/spring-ai/issues/3909
+3910,2025-07-25,"Feature HttpClient management approach",enhancement,https://github.com/spring-projects/spring-ai/issues/3910
+3923,2025-07-28,"Call mcpserver report   Session [missing_session_id] not found on the server",question,https://github.com/spring-projects/spring-ai/issues/3923
+3930,2025-07-28,"MessageChatMemoryAdvisor does not handle user message modification correctly",bug,https://github.com/spring-projects/spring-ai/issues/3930
+3935,2025-07-29,"How does the server receive identity authentication information?",question,https://github.com/spring-projects/spring-ai/issues/3935
+3937,2025-07-29,"An error occurred when using the TransformersEmbeddingModel: requestOptions cannot be null.",bug,https://github.com/spring-projects/spring-ai/issues/3937
+3938,2025-07-29,"How can I split a usable MCP URL into the ​​baseUri​​ and ​​sseEndpoint​​ required by Spring AI's ​​HttpClientSseClientTransport​​?",question,https://github.com/spring-projects/spring-ai/issues/3938
+3939,2025-07-29,"Auto-configuration dependency issues and ignoring vector databases can cause auto-configuration to not take effect",bug,https://github.com/spring-projects/spring-ai/issues/3939
+3942,2025-07-29,"Update `chatclient.adoc` for `call()` return values",documentation,https://github.com/spring-projects/spring-ai/issues/3942
+3946,2025-07-30,"Observability not effect in my code",question,https://github.com/spring-projects/spring-ai/issues/3946
+3947,2025-07-31,"MCP (using SSE) Connection failed when API scaled up to 2 or more.",question,https://github.com/spring-projects/spring-ai/issues/3947
+3951,2025-07-31,"Exception Stracktrace Logged if `AWS_REGION` Not Set",bug,https://github.com/spring-projects/spring-ai/issues/3951
+3954,2025-07-31,"How can I get the thinking content using a thinking model?",question,https://github.com/spring-projects/spring-ai/issues/3954
+3964,2025-08-01,"使用deepseek-r1 不支持流式响应吗",question,https://github.com/spring-projects/spring-ai/issues/3964
+3967,2025-08-01,"在响应的时候如何获取到记忆中的消息id",question,https://github.com/spring-projects/spring-ai/issues/3967
+3971,2025-08-01,"spring-ai-autoconfigure-mcp-server什么时候支持WebFluxStreamableServer",enhancement,https://github.com/spring-projects/spring-ai/issues/3971
+3972,2025-08-01,"MCP Server using STDIO - Attempting to user JSON RPC from Windows command line with partial success",question,https://github.com/spring-projects/spring-ai/issues/3972
+3982,2025-08-03,"I Hope @Tool Support DescriptionFactory Config，To Solution Dynamic description Scene",enhancement,https://github.com/spring-projects/spring-ai/issues/3982
+3983,2025-08-03,"MCP server Error state [CLOSE_CONNECTION_NOW] reported while processing request (SSE+HTTP)",bug,https://github.com/spring-projects/spring-ai/issues/3983
+3988,2025-08-04,"DeepSeekChatModel: role field sent as uppercase 'USER'  causes 422 error",bug,https://github.com/spring-projects/spring-ai/issues/3988
+3998,2025-08-04,"OllamaChatModel doesn't respect custom AbstractMessage's implementation",bug,https://github.com/spring-projects/spring-ai/issues/3998
+4001,2025-08-05,"In the chat scenario of Spring AI 1.0.0 version  the streaming return of interpreted information needs to include the search source. How was this scenario implemented?",question,https://github.com/spring-projects/spring-ai/issues/4001
+4002,2025-08-05,"tomcat can not shutdown",bug,https://github.com/spring-projects/spring-ai/issues/4002
+4007,2025-08-06,"duplicate issue: toolInput cannot be null or empty",bug,https://github.com/spring-projects/spring-ai/issues/4007
+4009,2025-08-06,"Add refresh and caching mechanisms to MCP ToolCallbackProvider",enhancement,https://github.com/spring-projects/spring-ai/issues/4009
+4025,2025-08-06,"I want to create list of dynamic tool or resources based on the user identification in MCP server using spring ai",question,https://github.com/spring-projects/spring-ai/issues/4025
+4026,2025-08-06,"I am not able to send event from mcp server to mcp client using existing established SSE connection.",question,https://github.com/spring-projects/spring-ai/issues/4026
+4076,2025-08-07,"Vertex RAG Corpus can be with RagResource in VertexAiGeminiChatModel",enhancement,https://github.com/spring-projects/spring-ai/issues/4076
+4079,2025-08-08,"Advisor context",enhancement,https://github.com/spring-projects/spring-ai/issues/4079
+4082,2025-08-08,"Occasionally  when Spring AI calls a llm  it reports a network error：HTTP/1.1 header parser received no bytes",bug,https://github.com/spring-projects/spring-ai/issues/4082
+4083,2025-08-08,"Occasionally  the mcp tool invoked by springai reports this error：Did not observe any item or terminal signal within 20000ms in 'Mono.deferContextual ⇢ at io.modelcontextprotocol.spec.McpClientSession.sendRequest(McpClientSession.java:233)'",question,https://github.com/spring-projects/spring-ai/issues/4083
+4089,2025-08-08,"The default order of SafeGuardAdvisor should be higher than MessageChatMemoryAdvisor",bug,https://github.com/spring-projects/spring-ai/issues/4089
+4096,2025-08-09,"Occasionally  when Spring AI calls a llm  it reports a network error：HTTP/1.1 header parser received no bytes",bug,https://github.com/spring-projects/spring-ai/issues/4096
+4097,2025-08-09,"400 Bad Request when using model 'gpt-5' with OpenAI ChatClient (works with gpt-4.1 and Anthropic models)",bug,https://github.com/spring-projects/spring-ai/issues/4097
+4101,2025-08-10,"OllamaChatModel bug",bug,https://github.com/spring-projects/spring-ai/issues/4101
+4103,2025-08-10,"Add timeout support for ChatClient API",enhancement,https://github.com/spring-projects/spring-ai/issues/4103
+4106,2025-08-10,"Missing contribution guidelines from documentation navigation menu",documentation,https://github.com/spring-projects/spring-ai/issues/4106
+4107,2025-08-10,"Access denied - path outside allowed directories: C:\Program Files not in C:\  D:\]]",bug,https://github.com/spring-projects/spring-ai/issues/4107
+4108,2025-08-10,"Client MCP SSE",bug,https://github.com/spring-projects/spring-ai/issues/4108
+4109,2025-08-10,"Enable passing of requestMetadata to the Bedrock Converse API.",enhancement,https://github.com/spring-projects/spring-ai/issues/4109
+4111,2025-08-10,"Request for feature: Add validator in ToolParam annotation",enhancement,https://github.com/spring-projects/spring-ai/issues/4111
+4113,2025-08-11,"MongoDB VoyageAI Embedding Model Support Request",enhancement,https://github.com/spring-projects/spring-ai/issues/4113
+4114,2025-08-11,"tool call stream error fix suggestions for qwen3",bug,https://github.com/spring-projects/spring-ai/issues/4114
+4118,2025-08-11,"Token Count Using Spring AI ChatClient Is Much Higher Than Directly Calling the LLM SDK",bug,https://github.com/spring-projects/spring-ai/issues/4118
+4120,2025-08-11,"Add ability to modify the schema generation",enhancement,https://github.com/spring-projects/spring-ai/issues/4120
+4125,2025-08-12,"Support Batch Mode for Vertex AI",enhancement,https://github.com/spring-projects/spring-ai/issues/4125
+4127,2025-08-13,"[BUG] McpSyncClientCustomizer sampling method has concurrency safety issues with shared state",bug,https://github.com/spring-projects/spring-ai/issues/4127
+4128,2025-08-13,"RAG causes memory loss in large models",question,https://github.com/spring-projects/spring-ai/issues/4128
+4129,2025-08-13,"The contributor link in the release notes is incorrect",documentation,https://github.com/spring-projects/spring-ai/issues/4129
+4130,2025-08-13,"similaritySearch throwing Exception due to schema name",bug,https://github.com/spring-projects/spring-ai/issues/4130
+4137,2025-08-13,"Make OpenAiChatClientIT more robust",enhancement,https://github.com/spring-projects/spring-ai/issues/4137
+4138,2025-08-13,"MCP-Server -- Configuration Validation enforcement needed: The same sse-endpoint and the same sse-message-endpoint causes Session ID not found errors for some MCP Clients (OpenAI MCP-Client)",enhancement,https://github.com/spring-projects/spring-ai/issues/4138
+4142,2025-08-14,"Injection of HttpClient.Builder for SseHttpClientTransportAutoConfiguration",enhancement,https://github.com/spring-projects/spring-ai/issues/4142
+4143,2025-08-14,"Support declarative way to load prompts",enhancement,https://github.com/spring-projects/spring-ai/issues/4143
+4162,2025-08-15,"SpringAI + LLM engineering platforms",question,https://github.com/spring-projects/spring-ai/issues/4162
+4163,2025-08-15,"User Prompt Template Variable Substitution Not Working After Upgrading from 1.0.0-M7.MT3 to 1.0.1.MT1",bug,https://github.com/spring-projects/spring-ai/issues/4163
+4167,2025-08-15,"Add ability to configure custom HTTP headers at ChatClient.Builder",enhancement,https://github.com/spring-projects/spring-ai/issues/4167
+4168,2025-08-16,"MCP server does not work with custom server.servlet.context-path",bug,https://github.com/spring-projects/spring-ai/issues/4168
+4169,2025-08-16,"When the client is being built and the defaultOptions are added  the tool cannot be invoked",bug,https://github.com/spring-projects/spring-ai/issues/4169
+4170,2025-08-16,"Chat memory advisor causes message ordering problem with default system message prompt",bug,https://github.com/spring-projects/spring-ai/issues/4170
+4171,2025-08-17,"ChatClientInputContentObservationFilter no such class",bug,https://github.com/spring-projects/spring-ai/issues/4171
+4173,2025-08-17,"'Error from MCP server: SseError: SSE error: TypeError: terminated: other side closed'",bug,https://github.com/spring-projects/spring-ai/issues/4173
+4176,2025-08-18,"MCP：User input is being altered before tool invocation",bug,https://github.com/spring-projects/spring-ai/issues/4176
+4178,2025-08-18,"Possibility to configure MCP Client so it uses an existing OAuth Token",enhancement,https://github.com/spring-projects/spring-ai/issues/4178
+4184,2025-08-19,"TikaDocumentReader loads the file  and the reading result has a certain chance of garbled characters",bug,https://github.com/spring-projects/spring-ai/issues/4184
+4185,2025-08-19,"Swagger integration not working with Spring AI unless using springdoc-openapi version 2.8.5",bug,https://github.com/spring-projects/spring-ai/issues/4185
+4194,2025-08-20,"ModelOptionsUtils.merge() fails with DefaultToolCallingChatOptions due to missing @JsonProperty annotations",bug,https://github.com/spring-projects/spring-ai/issues/4194
+4200,2025-08-21,"When using vectorStore.add to store LocalDateTime  an exception occurs.",bug,https://github.com/spring-projects/spring-ai/issues/4200
+4206,2025-08-21,"Introduce a specialization of `@Component` for tools and auto-configure them for MCP server",enhancement,https://github.com/spring-projects/spring-ai/issues/4206
+4207,2025-08-21,"MCP tool not invoked when using streaming with .content()",bug,https://github.com/spring-projects/spring-ai/issues/4207
+4212,2025-08-21,"MessageChatMemoryAdvisor not working proper. It add privious chat history into msg but opneAI can't use that memory to response.",bug,https://github.com/spring-projects/spring-ai/issues/4212
+4213,2025-08-21,"Bug: Groq API tests are disabled despite API being operational",bug,https://github.com/spring-projects/spring-ai/issues/4213
+4217,2025-08-22,"PDF reading bug fix not back ported to 1.0.x",bug,https://github.com/spring-projects/spring-ai/issues/4217
+4221,2025-08-22,"Support for new Open AI Responses API",enhancement,https://github.com/spring-projects/spring-ai/issues/4221
+4226,2025-08-25,"MCP to support stateless_http=True",enhancement,https://github.com/spring-projects/spring-ai/issues/4226
+4227,2025-08-25,"reids RAG show 'No such index'",bug,https://github.com/spring-projects/spring-ai/issues/4227
+4228,2025-08-25,"In RAG   how can i delete all data in for some index?",question,https://github.com/spring-projects/spring-ai/issues/4228
+4230,2025-08-25,"VertexAiGeminiChatModel doesn't handle tool response of basic types (i.e. String  Number  boolean  List<String>  etc.) - throws exception",bug,https://github.com/spring-projects/spring-ai/issues/4230
+4232,2025-08-25,"`RewriteQueryTransformer` should allow custom prompts without {target} placeholder",enhancement,https://github.com/spring-projects/spring-ai/issues/4232
+4235,2025-08-25,"Add support for OpenAI service_tier in OpenAiChatOptions",enhancement,https://github.com/spring-projects/spring-ai/issues/4235
+4240,2025-08-26,"Improve support of application.yaml",enhancement,https://github.com/spring-projects/spring-ai/issues/4240
+4247,2025-08-27,"Stream response support entity",question,https://github.com/spring-projects/spring-ai/issues/4247
+4248,2025-08-27,"Using VertexAI Embeddings model backed by the Predict API over gRPC is extremely slow",bug,https://github.com/spring-projects/spring-ai/issues/4248
+4251,2025-08-27,"`TemplateRenderer` should support retrieving required variables from the template.",enhancement,https://github.com/spring-projects/spring-ai/issues/4251
+4254,2025-08-27,"Parallel Tool Execution",enhancement,https://github.com/spring-projects/spring-ai/issues/4254
+4258,2025-08-28,"Migrate Google Vertex AI integration from google-cloud-vertexai to google-genai (Imagen & Gemini)",enhancement,https://github.com/spring-projects/spring-ai/issues/4258
+4261,2025-08-28,"Add Support for AzureOpenAI based64 format embedding responses",enhancement,https://github.com/spring-projects/spring-ai/issues/4261
+4262,2025-08-28,"Bug Report: Version Incompatibility Between Spring AI Ollama and PGVector Causes Missing Bean Error",bug,https://github.com/spring-projects/spring-ai/issues/4262
+4269,2025-08-29,"Optimization of thinking content acquisition in thinking models",enhancement,https://github.com/spring-projects/spring-ai/issues/4269
+4270,2025-08-29,"Add documentation for the new Spring AI - Google GenAI integration module",documentation,https://github.com/spring-projects/spring-ai/issues/4270
+4271,2025-08-30,"MessageChatMemoryAdvisor 会将历史的会话内容，再次记录",bug,https://github.com/spring-projects/spring-ai/issues/4271
+4273,2025-08-31,"MCP SSE BUG",bug,https://github.com/spring-projects/spring-ai/issues/4273
+4275,2025-08-31,"Add RedissonConnectionFactory in RedisVectorStoreAutoConfiguration",enhancement,https://github.com/spring-projects/spring-ai/issues/4275
+4276,2025-08-31,"Feature Request: customize OpenAi response rate-limit parsing",enhancement,https://github.com/spring-projects/spring-ai/issues/4276
+4281,2025-09-01,"[Documentation] Broken links in spring-ai-bedrock README.md",documentation,https://github.com/spring-projects/spring-ai/issues/4281
+4282,2025-09-01,"Feature Request: Add support for 360 ZhiNao Model",enhancement,https://github.com/spring-projects/spring-ai/issues/4282
+4284,2025-09-01,"ollama  chatmodel  think param  is not being processed or handled.",bug,https://github.com/spring-projects/spring-ai/issues/4284
+4293,2025-09-02,"Error when using TikaDocumentReader",bug,https://github.com/spring-projects/spring-ai/issues/4293
+4296,2025-09-03,"Add support for ByteDance's LLM doubao-seed-1-6-thinking",enhancement,https://github.com/spring-projects/spring-ai/issues/4296
+4305,2025-09-04,"Add headers support for mcp clients",enhancement,https://github.com/spring-projects/spring-ai/issues/4305
+4311,2025-09-04,"is any way to add a spring bean method to the ToolCallback list as default.",enhancement,https://github.com/spring-projects/spring-ai/issues/4311
+4312,2025-09-04,"OpenAI Web Search is out of preview",enhancement,https://github.com/spring-projects/spring-ai/issues/4312
+4315,2025-09-04,"Tool Messages not stored in Memory (esp. when using .stream.chatClientResponse())",question,https://github.com/spring-projects/spring-ai/issues/4315
+4319,2025-09-05,"Bug description When both spring.application.name and spring.ai.mcp.server.name are configured in MCP server  client cannot connect to or call server tools due to name resolution conflict.",bug,https://github.com/spring-projects/spring-ai/issues/4319
+4322,2025-09-05,"SSE Connection Closes Immediately After Connecting",bug,https://github.com/spring-projects/spring-ai/issues/4322
+4325,2025-09-05,"Make Anthropic prompt caching message-type aware (TTLs  eligibility  min-size) and optimize cache-block usage",enhancement,https://github.com/spring-projects/spring-ai/issues/4325
+4336,2025-09-08,"Enhance BeanOutputConverter to trim Preamble",enhancement,https://github.com/spring-projects/spring-ai/issues/4336
+4337,2025-09-08,"equals hashCode toString auto-generate template",question,https://github.com/spring-projects/spring-ai/issues/4337
+4339,2025-09-08,"Enforce Maven build failure when a Java preview feature is used",enhancement,https://github.com/spring-projects/spring-ai/issues/4339
+4343,2025-09-09,"Rerank Model Support Plan",enhancement,https://github.com/spring-projects/spring-ai/issues/4343
+4345,2025-09-09,"How can spring ai obtain the inference content in the reasoning_comtent attribute returned by the model? Spring ai has not transmitted it transparently. How can we solve this problem",enhancement,https://github.com/spring-projects/spring-ai/issues/4345
+4348,2025-09-09,"1.0.1版本命中无参工具报“toolInput cannot be null or empty”错误",bug,https://github.com/spring-projects/spring-ai/issues/4348
+4355,2025-09-10,"I have discovered a bug ---- Custom Advisor cannot obtain token consumption quantity",bug,https://github.com/spring-projects/spring-ai/issues/4355
+4356,2025-09-10,"How to dynamically create and update tools on the server-side of the MCP server implemented  instead of just writing the tool method through tool annotations",enhancement,https://github.com/spring-projects/spring-ai/issues/4356
+4357,2025-09-10,"Support metadata-only filtering in PgVectorStore similarity search when query is empty",enhancement,https://github.com/spring-projects/spring-ai/issues/4357
+4360,2025-09-10,"Add support in Spring AI to allow direct use of an existing OpenAI Vector Store",enhancement,https://github.com/spring-projects/spring-ai/issues/4360
+4367,2025-09-11,"add options for not aggregate toolCallback for stream request",enhancement,https://github.com/spring-projects/spring-ai/issues/4367
+4372,2025-09-11,"@McpTool Does Not Auto-Work With Stateless Transport",bug,https://github.com/spring-projects/spring-ai/issues/4372
+4373,2025-09-11,"Invalid Output Schema for Tools Returning Collections",bug,https://github.com/spring-projects/spring-ai/issues/4373
+4379,2025-09-12,"The bug of chatClient#system",bug,https://github.com/spring-projects/spring-ai/issues/4379
+4381,2025-09-12,"OpenAiChatModel call fails with 'you must provide a model parameter' error",bug,https://github.com/spring-projects/spring-ai/issues/4381
+4385,2025-09-13,"It is recommended to add SpEL expression support to the @Tool annotation.",enhancement,https://github.com/spring-projects/spring-ai/issues/4385
+4390,2025-09-15,"Make ToolCallResultConverter a spring bean",enhancement,https://github.com/spring-projects/spring-ai/issues/4390
+4393,2025-09-15,"OpenAiChatModel call fails with 'you must provide a model parameter' error",bug,https://github.com/spring-projects/spring-ai/issues/4393
+4394,2025-09-15,"spring-ai-1-1-0-M1  WebMvcStatelessServerTransport   request header content type",bug,https://github.com/spring-projects/spring-ai/issues/4394
+4397,2025-09-15,"Updated Google GenAI Dependencies to the latest versions for Spring AI Modules",enhancement,https://github.com/spring-projects/spring-ai/issues/4397
+4413,2025-09-18,"ChatResponse `getResult` method implementation is not consist with interface `ModelResponse` which the package is annotated with `@NonNullApi`",bug,https://github.com/spring-projects/spring-ai/issues/4413
+4414,2025-09-18,"Thinking and toolName content sent from Ollama is lost in merge of ChatResponse.message in Spring AI ver 1.0.2",bug,https://github.com/spring-projects/spring-ai/issues/4414
+4422,2025-09-19,"Generated JSON schema fails strict mode checks of Azure",bug,https://github.com/spring-projects/spring-ai/issues/4422
+4423,2025-09-19,"#3915 This submission may cause a MCP tool execution exception  resulting in the abandonment of all tool results.",bug,https://github.com/spring-projects/spring-ai/issues/4423
+4424,2025-09-19,"Request to capture thinkingTokens in Google-GenAI Library",enhancement,https://github.com/spring-projects/spring-ai/issues/4424
+4425,2025-09-19,"OpenAiApi object is not registered as a bean via AutoConfiguration",bug,https://github.com/spring-projects/spring-ai/issues/4425
+4426,2025-09-19,"Support Gemini Structured Outputs",enhancement,https://github.com/spring-projects/spring-ai/issues/4426
+4428,2025-09-19,"TextSplitter loses Document score and parent tracking information during splitting",bug,https://github.com/spring-projects/spring-ai/issues/4428
+4432,2025-09-20,"Why do some of my large model tool call requests not enter the tool but return directly?为什么有时我的大模型的工具调用请求没有进入工具，而是直接返回",question,https://github.com/spring-projects/spring-ai/issues/4432
+4433,2025-09-20,"Access all conversation IDs through the `ChatMemory` interface",enhancement,https://github.com/spring-projects/spring-ai/issues/4433
+4434,2025-09-21,"How spring-ai-starter-mcp-server-webflux honours non-blocking behaviour with Tool response being always synchronous?",question,https://github.com/spring-projects/spring-ai/issues/4434
+4438,2025-09-22,"Feature Request: embedding request can support header like OpenAiChatOptions ?",enhancement,https://github.com/spring-projects/spring-ai/issues/4438
+4446,2025-09-22,"BeanOutputConverter enhancement - handling unicode quotation marks in Json response",bug,https://github.com/spring-projects/spring-ai/issues/4446
+4448,2025-09-23,"with 1.1.0-snapshot and 1.1.0-M1 can't call the mcp server by SSE in the starter-webmvc-server status: 404  error: Not Found",bug,https://github.com/spring-projects/spring-ai/issues/4448
+4450,2025-09-23,"Milvus support MilvusClientV2",enhancement,https://github.com/spring-projects/spring-ai/issues/4450
+4454,2025-09-23,"`ZhiPuAiAssistantMessage.builder()` returned an unexpected type",bug,https://github.com/spring-projects/spring-ai/issues/4454
+4455,2025-09-23,"Support for AWS Bedrock BidirectionalStream",enhancement,https://github.com/spring-projects/spring-ai/issues/4455
+4458,2025-09-24,"Can anyone help solve this problem--Custom Advisor cannot obtain token consumption quantity",question,https://github.com/spring-projects/spring-ai/issues/4458
+4461,2025-09-24,"Thinking and toolName content sent from Ollama is lost in merge of ChatResponse.message in Spring AI ver 1.0.2",bug,https://github.com/spring-projects/spring-ai/issues/4461
+4462,2025-09-24,"Vector store support similarity search using vectors  支持使用向量进行相似度搜索",enhancement,https://github.com/spring-projects/spring-ai/issues/4462
+4464,2025-09-24,"Infinite tool calling loop with tool_choice: function",bug,https://github.com/spring-projects/spring-ai/issues/4464
+4465,2025-09-24,"Optimize SQL query for pgvector similarity search",enhancement,https://github.com/spring-projects/spring-ai/issues/4465
+4468,2025-09-25,"org.springframework.ai.chat.model.ToolContext No Creators  like default construct  exist): cannot deserialize from Object value (no delegate- or property-based Creator",bug,https://github.com/spring-projects/spring-ai/issues/4468
+4479,2025-09-26,"Unable to specify custom Jackson object mapper when using @McpTool",bug,https://github.com/spring-projects/spring-ai/issues/4479
+4480,2025-09-26,"My image list is not sent in the request",bug,https://github.com/spring-projects/spring-ai/issues/4480
+4481,2025-09-26,"deserialization doesn't work with kotlin and @McpToolParam",bug,https://github.com/spring-projects/spring-ai/issues/4481
+4482,2025-09-26,"Only process annotated function parameters",enhancement,https://github.com/spring-projects/spring-ai/issues/4482
+4484,2025-09-26,"support for @AuthenticationPrincipal",enhancement,https://github.com/spring-projects/spring-ai/issues/4484
+4485,2025-09-27,"@McpTool annotated suspending functions are ignored in ASYNC server mode",bug,https://github.com/spring-projects/spring-ai/issues/4485
+4486,2025-09-27,"@JsonUnwrapped-like annotation for @McpTool parameters",enhancement,https://github.com/spring-projects/spring-ai/issues/4486
+4487,2025-09-27,"@McpTool output schema generation ignores Jackson annotations",bug,https://github.com/spring-projects/spring-ai/issues/4487
+4488,2025-09-27,"Ability to react to exceptions thrown by @McpTool methods",enhancement,https://github.com/spring-projects/spring-ai/issues/4488
+4491,2025-09-27,"Can't register AsyncToolSpecification directly",bug,https://github.com/spring-projects/spring-ai/issues/4491
+4493,2025-09-28,"MCP Server session has wrong session id",bug,https://github.com/spring-projects/spring-ai/issues/4493
+4498,2025-09-29,"Milvus向量化存储的问题",bug,https://github.com/spring-projects/spring-ai/issues/4498
+4502,2025-09-29,"Can someone help me with video recognition",question,https://github.com/spring-projects/spring-ai/issues/4502
+4518,2025-09-30,"Enhancement: Return fallback message when ToolExecutionException#getMessage() is null or blank",enhancement,https://github.com/spring-projects/spring-ai/issues/4518
+4519,2025-09-30,"Openrouter model support",enhancement,https://github.com/spring-projects/spring-ai/issues/4519
+4527,2025-10-01,"Enhancement: Return fallback message when ToolExecutionException#getMessage() is null or blank",enhancement,https://github.com/spring-projects/spring-ai/issues/4527
+4561,2025-10-07,"Client stops after initialization",bug,https://github.com/spring-projects/spring-ai/issues/4561
+4577,2025-10-09,"Can someone help  When I upload an MP4 video  there will be an error that recognizes the video as an image",question,https://github.com/spring-projects/spring-ai/issues/4577
+4615,2025-10-12,"not support playwright-mcp",bug,https://github.com/spring-projects/spring-ai/issues/4615
+4634,2025-10-15,"Fix AzureOpenAiChatAutoConfiguration auto-configuration",bug,https://github.com/spring-projects/spring-ai/issues/4634
+4655,2025-10-17,"Return Direct - multiple returns",bug,https://github.com/spring-projects/spring-ai/issues/4655
+4659,2025-10-17,"Provide an official PDF download for the Spring AI reference documentation",enhancement,https://github.com/spring-projects/spring-ai/issues/4659
+4663,2025-10-18,"Add createModel support in OllamaApi",enhancement,https://github.com/spring-projects/spring-ai/issues/4663
+4668,2025-10-19,"docs: Misleading documentation regarding `VectorStore` schema initialization",documentation,https://github.com/spring-projects/spring-ai/issues/4668
+4690,2025-10-21,"Support @Hidden on enums and object fields read by @MCPTool",enhancement,https://github.com/spring-projects/spring-ai/issues/4690
+4691,2025-10-21,"Do not swallow unhandled exceptions",bug,https://github.com/spring-projects/spring-ai/issues/4691
+4692,2025-10-21,"Support JsonFormat when using generateOutputSchema",bug,https://github.com/spring-projects/spring-ai/issues/4692
+4693,2025-10-21,"Use @Schema when possible",bug,https://github.com/spring-projects/spring-ai/issues/4693
+4694,2025-10-21,"Undesired and confusing logging",bug,https://github.com/spring-projects/spring-ai/issues/4694
+4695,2025-10-22,"Missing handler for notification type: notifications/initialized",bug,https://github.com/spring-projects/spring-ai/issues/4695
+4696,2025-10-22,"VertexAiTextEmbeddingModelName contains only expired models",bug,https://github.com/spring-projects/spring-ai/issues/4696
+4699,2025-10-22,"If the parameter of the tool is empty  after the framework calls the tool  the Flux stream returns empty content",bug,https://github.com/spring-projects/spring-ai/issues/4699
+4701,2025-10-23,"spring-ai 1.0.3 stream result line break:'\n' not receive",bug,https://github.com/spring-projects/spring-ai/issues/4701
+4706,2025-10-23,"Include native metadata in EmbeddingResponse",enhancement,https://github.com/spring-projects/spring-ai/issues/4706
+4707,2025-10-23,"Spring AI 1.0.3 have a bug CVE ID is CVE-2025-48989",bug,https://github.com/spring-projects/spring-ai/issues/4707
+4714,2025-10-24,"Spring AI 1.1.0-M3 + SpringBoot 3.5.7 + GraalVM 25 = java.lang.IllegalArgumentException: scheduler cannot be null",bug,https://github.com/spring-projects/spring-ai/issues/4714
+4717,2025-10-24,"Embedded LLM or CLI AI Agent In Spring Boot(like Embedded Tomcat)",enhancement,https://github.com/spring-projects/spring-ai/issues/4717
+4720,2025-10-24,"ResponseErrorHandler used in SpringAiRetryAutoConfiguration fails with Spring Framework 7.x",bug,https://github.com/spring-projects/spring-ai/issues/4720
+4727,2025-10-25,"Could be a Diagram/Representation Issue",question,https://github.com/spring-projects/spring-ai/issues/4727
+4728,2025-10-25,"Add support for Replicate.com",enhancement,https://github.com/spring-projects/spring-ai/issues/4728
+4732,2025-10-26,"Provide a way to log the final request before it goes to Model and final request after it is processed by all other Advisors in org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor",enhancement,https://github.com/spring-projects/spring-ai/issues/4732
+4733,2025-10-27,"ChatVertexAI InvalidArgument Error  (Gemini 2.5 Flash Model)",bug,https://github.com/spring-projects/spring-ai/issues/4733
+4734,2025-10-27,"No ToolCallback found for tool name:",question,https://github.com/spring-projects/spring-ai/issues/4734
+4735,2025-10-27,"Getting textContent but method name getText causes serialization failure issue !!!!",bug,https://github.com/spring-projects/spring-ai/issues/4735
+4738,2025-10-27,"Support a way to listen to the major lifecycle phases of the protocol on both MCP Server and Client side.",enhancement,https://github.com/spring-projects/spring-ai/issues/4738
+4741,2025-10-28,"Will ToolCallback support streaming and processing of multi-modal resources?",question,https://github.com/spring-projects/spring-ai/issues/4741
+4743,2025-10-28,"add metadata in tool/list",enhancement,https://github.com/spring-projects/spring-ai/issues/4743
+4747,2025-10-28,"Refactor APIs to return response body instead of ResponseEntity",enhancement,https://github.com/spring-projects/spring-ai/issues/4747
+4748,2025-10-28,"ChatClient eagerly retrieves ToolCallbacks during configuration",bug,https://github.com/spring-projects/spring-ai/issues/4748
+4750,2025-10-28,"Report network error HTTP/1.1 header parser received no bytes when base url is configured as IP and port",bug,https://github.com/spring-projects/spring-ai/issues/4750
+4754,2025-10-28,"Docs: Update Pinecone Namespace note for free tier support (spring-ai-docs)",documentation,https://github.com/spring-projects/spring-ai/issues/4754
+4755,2025-10-29,"Add asynchronous tool calling support for performance optimization",enhancement,https://github.com/spring-projects/spring-ai/issues/4755
+4762,2025-10-30,"milvus can not work whith spring boot  spring ai is：1.0.3",bug,https://github.com/spring-projects/spring-ai/issues/4762
+4763,2025-10-30,"Spring AI ChatModel Affects Performance of Other MVC Methods",bug,https://github.com/spring-projects/spring-ai/issues/4763
+4765,2025-10-30,"OpenSearch changed cosine similarity score in 2.19",bug,https://github.com/spring-projects/spring-ai/issues/4765
+4770,2025-10-31,"The `VectorStore` has poor scalability as it is limited by the `Document` class. It is desired to be able to customize the extension of the `Document` class to complete custom retrieval logic",enhancement,https://github.com/spring-projects/spring-ai/issues/4770
+4772,2025-10-31,"Mcptool outputSchema Missing field description",bug,https://github.com/spring-projects/spring-ai/issues/4772
+4773,2025-10-31,"ToolContext from MCP Client is lost in Spring AI MCP Server",bug,https://github.com/spring-projects/spring-ai/issues/4773
+4781,2025-11-02,"We need the think parameter of ollama to allow users to decide whether to turn on or off think. Currently  we cannot control the model to stop thinking",enhancement,https://github.com/spring-projects/spring-ai/issues/4781
+4782,2025-11-02,"Vector Store implementation for Apache Solr",enhancement,https://github.com/spring-projects/spring-ai/issues/4782
+4784,2025-11-03,"OllamaApi.ChatRequest missing system parameter support",enhancement,https://github.com/spring-projects/spring-ai/issues/4784
+4786,2025-11-03,"Support customized headers for SSE based MCP Client",enhancement,https://github.com/spring-projects/spring-ai/issues/4786
+4787,2025-11-03,"DefaultToolExecutionExceptionProcessor should include exception when logging",enhancement,https://github.com/spring-projects/spring-ai/issues/4787
+4796,2025-11-03,"Add support for listing models and updating model config with the GenAI SDK",enhancement,https://github.com/spring-projects/spring-ai/issues/4796
+4797,2025-11-03,"[Bug] Gemini requests failed with 404 error",bug,https://github.com/spring-projects/spring-ai/issues/4797
+4799,2025-11-04,"MCP tool not invoked when using .entity(Class) with ChatClient (version 1.1.0-M4)",bug,https://github.com/spring-projects/spring-ai/issues/4799
+4805,2025-11-05,"ObjectMapper with @Primary annotation causing Exception",bug,https://github.com/spring-projects/spring-ai/issues/4805
+4819,2025-11-06,"NullPointerException with Ollama + streaming + image",bug,https://github.com/spring-projects/spring-ai/issues/4819
+4823,2025-11-07,"MongoDBAtlasVectorStore ignores custom pathName and always writes embeddings to 'embedding' field",bug,https://github.com/spring-projects/spring-ai/issues/4823
+4825,2025-11-07,"In the output parameters of the tool  properties annotated with @McpToolParam cannot be null",bug,https://github.com/spring-projects/spring-ai/issues/4825
+4826,2025-11-07,"Expose seed in Vertex AI Gemini configuration",enhancement,https://github.com/spring-projects/spring-ai/issues/4826
+4831,2025-11-08,"Testcontainers support for MongoDB Atlas is still broken",bug,https://github.com/spring-projects/spring-ai/issues/4831
+4836,2025-11-10,"progressToken type mismatch breaks progress callback between spring-ai and python-sdk",bug,https://github.com/spring-projects/spring-ai/issues/4836
+4837,2025-11-10,"`ToolDefinition.outputSchema` and Jackson annotation support",enhancement,https://github.com/spring-projects/spring-ai/issues/4837
+4838,2025-11-10,"Inject jackson `ObjectMapper` configured via DI in `ToolCallResultConverter`",enhancement,https://github.com/spring-projects/spring-ai/issues/4838
+4839,2025-11-10,"ChatMemory - MongoDB - TTL & automatic index creation configuration not working properly",bug,https://github.com/spring-projects/spring-ai/issues/4839
+4845,2025-11-11,"The exception handling in ChromaAPI when working with collections seems to be incorrect",bug,https://github.com/spring-projects/spring-ai/issues/4845
+4849,2025-11-11,"Schema is not re-initialized when using PGVector VectorStore",bug,https://github.com/spring-projects/spring-ai/issues/4849
+4865,2025-11-13,"Image Model Amazon Nova Canvas Support",enhancement,https://github.com/spring-projects/spring-ai/issues/4865
+4866,2025-11-13,"Ollama Streaming API does not return 'thinking' metadata in ChatResponse",bug,https://github.com/spring-projects/spring-ai/issues/4866
+4869,2025-11-13,"Add TOON (Token-Oriented Object Notation) Support",enhancement,https://github.com/spring-projects/spring-ai/issues/4869
+4870,2025-11-13,"spring-ai 1.1.0-offical  Ollama Qwen3 32B stream chat not return \n",bug,https://github.com/spring-projects/spring-ai/issues/4870
+4871,2025-11-13,"How to reject the tool calling while using `User-Controlled Tool Execution`",question,https://github.com/spring-projects/spring-ai/issues/4871
+4872,2025-11-13,"Support configuring BedrockCacheOptions via application.properties",enhancement,https://github.com/spring-projects/spring-ai/issues/4872
+4880,2025-11-14,"Retrieve data format issue",bug,https://github.com/spring-projects/spring-ai/issues/4880
+4882,2025-11-14,"spring-ai-starter-mcp-server-webmvc:1.1.0 McpTool cannot found  in StatelessServerSpecificationFactoryAutoConfiguration#toolSpecs",bug,https://github.com/spring-projects/spring-ai/issues/4882
+4888,2025-11-16,"Simplify modifying chat responses in advisors",enhancement,https://github.com/spring-projects/spring-ai/issues/4888
+4889,2025-11-16,"Add Anthropic Claude Structured Output support",enhancement,https://github.com/spring-projects/spring-ai/issues/4889
+4897,2025-11-17,"FunctionToolCallback conversion in ToolCallbacks",question,https://github.com/spring-projects/spring-ai/issues/4897
+4898,2025-11-17,"AsyncMcpToolCallbackProvider block()/blockFirst()/blockLast() are blocking  which is not supported ",bug,https://github.com/spring-projects/spring-ai/issues/4898
+4899,2025-11-17,"Provide Infinispan Vector Store",enhancement,https://github.com/spring-projects/spring-ai/issues/4899
+4901,2025-11-17,"Expose raw provider response (including custom fields) in Spring AI client responses",enhancement,https://github.com/spring-projects/spring-ai/issues/4901
+4902,2025-11-18,"RelevancyEvaluator problem",bug,https://github.com/spring-projects/spring-ai/issues/4902
+4910,2025-11-19,"Embedding generation fails in 1.1.0  worked in 1.0.3",bug,https://github.com/spring-projects/spring-ai/issues/4910
+4911,2025-11-19,"Support for Gemini 3 model family",enhancement,https://github.com/spring-projects/spring-ai/issues/4911
+4914,2025-11-19,"spring-ai-deepseek SDK supports both thinking and non thinking models for the same model",enhancement,https://github.com/spring-projects/spring-ai/issues/4914
+4917,2025-11-19,"IllegalArgumentException: Class must not be null after upgrading to Spring AI MCP Client 1.1.0",bug,https://github.com/spring-projects/spring-ai/issues/4917
+4923,2025-11-20,"MongoChatMemoryRepository not working",bug,https://github.com/spring-projects/spring-ai/issues/4923
+4927,2025-11-20,"Add support for verbosity parameter in AzureOpenAiChatOptions for GPT-5 models",enhancement,https://github.com/spring-projects/spring-ai/issues/4927
+4930,2025-11-20,"Bedrock token cache read/write metric",bug,https://github.com/spring-projects/spring-ai/issues/4930
+4931,2025-11-21,"PSQLException: 错误: column does not have dimensions",bug,https://github.com/spring-projects/spring-ai/issues/4931
+4933,2025-11-21,"OllamaApi.ChatResponse.model field is not correctly merged in OllamaApiHelper.merge(ChatResponse  ChatResponse)",bug,https://github.com/spring-projects/spring-ai/issues/4933
+4934,2025-11-21,"Add HTTP client configuration support for Spring AI models",enhancement,https://github.com/spring-projects/spring-ai/issues/4934
+4944,2025-11-23,"McpServer.sync(...).immediateExecution(true) property does not exist in new version of spring-ai-starter-mcp-server-webmvc",bug,https://github.com/spring-projects/spring-ai/issues/4944
+4945,2025-11-24,"Streaming Tool Calls problem in Observation",question,https://github.com/spring-projects/spring-ai/issues/4945
+4946,2025-11-24,"Create top level ChatClient configuration properties",enhancement,https://github.com/spring-projects/spring-ai/issues/4946
+4947,2025-11-24,"Lazy ToolCallbackConverterAutoConfiguration",enhancement,https://github.com/spring-projects/spring-ai/issues/4947
+4952,2025-11-25,"ChatClient advisors NPE when context contains null values",bug,https://github.com/spring-projects/spring-ai/issues/4952
+4954,2025-11-25,"UserMessage upload PDF cannot read",bug,https://github.com/spring-projects/spring-ai/issues/4954
+4958,2025-11-25,"feat: Provide Toolname to ToolContextToMcpMetaConverter.convert",enhancement,https://github.com/spring-projects/spring-ai/issues/4958
+4959,2025-11-25,"400 error message returned from OpenAi LLM model lost when converting ChatCompletionChunk.",bug,https://github.com/spring-projects/spring-ai/issues/4959
+4967,2025-11-26,"Stateless connection properties document is wrong",documentation,https://github.com/spring-projects/spring-ai/issues/4967
+4969,2025-11-26,"Support for Extensible API Parameters in Chat Clients",enhancement,https://github.com/spring-projects/spring-ai/issues/4969
+4974,2025-11-26,"PagePdfDocumentReader creates text containing null bytes: invalid byte sequence for encoding 'UTF8': 0x00",bug,https://github.com/spring-projects/spring-ai/issues/4974
+4979,2025-11-27,"How can I get information about the tool being called",question,https://github.com/spring-projects/spring-ai/issues/4979
+5007,2025-12-02,"Gemini on google-genai: Incorrect handling when responses contain both text and function call parts",bug,https://github.com/spring-projects/spring-ai/issues/5007
+5013,2025-12-03,"ToolResponseMessage responses is empty",bug,https://github.com/spring-projects/spring-ai/issues/5013
+5015,2025-12-03,"ChatClientMessageAggregator aggregate 未考虑 thinking 结果聚合",bug,https://github.com/spring-projects/spring-ai/issues/5015
+5016,2025-12-03,"Azure OpenAI gpt-5.1-chat-2025-11-13 {'error':{'message':'The deployment doesn't support logprobs request parameter.' 'type':'invalid_request_error' 'code':'422'}}",bug,https://github.com/spring-projects/spring-ai/issues/5016
+5018,2025-12-03,"Support Gemini Grounding with Google Maps",enhancement,https://github.com/spring-projects/spring-ai/issues/5018
+5021,2025-12-03,"Remove default temperature option from the models",enhancement,https://github.com/spring-projects/spring-ai/issues/5021
+5022,2025-12-03,"DeepSeekChatModel broken by HTTP/2 stream reset – worked previously  now fails with RST_STREAM",bug,https://github.com/spring-projects/spring-ai/issues/5022
+5024,2025-12-04,"Zhipu AI model fails to retrieve usage info from ChatResponse upon chat completion",bug,https://github.com/spring-projects/spring-ai/issues/5024
+5029,2025-12-04,"Using OpenAI's call method for invocation  the reasoning content cannot be retrieved from the final ChatResponse",bug,https://github.com/spring-projects/spring-ai/issues/5029
+5042,2025-12-05,"StTemplateRenderer throws runtime exception even with ValidationMode.WARN",bug,https://github.com/spring-projects/spring-ai/issues/5042
+5047,2025-12-05,"Request for VectoreStore support for SQLServer",enhancement,https://github.com/spring-projects/spring-ai/issues/5047
+5050,2025-12-06,"McpSyncRequestContext.elicit(...) does not set progressToken",bug,https://github.com/spring-projects/spring-ai/issues/5050
+5060,2025-12-08,"BeanOutputConverter does not allow examination of the bad LLM response",bug,https://github.com/spring-projects/spring-ai/issues/5060
+5061,2025-12-08,"RelevancyEvaluator prompt template is not up-to-date in the docs",documentation,https://github.com/spring-projects/spring-ai/issues/5061
+5063,2025-12-08,"Version 1.1.1 has problem on Bedrock Converse API: NoSuchMethodError for ConverseRequest$Builder.requestMetadata(java.util.Map)",bug,https://github.com/spring-projects/spring-ai/issues/5063
+5073,2025-12-10,"The LLM response return should happen after the new Assistant message is stored in the chat memory.",bug,https://github.com/spring-projects/spring-ai/issues/5073
+5081,2025-12-11,"Can't make native image support local STDIO MCP server",bug,https://github.com/spring-projects/spring-ai/issues/5081
+5082,2025-12-11,"Add Context/Instruction Support to Embedding API",enhancement,https://github.com/spring-projects/spring-ai/issues/5082
+5086,2025-12-12,"Deepseek V3.2 Tool Call: Missing reasoningContent in OpenAiChatModel.createRequest",bug,https://github.com/spring-projects/spring-ai/issues/5086
+5092,2025-12-13,"Add ContextPrecision and ContextRecall Evaluators for RAG Retrieval Quality",enhancement,https://github.com/spring-projects/spring-ai/issues/5092
+5094,2025-12-14,"Add Video Generation support",enhancement,https://github.com/spring-projects/spring-ai/issues/5094
+5112,2025-12-17,"2.0.0-M1 - Vertex - gemini-3-pro-preview - global not working",bug,https://github.com/spring-projects/spring-ai/issues/5112
+5116,2025-12-18,"Streaming tool_calls with Qwen models cause function.arguments Field required in Spring AI 2.0.0",bug,https://github.com/spring-projects/spring-ai/issues/5116
+5117,2025-12-18,"1.1.2 Differences in results when adding vector data to Redis using new Document() and Document.builder()",bug,https://github.com/spring-projects/spring-ai/issues/5117
+5118,2025-12-18,"HttpClientStreamableHttpTransport  RequestContext Lost",bug,https://github.com/spring-projects/spring-ai/issues/5118
+5121,2025-12-18,"The testcontainers dependency pulls mongo as a production dependency",bug,https://github.com/spring-projects/spring-ai/issues/5121
+5124,2025-12-19,"Incompatible error in the 'before' method of RetrievalAugmentationAdvisor",bug,https://github.com/spring-projects/spring-ai/issues/5124
+5130,2025-12-20,"Thinking Budget Disable Setting Spring AI Vertex AI Gemini",enhancement,https://github.com/spring-projects/spring-ai/issues/5130
+5133,2025-12-21,"HTTP MCP Server does not work with VSCode as an MCP Client in Stateless mode",bug,https://github.com/spring-projects/spring-ai/issues/5133
+5134,2025-12-22,"Spring AI 1.1 fails to detect @Tool-annotated methods when registering tools via defaultTools() during application startup",bug,https://github.com/spring-projects/spring-ai/issues/5134
+5137,2025-12-23,"Sync call to getEmbeddings via Vector store Document Writer in Reactive workflow",bug,https://github.com/spring-projects/spring-ai/issues/5137
+5140,2025-12-23,"Make defining AzureOpenAiClientBuilderConfiguration endpoint property optional",enhancement,https://github.com/spring-projects/spring-ai/issues/5140
+5144,2025-12-24,"MarkdownDocumentReader does not parse/retain links in Markdown content",bug,https://github.com/spring-projects/spring-ai/issues/5144
+5148,2025-12-27,"I hope the Advisor of ChatClient can support graceful interruption.",enhancement,https://github.com/spring-projects/spring-ai/issues/5148
+5156,2025-12-29,"`spring-configuration-metadata.json` seems to be gone in snapshot builds",bug,https://github.com/spring-projects/spring-ai/issues/5156
+5161,2025-12-30,"org.springframework.web.client.RestClientException: Error while extracting response for type [org.springframework.ai.openai.api.OpenAiApi$ChatCompletion] and content type [application/json]",bug,https://github.com/spring-projects/spring-ai/issues/5161
+5163,2025-12-30,"Add distanceType support to ChromaVectorStore.Builder for distance function configuration",enhancement,https://github.com/spring-projects/spring-ai/issues/5163
+5165,2025-12-31,"Why is the transcription response has no `usage` data ?",bug,https://github.com/spring-projects/spring-ai/issues/5165
+5169,2026-01-01,"BedrockRuntimeHints.registerResources() in Spring AI 2.0.0-M1 fails during GraalVM native image AOT processing when attempting to register AWS SDK JSON configuration files from JAR dependencies.",bug,https://github.com/spring-projects/spring-ai/issues/5169
+5178,2026-01-03,"MCP Server not using custom Jackson ObjectMapper for deserialization of tool call parameters",bug,https://github.com/spring-projects/spring-ai/issues/5178
+5181,2026-01-05,"Call MODEL：AntangelMed  ERR： *__checkpoint ⇢ 400 BAD_REQUEST from POST",question,https://github.com/spring-projects/spring-ai/issues/5181
+5191,2026-01-06,"Neo4jVectorStore doAdd method ignores sessionConfig",bug,https://github.com/spring-projects/spring-ai/issues/5191
+5195,2026-01-06,"Support parallel execution of multiple tool calls in DefaultToolCallingManager",enhancement,https://github.com/spring-projects/spring-ai/issues/5195
+5201,2026-01-07,"Support selective MCP client injection with @McpClient annotation",enhancement,https://github.com/spring-projects/spring-ai/issues/5201
+5204,2026-01-08,"1.1.2 源码提供的API和官网文档对不上",documentation,https://github.com/spring-projects/spring-ai/issues/5204
+5205,2026-01-08,"MCP Server OOM",question,https://github.com/spring-projects/spring-ai/issues/5205
+5209,2026-01-09,"Version 1.1.2  spring.io documentation #ETL Pipeline  JsoupDocumentReader is not provided with relevant dependency imports  and the documentation is wrong.",documentation,https://github.com/spring-projects/spring-ai/issues/5209
+5210,2026-01-09,"Support Tool Isolation Mechanism for Agents to Optimize Tool Selection in Multi-Agent & Multi-MCP Tool Scenarios",enhancement,https://github.com/spring-projects/spring-ai/issues/5210
+5215,2026-01-09,"Add Amazon ElastiCache / Valkey as a Vector Store",enhancement,https://github.com/spring-projects/spring-ai/issues/5215
+5218,2026-01-11,"[Vertex AI] `credentials-uri` property is ignored when transport is set to 'grpc'",bug,https://github.com/spring-projects/spring-ai/issues/5218
+5222,2026-01-12,"Enable Dynamic Tool List Filtering for tools/list Interface to Return Agent-Specific Tools Only",enhancement,https://github.com/spring-projects/spring-ai/issues/5222
+5228,2026-01-13,"PgVectorStore throws IllegalStateException on validateSchema when table doesn't exist before initialization",bug,https://github.com/spring-projects/spring-ai/issues/5228
+5229,2026-01-13,"Support Gemini Computer Use",enhancement,https://github.com/spring-projects/spring-ai/issues/5229
+5237,2026-01-14,"support java 9 JPMS",enhancement,https://github.com/spring-projects/spring-ai/issues/5237
+5239,2026-01-14,"streamable-http MCP client treats GET /mcp as SSE and fails when server returns JSON (Invalid SSE response)",bug,https://github.com/spring-projects/spring-ai/issues/5239
+5240,2026-01-14,"MCP Server Response Result Consistency Optimization",bug,https://github.com/spring-projects/spring-ai/issues/5240
+5242,2026-01-14,"spring.ai.google.genai.credentials-uri not applied to generated client",bug,https://github.com/spring-projects/spring-ai/issues/5242
+5244,2026-01-14,"Cannot access llm provider error message from ChatResponse (Stream Mode)",bug,https://github.com/spring-projects/spring-ai/issues/5244
+5245,2026-01-14,"Update CONTRIBUTING.adoc to include format check requirements for GitHub Actions",documentation,https://github.com/spring-projects/spring-ai/issues/5245
+5249,2026-01-14,"None",question,https://github.com/spring-projects/spring-ai/issues/5249
+5251,2026-01-14,"Add Amazon Bedrock Knowledge Base VectorStore implementation",enhancement,https://github.com/spring-projects/spring-ai/issues/5251
+5253,2026-01-14,"OpenAiApi's ChatCompletion class needs more flexibility to be fully compatible with other providers",bug,https://github.com/spring-projects/spring-ai/issues/5253
+5255,2026-01-15,"[Redis] SemanticCacheAdvisor: Streaming collects all chunks before returning to user",bug,https://github.com/spring-projects/spring-ai/issues/5255
+5256,2026-01-15,"[Redis] `SemanticCacheAdvisor`: Cache key only considers user text  ignores system prompt and context",bug,https://github.com/spring-projects/spring-ai/issues/5256
+5265,2026-01-16,"OpenRouter reasoning field support",enhancement,https://github.com/spring-projects/spring-ai/issues/5265
+5267,2026-01-16,"继承InterruptableAction无法进入中断",bug,https://github.com/spring-projects/spring-ai/issues/5267
+5293,2026-01-20,"[Feature Request] Add Skill Extension Framework Support to Spring AI",enhancement,https://github.com/spring-projects/spring-ai/issues/5293
+5297,2026-01-21,"es8的in语法转换问题",bug,https://github.com/spring-projects/spring-ai/issues/5297
+5308,2026-01-23,"created in error",question,https://github.com/spring-projects/spring-ai/issues/5308
+5310,2026-01-23,"The log supports outputting the complete request body",enhancement,https://github.com/spring-projects/spring-ai/issues/5310
+5318,2026-01-25,"mac 调用deepseek api报错",question,https://github.com/spring-projects/spring-ai/issues/5318
+5323,2026-01-25,"MCP server configuration parameters can reference environment variables.",enhancement,https://github.com/spring-projects/spring-ai/issues/5323
+5324,2026-01-26,"希望未来可以支持自定义EmbeddingRequest的input类型",enhancement,https://github.com/spring-projects/spring-ai/issues/5324
+5325,2026-01-26,"SimpleVectorStore support delete by filter",enhancement,https://github.com/spring-projects/spring-ai/issues/5325
+5334,2026-01-26,"Ecosystem CI Health Dashboard",enhancement,https://github.com/spring-projects/spring-ai/issues/5334
+5337,2026-01-27,"Improve robustness and readability in CosmosDBFilterExpressionConverter",enhancement,https://github.com/spring-projects/spring-ai/issues/5337
+5340,2026-01-27,"Locale-sensitive toUpperCase breaks Gemini tool type normalization (tr_TR → İNTEGER)",bug,https://github.com/spring-projects/spring-ai/issues/5340
+5341,2026-01-27,"BeanOutputConverter .entity() ignores @Schema annotations despite documentation claiming support - forces code duplication with @JsonPropertyDescription",bug,https://github.com/spring-projects/spring-ai/issues/5341
+5352,2026-01-28,"SimpleVectorStore support delete by filter",enhancement,https://github.com/spring-projects/spring-ai/issues/5352
+5357,2026-01-29,"OpenSearchAiSearchFilterExpressionConverter convert IN or NIN grammar error",bug,https://github.com/spring-projects/spring-ai/issues/5357
+5359,2026-01-29,"PromptChatMemoryAdvisor.before code contains strange comment",documentation,https://github.com/spring-projects/spring-ai/issues/5359
+5365,2026-01-29,"RedisChatMemoryRepository: Default $.metadata.* TEXT indexing causes silent indexing failures and conversation history loss",bug,https://github.com/spring-projects/spring-ai/issues/5365
+5378,2026-01-31,"Vibe coding platform based on spring AI",question,https://github.com/spring-projects/spring-ai/issues/5378
+5379,2026-02-01,"[BUG] In streaming mode  `OpenAiApi` cannot handle `FinishReason. LENGTH)` when there're too many toolcalls or parameters are too large to have exceeded the token limit.",bug,https://github.com/spring-projects/spring-ai/issues/5379
+5388,2026-02-02,"[Feature Request] Watsonx: Add support for 'decoding_method' and token limits in WatsonxAiChatOptions for Granite 3.0 support",enhancement,https://github.com/spring-projects/spring-ai/issues/5388
+5402,2026-02-04,"Does the current version 1.1.0 of Springai not support Qwen3-VL-Embedding embedding models",question,https://github.com/spring-projects/spring-ai/issues/5402
+5411,2026-02-05,"Unknown mcp session id on the server when reconnecting to the MCP server",bug,https://github.com/spring-projects/spring-ai/issues/5411
+5413,2026-02-06,"the spring.ai.openai.chat.options.model does not support the value format like '/model/Qwen3-32B'",bug,https://github.com/spring-projects/spring-ai/issues/5413
+5419,2026-02-06,"Support for reasoning_content field in OpenAI-compatible models Kimi during Tool Calling",bug,https://github.com/spring-projects/spring-ai/issues/5419
+5425,2026-02-08,"OllamaChatOptions thinking 参数在 2.0.0-M2 中全部序列化失败，导致设置任何 think 值都会触发 HTTP 400 错误",bug,https://github.com/spring-projects/spring-ai/issues/5425
+5437,2026-02-10,"GoogleGenAiChatModel.parseJsonToMap() crashes on non-JSON tool responses and silently loses data",bug,https://github.com/spring-projects/spring-ai/issues/5437
+5439,2026-02-11,"ToolDefinition does not support outputSchema",enhancement,https://github.com/spring-projects/spring-ai/issues/5439
+5445,2026-02-11,"Bedrock Structured Output",enhancement,https://github.com/spring-projects/spring-ai/issues/5445
+5446,2026-02-12,"Error in tool calling parsing",bug,https://github.com/spring-projects/spring-ai/issues/5446
+5447,2026-02-12,"[Qdrant] Hardcoded 'doc_content' field name in QdrantVectorStore causes IllegalArgumentException when retrieving documents",bug,https://github.com/spring-projects/spring-ai/issues/5447
+5453,2026-02-13,"Integration with Service Discovery for Dynamic MCP Client & A2A Communication.",enhancement,https://github.com/spring-projects/spring-ai/issues/5453
+5464,2026-02-14,"Add native semantic text chunking support",enhancement,https://github.com/spring-projects/spring-ai/issues/5464
+5466,2026-02-16,"GoogleGenAiChatModel fails to recognize tool calls when combined with text or thinking parts",bug,https://github.com/spring-projects/spring-ai/issues/5466
+5467,2026-02-16,"@McpProgressToken parameter causes IllegalArgumentException when method has no user parameters",bug,https://github.com/spring-projects/spring-ai/issues/5467
+5469,2026-02-17,"Support Versioning for MCP Servers",enhancement,https://github.com/spring-projects/spring-ai/issues/5469
+5470,2026-02-17,"CompressionQueryTransformer is broken",bug,https://github.com/spring-projects/spring-ai/issues/5470
+5480,2026-02-19,"OpenAiChatModel serializes empty content on assistant tool_call messages  causing 400",bug,https://github.com/spring-projects/spring-ai/issues/5480
+5481,2026-02-20,"Neo4jVectorstore: Make filterExpressionConverter configurable via builder in Neo4jVectorStore",enhancement,https://github.com/spring-projects/spring-ai/issues/5481
+5496,2026-02-23,"Add metadata preservation tests for Qdrant vector store",enhancement,https://github.com/spring-projects/spring-ai/issues/5496
+5503,2026-02-25,"connecting chromadb server exeption happens  because when collection not not exists  it doesn't return null  on the contrary it throw exception  eventually the setting: spring.ai.vectorstore.chroma.initialize-schema=true does not work.",bug,https://github.com/spring-projects/spring-ai/issues/5503
+5509,2026-02-26,"The usage of extraBody param is not same as Open AI Python SDK",bug,https://github.com/spring-projects/spring-ai/issues/5509
+5511,2026-02-27,"vllm",question,https://github.com/spring-projects/spring-ai/issues/5511
+5513,2026-02-28,"[Feat] Add RecursiveCharacterTextSplitter to spring-ai-commons",enhancement,https://github.com/spring-projects/spring-ai/issues/5513
+5514,2026-02-28,"1",question,https://github.com/spring-projects/spring-ai/issues/5514
+5515,2026-02-28,"The spring-ai-starter-vector-store-redis is not functioning properly",bug,https://github.com/spring-projects/spring-ai/issues/5515
+5517,2026-02-28,"How do enterprise users of Spring AI 1.1.x follow up on community projects based on advanced Spring 2.0.x implementations",question,https://github.com/spring-projects/spring-ai/issues/5517
+5519,2026-03-01,"Add Few-Shot Example Manager to Spring AI",enhancement,https://github.com/spring-projects/spring-ai/issues/5519
+5523,2026-03-02,"Support for reasoning field in Chat Completion and maintenance roadmap for 1.1.x branch",enhancement,https://github.com/spring-projects/spring-ai/issues/5523
+5524,2026-03-02,"1.1.3-SNAPSHOT - VertexAiGeminiChatModel - Gemini Pro 3 InvalidProtocolBufferException",bug,https://github.com/spring-projects/spring-ai/issues/5524
+5527,2026-03-02,"[FEAT]: support content array for the system and user messages",enhancement,https://github.com/spring-projects/spring-ai/issues/5527
+5537,2026-03-04,"An error occurred when using OpenAIModel: 'Unexpected token to begin object deserialization: START_ARRAY'",bug,https://github.com/spring-projects/spring-ai/issues/5537
+5540,2026-03-04,"Error processing condition on org.springframework.ai.retry.autoconfigure.SpringAiRetryAutoConfiguration.retryTemplate",bug,https://github.com/spring-projects/spring-ai/issues/5540
+5545,2026-03-06,"Suggested modifications to MilvusVectorStore",enhancement,https://github.com/spring-projects/spring-ai/issues/5545
+5548,2026-03-06,"Agent Skills function calling fails when LLM targets sub-skill name directly (e.g.  'pdf' instead of 'Skill')",bug,https://github.com/spring-projects/spring-ai/issues/5548
+5555,2026-03-06,"Update Google GenAI SDK version to enable new features",enhancement,https://github.com/spring-projects/spring-ai/issues/5555
+5560,2026-03-07,"`ThinkOption` not serialized correctly",bug,https://github.com/spring-projects/spring-ai/issues/5560
+5563,2026-03-07,"Bug: Race condition in WebClientStreamableHttpTransportErrorHandlingIT.testSessionRecoveryAfter404",bug,https://github.com/spring-projects/spring-ai/issues/5563
+5575,2026-03-10,"Support observed tool execution outside of ChatClient",enhancement,https://github.com/spring-projects/spring-ai/issues/5575
+5588,2026-03-11,"Return Grounding & Citation Metadata When Grounding Is Enabled For Gemini",enhancement,https://github.com/spring-projects/spring-ai/issues/5588
+5590,2026-03-11,"Support Gemini Embedding 2 multimodal",enhancement,https://github.com/spring-projects/spring-ai/issues/5590
+5591,2026-03-12,"Support collection type of MetadataField in Vector Store",enhancement,https://github.com/spring-projects/spring-ai/issues/5591
+5600,2026-03-14,"isText() at Document ignores MimeType of Media field.",bug,https://github.com/spring-projects/spring-ai/issues/5600
+5615,2026-03-16,"Support Guardrails for Tools",enhancement,https://github.com/spring-projects/spring-ai/issues/5615
+5616,2026-03-16,"Support streaming (token-by-token) together with tool execution in ChatClient",enhancement,https://github.com/spring-projects/spring-ai/issues/5616
+5620,2026-03-17,"Spring-ai-starter-vector-store-elasticsearch fails to start with Spring Boot 3.4.x because of missing DenseVectorSimilarity class",bug,https://github.com/spring-projects/spring-ai/issues/5620
+5623,2026-03-18,"The auto-configuration of spring-ai-starter-model-chat-memory-repository-redis is invalid.",bug,https://github.com/spring-projects/spring-ai/issues/5623
+5624,2026-03-18,"How to correctly configure the username and password for chat-memory-redis?",question,https://github.com/spring-projects/spring-ai/issues/5624
+5627,2026-03-18,"AzureOpenAiChatOptions initializes stop to empty list instead of null  breaking models that don't support the parameter",bug,https://github.com/spring-projects/spring-ai/issues/5627
+5629,2026-03-18,"Tests failing on Windows: improve line separator management",bug,https://github.com/spring-projects/spring-ai/issues/5629
+5633,2026-03-18,"Tool json schema does not work for parameters",bug,https://github.com/spring-projects/spring-ai/issues/5633
+5634,2026-03-18,"Metadata filter matches false positives in ElasticsearchVectorStore when field value contains periods",bug,https://github.com/spring-projects/spring-ai/issues/5634
+5640,2026-03-19,"Issue on Gemini when call the Google Map MCP",bug,https://github.com/spring-projects/spring-ai/issues/5640
+5641,2026-03-19,"TracerPresentObservationConfiguration  Injection failed",bug,https://github.com/spring-projects/spring-ai/issues/5641
+5647,2026-03-20,"When using the DashScope compatibility mode  OpenAiEmbeddingModel returns HTTP 404 (No response body available)",bug,https://github.com/spring-projects/spring-ai/issues/5647
+5651,2026-03-22,"Possible deadlock during streaming of large AI outputs through ChatClient",bug,https://github.com/spring-projects/spring-ai/issues/5651
+5652,2026-03-22,"Add SORTABLE to Redis chat memory timestamp index field",enhancement,https://github.com/spring-projects/spring-ai/issues/5652
+5654,2026-03-22,"RedisChatMemoryRepository clear() only deletes first 10 messages in a conversation",bug,https://github.com/spring-projects/spring-ai/issues/5654
+5662,2026-03-23,"Add Amazon Bedrock AgentCore ChatMemoryRepository implementation",enhancement,https://github.com/spring-projects/spring-ai/issues/5662
+5664,2026-03-24,"reasoningContent not properly added",bug,https://github.com/spring-projects/spring-ai/issues/5664
+5670,2026-03-25,"The `get` method of `RedisChatMemoryRepository` only returns data of type `USER`",bug,https://github.com/spring-projects/spring-ai/issues/5670
+5671,2026-03-25,"Add LostInTheMiddleReorderDocumentPostProcessor",enhancement,https://github.com/spring-projects/spring-ai/issues/5671
+5691,2026-03-27,"The MCP client cannot be started.",bug,https://github.com/spring-projects/spring-ai/issues/5691
+5693,2026-03-27,"[Bug] OpenAiChatModel internalCall missing reasoningContent in metadata",bug,https://github.com/spring-projects/spring-ai/issues/5693
+5696,2026-03-27,"Versions 2.0.0-M3 and later have problems parsing @ToolParam LocalTime with leading zero",bug,https://github.com/spring-projects/spring-ai/issues/5696
+5698,2026-03-27,"Provide a common `ThinkingAssistantMessage` class reusable for each AI vendor",enhancement,https://github.com/spring-projects/spring-ai/issues/5698
+5703,2026-03-29,"Tree of Thoughts (ToT) Advisor/Module",enhancement,https://github.com/spring-projects/spring-ai/issues/5703
+5707,2026-03-30,"BeanOutputConverter getFormat() and convert() format mismatch for List types",bug,https://github.com/spring-projects/spring-ai/issues/5707
+5708,2026-03-30,"[Feature Request] Consider Supporting Deep Agents / Agent Harness",enhancement,https://github.com/spring-projects/spring-ai/issues/5708
+5709,2026-03-30,"RedisVectorStore.similaritySearch() fails on AWS ElastiCache Valkey 8.x due to unsupported FT.SEARCH SORTBY clause",bug,https://github.com/spring-projects/spring-ai/issues/5709
+5712,2026-03-30,"[Bug] mcpSyncClient.listResources() cannot discover resources defined with @McpResource URI template on MCP server",bug,https://github.com/spring-projects/spring-ai/issues/5712
+5713,2026-03-30,"PGVectorStore: Index not used for negative inner product",bug,https://github.com/spring-projects/spring-ai/issues/5713
+5717,2026-03-30,"Add ModerationAdvisor for ChatClient",enhancement,https://github.com/spring-projects/spring-ai/issues/5717
+5721,2026-03-30,"[Docs] Add migration guide for switching between model providers (e.g.  OpenAI → Ollama)",documentation,https://github.com/spring-projects/spring-ai/issues/5721
+5720,2026-03-30,"[Enhancement] Support multi-domain metadata filtering in PgVector vector store queries",enhancement,https://github.com/spring-projects/spring-ai/issues/5720
+5722,2026-03-31,"Avoid repeated context injection in RetrievalAugmentationAdvisor",bug,https://github.com/spring-projects/spring-ai/issues/5722
+5724,2026-03-31,"[Feature Request] Add deleteAll() or clear() method to VectorStore interface",enhancement,https://github.com/spring-projects/spring-ai/issues/5724
+5732,2026-04-02,"about DefaultToolCallingManager support toolcall chunk in stream mode",bug,https://github.com/spring-projects/spring-ai/issues/5732
+5748,2026-04-03,"antlr4-runtime conflicts when used with other libraries that use Antlr4.",bug,https://github.com/spring-projects/spring-ai/issues/5748
+5749,2026-04-03,"[Docs] Duplicate 'Streamable Http Transport Properties' section in MCP Client Boot Starter documentation",documentation,https://github.com/spring-projects/spring-ai/issues/5749
+5750,2026-04-03,"`@McpPrompt` schema exposes special method parameters (context and exchange)",bug,https://github.com/spring-projects/spring-ai/issues/5750
+5754,2026-04-03,"ToolCallAdvisor causes infinite loop when a tool returns long descriptive text on invalid input (empty string parameter)",bug,https://github.com/spring-projects/spring-ai/issues/5754
+5757,2026-04-04,"Provide a customization hook for RestClient.Builder used by model provider auto-configurations",enhancement,https://github.com/spring-projects/spring-ai/issues/5757
+5760,2026-04-06,"Spring AI Chat Client module depends on MCP Java",bug,https://github.com/spring-projects/spring-ai/issues/5760
+5768,2026-04-07,"BedrockKnowledgeBaseVectorStoreAutoConfiguration ignores existing AwsCredentialsProvider bean",bug,https://github.com/spring-projects/spring-ai/issues/5768
+5775,2026-04-07,"WebClientStreamableHttpTransport silently drops body-level errors",bug,https://github.com/spring-projects/spring-ai/issues/5775
+5776,2026-04-08,"[Feature Request] Introduce ScoringModel abstraction for Document Reranking",enhancement,https://github.com/spring-projects/spring-ai/issues/5776
+5781,2026-04-09,"Why does MessageAggregator need to execute doOnError(e -> logger.error('Aggregation Error'  e)) every time an exception occurs?",question,https://github.com/spring-projects/spring-ai/issues/5781
+5782,2026-04-09,"SpringAI1.0.5 ToolContext Question",question,https://github.com/spring-projects/spring-ai/issues/5782
+5784,2026-04-09,"Change default model in GoogleGenAiChatProperties",enhancement,https://github.com/spring-projects/spring-ai/issues/5784
+5792,2026-04-11,"The toolCalls of ChatResponse are always empty  with no tool call information whatsoever",question,https://github.com/spring-projects/spring-ai/issues/5792
+5793,2026-04-12,"Can prompt directly supports pdf docx pptx xlsx or other file types?",enhancement,https://github.com/spring-projects/spring-ai/issues/5793
+5797,2026-04-13,"RESPECT_JSONPROPERTY_ORDER not enabled in JsonSchemaGenerator",bug,https://github.com/spring-projects/spring-ai/issues/5797
+5800,2026-04-14,"Support Oracle AI Database 26ai HNSW vector indexing.",enhancement,https://github.com/spring-projects/spring-ai/issues/5800
+5803,2026-04-14,"`@Schema` constraints silently ignored on method parameters",bug,https://github.com/spring-projects/spring-ai/issues/5803
+5804,2026-04-15,"GoogleGenAiChatModel: Thought information missing in meta data v1.1.4",bug,https://github.com/spring-projects/spring-ai/issues/5804
+5806,2026-04-16,"Streaming tool calls are incorrectly merged  causing empty arguments and IllegalArgumentException",bug,https://github.com/spring-projects/spring-ai/issues/5806
+5809,2026-04-16,"An advisor to give the model a sense of the passage of time",enhancement,https://github.com/spring-projects/spring-ai/issues/5809
+5811,2026-04-17,"[Feature] ToolIdentityContext — per-tool RFC 8693 token exchange and delegation chain for MCP tool execution",enhancement,https://github.com/spring-projects/spring-ai/issues/5811
+5812,2026-04-17,"Resource/Prompt method callbacks should use INTERNAL_ERROR (-32603) instead of INVALID_PARAMS (-32602) for runtime exceptions",bug,https://github.com/spring-projects/spring-ai/issues/5812
+5819,2026-04-18,"Duplicate: Introduce events in ChatClient streaming API",enhancement,https://github.com/spring-projects/spring-ai/issues/5819
+5820,2026-04-18,"Introduce events in ChatClient streaming API",enhancement,https://github.com/spring-projects/spring-ai/issues/5820
+5823,2026-04-18,"Improve `@McpTool` and HTTP Service Client interoperability",enhancement,https://github.com/spring-projects/spring-ai/issues/5823
+5829,2026-04-19,"OutOfMemoryError in ForkPDFLayoutTextStripper on parsing offset whitespace",bug,https://github.com/spring-projects/spring-ai/issues/5829
+5856,2026-04-22,"Missing Javadoc for notifyClient method in WebFluxSseServerTransportProvider",documentation,https://github.com/spring-projects/spring-ai/issues/5856
+5858,2026-04-22,"Missing session ID in error log of WebFluxMcpSessionTransport",bug,https://github.com/spring-projects/spring-ai/issues/5858
+5877,2026-04-24,"ToolCallAdvisor uses hardcoded hasToolCalls() instead of ToolExecutionEligibilityPredicate for tool call detection",bug,https://github.com/spring-projects/spring-ai/issues/5877
+5889,2026-04-26,"TikaDocumentReaderTests misparses CsvSource values containing commas in contentSnipped",bug,https://github.com/spring-projects/spring-ai/issues/5889
+5894,2026-04-27,"MCP server: McpServerStatelessAutoConfiguration does not pass mcpServerObjectMapper into McpServer.sync().jsonMapper()",bug,https://github.com/spring-projects/spring-ai/issues/5894
+5896,2026-04-28,"From which version does it start supporting deepseek-v4-pro",question,https://github.com/spring-projects/spring-ai/issues/5896
+5898,2026-04-28,"Reasoning Content Missing Error in Stream API Calls with Tool Usage",bug,https://github.com/spring-projects/spring-ai/issues/5898
+5900,2026-04-28,"Add support for GoogleGenAi service_tier in GoogleGenAiChatOptions",enhancement,https://github.com/spring-projects/spring-ai/issues/5900
+5901,2026-04-28,"Spring AI 2.0.0-M5: Embedding fails with OpenAI-compatible APIs (Base64 string vs float[])",bug,https://github.com/spring-projects/spring-ai/issues/5901
+5915,2026-04-30,"Consolidate JSON Schema generation documentation between Tool Calling and Structured Output Conversion",documentation,https://github.com/spring-projects/spring-ai/issues/5915
+5921,2026-05-01,"Add bean validation support for MCP Tools",enhancement,https://github.com/spring-projects/spring-ai/issues/5921
+5928,2026-05-03,"Adding extraBody to OllamaChatOptions",enhancement,https://github.com/spring-projects/spring-ai/issues/5928
+5931,2026-05-04,"CassandraVectorStore does not close ExecutorService causing thread leak",bug,https://github.com/spring-projects/spring-ai/issues/5931
+5939,2026-05-05,"Backport per-request custom header application for openai-sdk",enhancement,https://github.com/spring-projects/spring-ai/issues/5939
+5940,2026-05-05,"MessageWindowChatMemory truncation breaks tool_use/tool_result pairs (Anthropic 400)",bug,https://github.com/spring-projects/spring-ai/issues/5940
+5950,2026-05-06,"Allow access to raw `ChatCompletionChunk` stream before tool call merge in `OpenAiApi`",enhancement,https://github.com/spring-projects/spring-ai/issues/5950
+5959,2026-05-06,"Builder in BedrockProxyChatModel is not copying requestParameters",bug,https://github.com/spring-projects/spring-ai/issues/5959
+5964,2026-05-07,"McpStatelessSyncServer not initialized under spring.main.lazy-initialization=true  causing 'MCP handler not configured' on every request",bug,https://github.com/spring-projects/spring-ai/issues/5964
+5966,2026-05-07,"Google GenAI Text Embedding does not pass task type to the API",bug,https://github.com/spring-projects/spring-ai/issues/5966
+5971,2026-05-07,"Observations not working properly in streaming mode",bug,https://github.com/spring-projects/spring-ai/issues/5971
+5972,2026-05-08,"Does Every Spring AI Chat Model API Need Its Own setExtraBodyProperty Method?",question,https://github.com/spring-projects/spring-ai/issues/5972
+5974,2026-05-08,"Streaming Tool Call Arguments Not Merged When vLLM Returns `id` in Every Chunk",bug,https://github.com/spring-projects/spring-ai/issues/5974
+5981,2026-05-08,"DeepSeekChatAutoConfiguration Does Not Respect `spring.ai.deepseek.chat.enabled` Property",bug,https://github.com/spring-projects/spring-ai/issues/5981
+5982,2026-05-08,"StdIO transport doesn't detect MCP server process exit and conceals exit code",bug,https://github.com/spring-projects/spring-ai/issues/5982
+5983,2026-05-08,"WebMvcStreamableServerTransportProvider: expose SessionStore SPI for cloud-native deployments",enhancement,https://github.com/spring-projects/spring-ai/issues/5983
+5984,2026-05-08,"Bump mcp-core to ≥ 0.18.0 in BOM — STATELESS rejects elicitation form payload from spec 2025-11-25   clients",bug,https://github.com/spring-projects/spring-ai/issues/5984
+5994,2026-05-10,"WebMvcStreamableServerTransportProvider: NPE + ERROR log on malformed initialize payload (should be 400)",bug,https://github.com/spring-projects/spring-ai/issues/5994
+6008,2026-05-12,"How I can not get the endpoint of sse in my  mcp sever",bug,https://github.com/spring-projects/spring-ai/issues/6008
+6017,2026-05-13,"ToolCallAdvisor >= 1.1.3 streamWithToolCallResponses Bug",bug,https://github.com/spring-projects/spring-ai/issues/6017
+6020,2026-05-13,"OpenAiChatModel mesage parser maybe compatible reasoning and reasoning_content",enhancement,https://github.com/spring-projects/spring-ai/issues/6020
+6023,2026-05-13,"IndexOutOfBoundsException in OpenAiChatModel.internalStream when choice.index() != list position",bug,https://github.com/spring-projects/spring-ai/issues/6023
+6026,2026-05-13,"[DeepSeek] HTTP 400 Error in Thinking Mode: `reasoning_content` not passed back to API in multi-turn conversations",bug,https://github.com/spring-projects/spring-ai/issues/6026
+6046,2026-05-15,"Support distinguishing null vs absent fields in MCP tool parameters for partial update operations",enhancement,https://github.com/spring-projects/spring-ai/issues/6046
+6050,2026-05-16,"in vectorStore.add  need EmbeddingOptions to set encoding_format",enhancement,https://github.com/spring-projects/spring-ai/issues/6050
+6051,2026-05-16,"ChatModelPromptContentObservationHandler should tag span attributes for LLM Observability  not only log to SLF4J",enhancement,https://github.com/spring-projects/spring-ai/issues/6051
+6052,2026-05-16,"Data Minimization: deterministic redaction for ETL  RAG  and ChatClient (no extra LLM calls)",enhancement,https://github.com/spring-projects/spring-ai/issues/6052
+6089,2026-05-20,"Security: OWASP ASI06 memory poisoning defense for Spring AI agent memory",enhancement,https://github.com/spring-projects/spring-ai/issues/6089
+6097,2026-05-21,"MCP server starters SHOULD use spring.jackson properties.",bug,https://github.com/spring-projects/spring-ai/issues/6097
+6098,2026-05-21,"AWS Bedrock Cohere Embedding Model returns no metrics",bug,https://github.com/spring-projects/spring-ai/issues/6098
+6108,2026-05-21,"Add missing test coverage for Bedrock Converse streaming tool-use usage aggregation",enhancement,https://github.com/spring-projects/spring-ai/issues/6108
+6120,2026-05-22,"ToolChoiceBuilder: REQUIRED type",enhancement,https://github.com/spring-projects/spring-ai/issues/6120
+6131,2026-05-23,"`tool` role messages sent without preceding `tool_calls` after Azure→OpenAI module consolidation",bug,https://github.com/spring-projects/spring-ai/issues/6131
+6144,2026-05-25,"Missing dependency: spring-ai-autoconfigure-mcp-server-common in 2.0.0-M7",bug,https://github.com/spring-projects/spring-ai/issues/6144
+6163,2026-05-26,"BedrockProxyChatModel includes temperature in inferenceConfig even when null  causing ValidationException with Claude Opus 4.7",bug,https://github.com/spring-projects/spring-ai/issues/6163
+6169,2026-05-26,"WebMvc SSE transport: SseBuilder.send completes silently but client receives 0 bytes (Spring Boot 4 / Spring Web 7 / Tomcat 11; WebFlux transport unaffected)",bug,https://github.com/spring-projects/spring-ai/issues/6169
+6172,2026-05-26,"Add CLIENT SETNAME to Valkey vector store for connection identification",enhancement,https://github.com/spring-projects/spring-ai/issues/6172
+6196,2026-05-28,"Spring AI MCP server exposes resource templates but does not support resource subscriptions in streamable sync WebMVC setup",bug,https://github.com/spring-projects/spring-ai/issues/6196
+6219,2026-05-30,"TransformersEmbeddingModel serves stale ONNX model from temp cache when running from fat jar",bug,https://github.com/spring-projects/spring-ai/issues/6219
+6273,2026-06-03,"QuestionAnswerAdvisor 没有生效",bug,https://github.com/spring-projects/spring-ai/issues/6273
+6274,2026-06-03,"NPE when using MCP streamable transport: ServerSentEvent.id(null) with Spring Boot 3.5.x (Spring 6.2)",bug,https://github.com/spring-projects/spring-ai/issues/6274
+6277,2026-06-03,"Spring AI Starter VertexAI Gemini does not work with JDBC chat memory",bug,https://github.com/spring-projects/spring-ai/issues/6277
+6278,2026-06-03,"spring ai mcp server native run start error",bug,https://github.com/spring-projects/spring-ai/issues/6278
+6302,2026-06-05,"Migrate JdbcTemplate to JdbcClient",enhancement,https://github.com/spring-projects/spring-ai/issues/6302
+6304,2026-06-05,"Is it possible to provide a custom extension compatible with OpenAI and Anthropic  openAIHttpChatModel and anthropicHttpChatModel",enhancement,https://github.com/spring-projects/spring-ai/issues/6304
+6305,2026-06-05,"Modules are auto-configured connection to Redis inconsistently",enhancement,https://github.com/spring-projects/spring-ai/issues/6305
+6308,2026-06-05,"RedisAutoConfiguration support for Metadata",enhancement,https://github.com/spring-projects/spring-ai/issues/6308
+6322,2026-06-06,"Expose EvaluationResponse from LLM",enhancement,https://github.com/spring-projects/spring-ai/issues/6322
+6331,2026-06-08,"MessageChatMemoryAdvisor MessageWindowChatMemory currently performs full message rewrites on every before/after — suggest incremental updates and DB‑side windowing",enhancement,https://github.com/spring-projects/spring-ai/issues/6331
+6340,2026-06-08,"MessageChatMemoryAdvisor persists malformed history on streaming + tool calls (next turn Bad Request 400)",bug,https://github.com/spring-projects/spring-ai/issues/6340
+6353,2026-06-09,"Support specific page ranges in `PagePdfDocumentReader`",enhancement,https://github.com/spring-projects/spring-ai/issues/6353
+6372,2026-06-10,"Unhandled event type: CONTENT_BLOCK_STOP",bug,https://github.com/spring-projects/spring-ai/issues/6372
+6374,2026-06-10,"Using the DeepSeek model that is called by OpenAI  it was discovered that the results returned by the streaming calling tool were not aggregated  resulting in the parameters of the calling tool always being empty.",bug,https://github.com/spring-projects/spring-ai/issues/6374
+6384,2026-06-11,"[BUG] MCP Streamable HTTP Server: CLOSE-WAIT socket leak exhausts Tomcat thread pool when clients disconnect",bug,https://github.com/spring-projects/spring-ai/issues/6384
+6403,2026-06-11,"MarkdownCodeBlockCleaner discards content of single-line fenced code blocks",bug,https://github.com/spring-projects/spring-ai/issues/6403
+6411,2026-06-13,"ToolCallingAdvisor no longer accumulates Usage across internal tool-call round trips",bug,https://github.com/spring-projects/spring-ai/issues/6411
+6412,2026-06-13,"There is a bug in the rendering of Prompt templates in StringTemplate mode",bug,https://github.com/spring-projects/spring-ai/issues/6412
+6417,2026-06-13,"Blocking call() method likely causes IO threads to get stuck when using reactor-netty-http",bug,https://github.com/spring-projects/spring-ai/issues/6417
+6435,2026-06-16,"Provide a Tool Execution Callback API After `streamToolCallResponses` Removal",enhancement,https://github.com/spring-projects/spring-ai/issues/6435
+6436,2026-06-16,"spring ai 2.0 Tool call arguments are null or empty for tool: list_databases. Using empty JSON object as default.",bug,https://github.com/spring-projects/spring-ai/issues/6436
+6447,2026-06-17,"`TokenTextSplitter` enters an infinite loop when `chunkSize` is 0",bug,https://github.com/spring-projects/spring-ai/issues/6447
+6450,2026-06-17,"[bedrock] Allow injecting pre-built BedrockRuntimeClient / BedrockRuntimeAsyncClient into *BedrockApi classes (parity with BedrockProxyChatModel)",enhancement,https://github.com/spring-projects/spring-ai/issues/6450
+6451,2026-06-17,"Openaichatmodel doesn't support video? There's no video_url?",bug,https://github.com/spring-projects/spring-ai/issues/6451
+6469,2026-06-19,"MilvusVectorStore filters ignore configured metadata field name",bug,https://github.com/spring-projects/spring-ai/issues/6469
+6471,2026-06-19,"Support the Gemini code execution tool in `GoogleGenAiChatModel`",enhancement,https://github.com/spring-projects/spring-ai/issues/6471
+6474,2026-06-20,"Add WebP image support for multimodality",enhancement,https://github.com/spring-projects/spring-ai/issues/6474
+6478,2026-06-20,"PineconeFilterExpressionConverter corrupts $in/$nin operators on Turkish locale",bug,https://github.com/spring-projects/spring-ai/issues/6478
+6484,2026-06-22,"reasoning_content from OpenAI compatible providers is lost in streaming responses",bug,https://github.com/spring-projects/spring-ai/issues/6484
+6486,2026-06-22,"Feature request: provider-agnostic Model Capabilities registry (context window  token limits  feature support)",enhancement,https://github.com/spring-projects/spring-ai/issues/6486
+6499,2026-06-24,"ThinkingTagCleaner.Builder.withoutDefaultPatterns() does not disable default patterns",bug,https://github.com/spring-projects/spring-ai/issues/6499
+6505,2026-06-24,"MCP Client Streamable HTTP Transport Does Not Support URL Query Parameters",bug,https://github.com/spring-projects/spring-ai/issues/6505
+6506,2026-06-24,"Is mcp tool call validation/mapping different to spring http mapping/validation?",question,https://github.com/spring-projects/spring-ai/issues/6506
+6511,2026-06-25,"Skills Support: Roadmap for integration of spring-ai-agent-utils SkillsTool into Spring AI core",question,https://github.com/spring-projects/spring-ai/issues/6511
+6513,2026-06-25,"Enhancement: Add password and authentication fields to RedisChatMemoryProperties",enhancement,https://github.com/spring-projects/spring-ai/issues/6513
+6518,2026-06-25,"ChatGPT/Codex OAuth login",enhancement,https://github.com/spring-projects/spring-ai/issues/6518
+6524,2026-06-27,"Add first-class document reranking (RerankModel + RAG DocumentPostProcessor implementation)",enhancement,https://github.com/spring-projects/spring-ai/issues/6524
+6532,2026-06-30,"IllegalArgumentException when args is omitted in MCP stdio connection configuration",bug,https://github.com/spring-projects/spring-ai/issues/6532
+6535,2026-07-01,"@McpTool beans silently fail to register when another bean injects McpAsyncServer before BeanPostProcessor is ready (ASYNC mode)",bug,https://github.com/spring-projects/spring-ai/issues/6535
+6536,2026-07-01,"OpenAI/Azure tool calling: strict is emitted inside parameters instead of at the function level  so strict mode is a silent no-op for tools",bug,https://github.com/spring-projects/spring-ai/issues/6536
+6544,2026-07-02,"Add `name` attribute to `@McpToolParam` for custom MCP tool argument names",enhancement,https://github.com/spring-projects/spring-ai/issues/6544
+6545,2026-07-02,"Support empty ToolContext  or null values",enhancement,https://github.com/spring-projects/spring-ai/issues/6545
+6564,2026-07-06,"Why is the `strict` setting of `json_schema` set to `true` by default instead of being configurable?",question,https://github.com/spring-projects/spring-ai/issues/6564
+6569,2026-07-07,"Support numberOfRerankedResults in BedrockKnowledgeBaseVectorStore",enhancement,https://github.com/spring-projects/spring-ai/issues/6569
+6573,2026-07-08,"WebFlux streamable HTTP reconnect GET /mcp uses the latest client protocol version instead of the negotiated one",bug,https://github.com/spring-projects/spring-ai/issues/6573
+6574,2026-07-08,"Per-call `customHeaders` not propagated in `OpenAiEmbeddingOptions`",bug,https://github.com/spring-projects/spring-ai/issues/6574
+6579,2026-07-08,"Title: GoogleGenAiChatModel: enabling thinkingBudget/includeThoughts causes tool calls to silently not fire (model narrates intent in text instead of emitting toolCalls)",bug,https://github.com/spring-projects/spring-ai/issues/6579
+6580,2026-07-08,"Support configuring timeouts for genai chat client requests",enhancement,https://github.com/spring-projects/spring-ai/issues/6580
+6581,2026-07-09,"Provide documentation on how to use Github Copilot as provider",documentation,https://github.com/spring-projects/spring-ai/issues/6581
+6584,2026-07-09,"Cannot auto-configure redis chat memory due to unresolved jedis module",bug,https://github.com/spring-projects/spring-ai/issues/6584
+6591,2026-07-10,"OpenAiChatModel streaming tool calls are not merged when the provider sends an empty-string `id` on continuation `tool_calls` deltas",bug,https://github.com/spring-projects/spring-ai/issues/6591
+6593,2026-07-10,"Support opt-in scalar metadata fields in MilvusVectorStore",enhancement,https://github.com/spring-projects/spring-ai/issues/6593
+6595,2026-07-10,"GoogleGenAiChatAutoConfiguration builds Vertex AI credentials unscoped → invalid_scope on token refresh",bug,https://github.com/spring-projects/spring-ai/issues/6595
+6597,2026-07-11,"`ParagraphManager` prints the entire TOC tree to `System.out` instead of using a logger",bug,https://github.com/spring-projects/spring-ai/issues/6597
+6599,2026-07-11,"ParagraphPdfDocumentReader    unconditionally prints PDF Table of Contents to stdout",bug,https://github.com/spring-projects/spring-ai/issues/6599
+6601,2026-07-11,"Tool Calling/Function docs leads to a 404 page",documentation,https://github.com/spring-projects/spring-ai/issues/6601
+6602,2026-07-11,"Align spring-ai-openai on OkHttp 5.x (okhttp-jvm) to avoid silent duplicate classes with Spring Boot 4's OpenTelemetry starter (Maven)",enhancement,https://github.com/spring-projects/spring-ai/issues/6602
+6603,2026-07-12,"Kafka based Agent Communication",enhancement,https://github.com/spring-projects/spring-ai/issues/6603
+6607,2026-07-13,"OpenAI rate-limit metadata is always EmptyRateLimit in Spring AI 2.0.0",bug,https://github.com/spring-projects/spring-ai/issues/6607
+6616,2026-07-14,"Support configurable `StructuredOutputConverter` resolution for type-based `ChatClient` methods",enhancement,https://github.com/spring-projects/spring-ai/issues/6616
+6617,2026-07-14,"[Feature request] Support non-String params for resources",enhancement,https://github.com/spring-projects/spring-ai/issues/6617
+6620,2026-07-15,"[openai] ChatClient.mutate() do not override the default values from application.yaml",bug,https://github.com/spring-projects/spring-ai/issues/6620
+6621,2026-07-15,"Auto redis config:  Add a user/password in auto config",enhancement,https://github.com/spring-projects/spring-ai/issues/6621
+6627,2026-07-15,"Backpressure overflow when calling Bedrock with Spring AI",bug,https://github.com/spring-projects/spring-ai/issues/6627
+6629,2026-07-15,"Backport of #5367 fix (streaming thinking metadata) never landed on 1.1.x despite auto-cherry-pick label",bug,https://github.com/spring-projects/spring-ai/issues/6629
+6633,2026-07-16,"Invalid tool JSON Schema: $defs nested under a parameter property  $ref points at (missing) root $defs",bug,https://github.com/spring-projects/spring-ai/issues/6633
+6641,2026-07-18,"MarkdownCodeBlockCleaner.clean() throws StringIndexOutOfBoundsException on degenerate fence-only input",bug,https://github.com/spring-projects/spring-ai/issues/6641
+6644,2026-07-19,"Google GenAI embedding: `credentials-uri` is read and silently ignored in `GoogleGenAiEmbeddingConnectionAutoConfiguration` (falls back to ADC)",bug,https://github.com/spring-projects/spring-ai/issues/6644
+6650,2026-07-20,"Provide a supported extension point for JsonSchemaGenerator",enhancement,https://github.com/spring-projects/spring-ai/issues/6650
+6655,2026-07-21,"JdbcChatMemoryRepository.saveAll() deadlocks on MySQL/MariaDB under concurrent saves to different conversations (REPEATABLE_READ gap locks)",bug,https://github.com/spring-projects/spring-ai/issues/6655
+6661,2026-07-22,"Expose OpenAI image token usage through OpenAiImageResponseMetadata",enhancement,https://github.com/spring-projects/spring-ai/issues/6661
+6663,2026-07-22,"[Bug] tool-callback-converter is missing from McpServerProperties",bug,https://github.com/spring-projects/spring-ai/issues/6663
+6664,2026-07-22,"[Bug - MCP server] tool-callback-converter=false breaks @Mcp___ method discovery for stateless servers",bug,https://github.com/spring-projects/spring-ai/issues/6664
+6665,2026-07-22,"`GoogleGenAiChatModel` throws `NoSuchElementException` for models that omit `modelVersion` in `GenerateContentResponse` (e.g. Vertex Gemma MaaS)",bug,https://github.com/spring-projects/spring-ai/issues/6665
+6667,2026-07-23,"MessageAggregator loses cacheReadInputTokens/cacheWriteInputTokens in streaming",bug,https://github.com/spring-projects/spring-ai/issues/6667
+6668,2026-07-23,"Observability: `gen_ai.system` attribute is deprecated in OTel semconv  renamed to `gen_ai.provider.name`",bug,https://github.com/spring-projects/spring-ai/issues/6668
+6669,2026-07-23,"Observability: support `gen_ai.conversation.id` span attribute",enhancement,https://github.com/spring-projects/spring-ai/issues/6669
+6670,2026-07-23,"Observability: report time to first chunk for streaming calls",enhancement,https://github.com/spring-projects/spring-ai/issues/6670
+6675,2026-07-23,"[Bug - MCP server] Map parameter wiring for @McpPrompt is unsafe",bug,https://github.com/spring-projects/spring-ai/issues/6675
+6679,2026-07-23,"[Bug - MCP Server] Silent lossy conversion for @McpPrompt arguments",bug,https://github.com/spring-projects/spring-ai/issues/6679
+6683,2026-07-24,"[Feature Request] Governance Advisor for tool-call authorization  PII scanning  and cost budget enforcement",enhancement,https://github.com/spring-projects/spring-ai/issues/6683
+6691,2026-07-26,"OpenAI Transcriptions documentation page title is 'Untitled'",documentation,https://github.com/spring-projects/spring-ai/issues/6691
+6695,2026-07-27,"Bedrock Converse: Empty text content is sent to API and being rejected",bug,https://github.com/spring-projects/spring-ai/issues/6695
+6696,2026-07-27,"ToolConfiguration input schema loses JSON property declaration order (ConverseApiUtils#convertMapToDocument uses HashMap)",bug,https://github.com/spring-projects/spring-ai/issues/6696
+6700,2026-07-28,"AnthropicChatModel exposes `internalStream` method publicly",bug,https://github.com/spring-projects/spring-ai/issues/6700
+6715,2026-08-01,"`McpSyncHttpClientRequestCustomizer` and `McpAsyncHttpClientRequestCustomizer` beans are silently ignored by the MCP client transport auto-configuration",bug,https://github.com/spring-projects/spring-ai/issues/6715
+6723,2026-08-02,"MethodToolCallback: a missing primitive tool parameter throws a raw IllegalArgumentException that bypasses ToolExecutionException",bug,https://github.com/spring-projects/spring-ai/issues/6723
+6730,2026-08-03,"'$schema' is removed from elicitation requests  despite being supported since MCP 2025-11-25",bug,https://github.com/spring-projects/spring-ai/issues/6730
+6736,2026-08-05,"Unable to retrieve the reasoning content from the OpenAiChatModel during streaming calls",bug,https://github.com/spring-projects/spring-ai/issues/6736
+6740,2026-08-05,"MCP server - Support OAuth scopes",enhancement,https://github.com/spring-projects/spring-ai/issues/6740
+6745,2026-08-06,"[Docs] Incorrect image in Upgrade Notes (Common Module Structure)",documentation,https://github.com/spring-projects/spring-ai/issues/6745
+6747,2026-08-06,"[Bug] ToolSearchTool inputSchema parameter names degrade to arg0/arg1/arg2 (module not compiled with -parameters)",bug,https://github.com/spring-projects/spring-ai/issues/6747
+6748,2026-08-06,"[Bug] ToolCallingAdvisor executes tool calls against original options  breaking ToolSearchToolCallingAdvisor ('No ToolCallback found for tool name: toolSearchTool')",bug,https://github.com/spring-projects/spring-ai/issues/6748
+6749,2026-08-06,"[Bug - MCP server] `McpResource.annotations` is ignored/does nothing",bug,https://github.com/spring-projects/spring-ai/issues/6749
+6750,2026-08-06,"`DefaultAdvisorObservationConvention` produces a span name with stray spaces",bug,https://github.com/spring-projects/spring-ai/issues/6750
+6762,2026-08-07,"Streaming tool calls fail with No value present in OpenAiChatModel$ChunkMerger",bug,https://github.com/spring-projects/spring-ai/issues/6762
+6763,2026-08-07,"`GoogleGenAiTextEmbeddingModel.dimensions()` mutates a shared static `HashMap`  throwing `ConcurrentModificationException` under concurrent use",bug,https://github.com/spring-projects/spring-ai/issues/6763
+6770,2026-08-07,"`MongoChatMemoryRepository.saveAll()` can lose conversation history on insert failure",bug,https://github.com/spring-projects/spring-ai/issues/6770
+6773,2026-08-08,"[Bug - MCP server] Tool output schemas are not generated for primitives or 'simple' types",bug,https://github.com/spring-projects/spring-ai/issues/6773
+6778,2026-08-10,"Make jtokkit optional for spring-ai-commons consumers",enhancement,https://github.com/spring-projects/spring-ai/issues/6778
+6786,2026-08-12,"[Bug - MCP server] `@McpResource(title = ...)` is dropped by the resource providers",bug,https://github.com/spring-projects/spring-ai/issues/6786
+6806,2026-08-16,"`TikaDocumentReader` repeats previous text when `get()` is called more than once",bug,https://github.com/spring-projects/spring-ai/issues/6806
+6807,2026-08-17,"`FilterExpressionTextParser` shares mutable error state across instances",bug,https://github.com/spring-projects/spring-ai/issues/6807
+6808,2026-08-17,"RedisChatMemoryRepository.saveAll clears existing messages before preparing replacements",bug,https://github.com/spring-projects/spring-ai/issues/6808
+6812,2026-08-17,"Support for Gemini transcript models",enhancement,https://github.com/spring-projects/spring-ai/issues/6812
+6816,2026-08-19,"Replace IllegalStateException with ToolExecutionException for processor compatibility?",enhancement,https://github.com/spring-projects/spring-ai/issues/6816
+6819,2026-08-19,"Support Redis 8 native vectorset (VADD/VSIM) as a VectorStore implementation",enhancement,https://github.com/spring-projects/spring-ai/issues/6819
+6826,2026-08-21,"Kotlin `entity()` extension crashes with NullPointerException instead of returning null",bug,https://github.com/spring-projects/spring-ai/issues/6826
+6828,2026-08-21,"use openAiChatModel to miniMax tool calling error",bug,https://github.com/spring-projects/spring-ai/issues/6828
+6829,2026-08-21,"How to get the _meta parameter in Spring AI 2.0.0?",question,https://github.com/spring-projects/spring-ai/issues/6829
+6832,2026-08-21,"PgVectorStore queries customization.",enhancement,https://github.com/spring-projects/spring-ai/issues/6832
+6833,2026-08-22,"Streaming `reasoningContent` is exposed as accumulated full text — no incremental API for SSE typewriter UX",enhancement,https://github.com/spring-projects/spring-ai/issues/6833
+6834,2026-08-22,"`Document` JSON serialization fails for URI-backed media",bug,https://github.com/spring-projects/spring-ai/issues/6834
+6842,2026-08-24,"ToolCallingAdvisor loses advisor-injected messages after a subsequent tool call in 2.0.1 streaming mode",bug,https://github.com/spring-projects/spring-ai/issues/6842
+6845,2026-08-24,"`ConverseChatResponseStream` drops `reasoningContent`  breaking extended thinking with tool use when streaming",bug,https://github.com/spring-projects/spring-ai/issues/6845
+6847,2026-08-25,"`JsonHelper.toJson(...  true)` treats strings with a JSON prefix as valid JSON",bug,https://github.com/spring-projects/spring-ai/issues/6847
+6849,2026-08-25,"Provide a built-in `ToolCallResultConverter` for plain text tool results",enhancement,https://github.com/spring-projects/spring-ai/issues/6849
+6855,2026-08-25,"MCP server transports serialize `McpError` instead of JSON-RPC error responses",bug,https://github.com/spring-projects/spring-ai/issues/6855
+6860,2026-08-26,"[BUG] WebMvcStreamableServerTransportProvider: session and socket leak when clients disconnect without DELETE",bug,https://github.com/spring-projects/spring-ai/issues/6860
+6873,2026-08-28,"docs: PZERO OpenAI-compatible chat.base-url example",documentation,https://github.com/spring-projects/spring-ai/issues/6873
+6877,2026-08-30,"Cassandra chat memory schema initialisation fails on native protocol V4",bug,https://github.com/spring-projects/spring-ai/issues/6877
+6879,2026-08-30,"Support for Text to Speech Gemini models",enhancement,https://github.com/spring-projects/spring-ai/issues/6879
+6883,2026-08-31,"Win mvn build failures.",bug,https://github.com/spring-projects/spring-ai/issues/6883
+6898,2026-09-02,"Feature Request: Expose advisor context to tool functions for read and write access during tool execution",enhancement,https://github.com/spring-projects/spring-ai/issues/6898
+6900,2026-09-02,"Improper handling of error responses from providers like OpenRouter",bug,https://github.com/spring-projects/spring-ai/issues/6900
+6902,2026-09-03,"Tool-call limit breach text is not JSON-safe: bypasses `ToolExecutionExceptionProcessor`  and `GoogleGenAiChatModel` rejects it",bug,https://github.com/spring-projects/spring-ai/issues/6902
+6903,2026-09-03,"ToolCallingAdvisor (stream mode): advisorContext modifications inside recursive tool‑loop are lost  only last‑round context retained",bug,https://github.com/spring-projects/spring-ai/issues/6903
+6909,2026-09-03,"`FilterExpressionTextParser` fails to parse expressions whose first key starts with the letters `where`",bug,https://github.com/spring-projects/spring-ai/issues/6909
+6910,2026-09-03,"`Document.mutate()` shares the metadata map with the original document",bug,https://github.com/spring-projects/spring-ai/issues/6910
+6911,2026-09-03,"`DefaultContentFormatter.Builder.from()` produces a builder that throws `UnsupportedOperationException`",bug,https://github.com/spring-projects/spring-ai/issues/6911
+6915,2026-09-03,"Since 2.0.1  OpenAI per-request timeout silently drops to 60s for any Prompt carrying options (DEFAULT_TIMEOUT overrides the configured client timeout)",bug,https://github.com/spring-projects/spring-ai/issues/6915
+6916,2026-09-03,"Feature Request: Using function tools with human in the loop approvals",enhancement,https://github.com/spring-projects/spring-ai/issues/6916
+6920,2026-09-06,"No way to set per-request HTTP headers on `GoogleGenAiChatModel`",enhancement,https://github.com/spring-projects/spring-ai/issues/6920
+6922,2026-09-06,"Per-call `customHeaders` not propagated in `OpenAiAudioTranscriptionOptions`  `OpenAiAudioSpeechOptions` and `OpenAiModerationOptions`",bug,https://github.com/spring-projects/spring-ai/issues/6922
+6926,2026-09-07,"RedisChatMemoryRepository auto-config backs off when any ChatMemory bean exists (ChatMemory.class in ConditionalOnMissingBean)",bug,https://github.com/spring-projects/spring-ai/issues/6926
+6928,2026-09-07,"ChunkMerger.chunkToChatCompletion throws OpenAIInvalidDataException when a streamed chunk omits `id` or `model` (only `created` is guarded)",bug,https://github.com/spring-projects/spring-ai/issues/6928
+6930,2026-09-07,"MCP client eagerly connects during context refresh: one unavailable MCP server prevents application startup",bug,https://github.com/spring-projects/spring-ai/issues/6930
+6935,2026-09-07,"Spring AI 2 regression authentication to Azure Open AI with custom Credential Builder",bug,https://github.com/spring-projects/spring-ai/issues/6935
+6938,2026-09-08,"[Bedrock Converse] Place a `cachePoint` on the last tool result message during tool-calling rounds",bug,https://github.com/spring-projects/spring-ai/issues/6938
+6940,2026-09-08,"spring.ai.openai.chat.reasoning-effort not documented",documentation,https://github.com/spring-projects/spring-ai/issues/6940
+6944,2026-09-09,"`ToolInputSchemaAugmenter` defaults `required` to false  unlike `JsonSchemaGenerator`",bug,https://github.com/spring-projects/spring-ai/issues/6944
+6948,2026-09-09,"[Bug - MCP server] @McpTool error messages are emitted twice when the thrown exception has no cause",bug,https://github.com/spring-projects/spring-ai/issues/6948
+6950,2026-09-09,"MCP generateOutputSchema produces an unsatisfiable schema for optional/nullable fields (non-nullable type + required)",bug,https://github.com/spring-projects/spring-ai/issues/6950
+6952,2026-09-09,"`InMemoryChatMemoryRepository` retains the caller's mutable message list",bug,https://github.com/spring-projects/spring-ai/issues/6952
+6960,2026-09-11,"No vuln-free 1.1.X release due to https://www.cve.org/CVERecord?id=CVE-2026-35568",bug,https://github.com/spring-projects/spring-ai/issues/6960
+6961,2026-09-11,"MCP annotation scanner re-scans every uncached `FactoryBean` product on each `getBean` call  under the singleton lock",bug,https://github.com/spring-projects/spring-ai/issues/6961
+6962,2026-09-11,"Bedrock Converse: tool-call arguments serialized via Document.toString() produce invalid JSON  breaking tool execution when arguments contain newlines",bug,https://github.com/spring-projects/spring-ai/issues/6962
+6968,2026-09-11,"Groq GPT-OSS tool calling fails on subsequent request because reasoning_content is replayed by ToolCallingAdvisor",bug,https://github.com/spring-projects/spring-ai/issues/6968
+6970,2026-09-12,"[FEATURE] Integrating Foundgine as a Semantic Execution Layer for AI Agents",enhancement,https://github.com/spring-projects/spring-ai/issues/6970
+6973,2026-09-12,"Connection auto-configurations are not guarded by the model enablement properties and can fail application startup",bug,https://github.com/spring-projects/spring-ai/issues/6973
+6978,2026-09-13,"DeepSeekChatModel silently drops UserMessage image media for vision-capable deepseek-flash",bug,https://github.com/spring-projects/spring-ai/issues/6978
+6985,2026-09-14,"Vulnerability fixing plan consultation",question,https://github.com/spring-projects/spring-ai/issues/6985
+6990,2026-09-14,"Neo4jVectorStore: filtered similarity search bypasses  the vector index — causes brute-force scan at scale",bug,https://github.com/spring-projects/spring-ai/issues/6990
+6994,2026-09-15,"ToolResponse does not contains status about whether occur exception during execution.",enhancement,https://github.com/spring-projects/spring-ai/issues/6994
+6996,2026-09-15,"Streaming + tool calling: per-round Usage is lost on 2.0.1 (OpenAI and Anthropic)",bug,https://github.com/spring-projects/spring-ai/issues/6996
+6998,2026-09-15,"Bump mcp.sdk.version to 2.0.1+ — unregistered/unknown JSON-RPC methods return HTTP 500 on stateless transports",bug,https://github.com/spring-projects/spring-ai/issues/6998
+7007,2026-09-17,"Response fails mid-stream when using Azure OpenAI endpoint due to asynchronous content filter",bug,https://github.com/spring-projects/spring-ai/issues/7007
+7010,2026-09-19,"AssistantMessage mutation appends replacement content and retains cleared tool calls",bug,https://github.com/spring-projects/spring-ai/issues/7010
+7012,2026-09-19,"Honor `MessagePart` order in `BedrockProxyChatModel` user messages",enhancement,https://github.com/spring-projects/spring-ai/issues/7012
+7019,2026-09-21,"Compatibility problem with Spring AI OpenAI embeddings and Gemini OpenAI compatibility mode",bug,https://github.com/spring-projects/spring-ai/issues/7019
+7029,2026-09-22,"Implementation of `MessageWindowChatMomory` is not suitable for persistent `ChatMemoryRepository`.",enhancement,https://github.com/spring-projects/spring-ai/issues/7029
+7030,2026-09-22,"Support Apache Tika 4.0.0 (tika-parsers-standard-package no longer publishes a JAR  only a POM aggregator)",enhancement,https://github.com/spring-projects/spring-ai/issues/7030
+7034,2026-09-23,"ToolSearchToolCallingAdvisor loses discovered tools with nested memory and disabled internal history",bug,https://github.com/spring-projects/spring-ai/issues/7034
+7037,2026-09-23,"GoogleGenAiTextEmbeddingAutoConfiguration doesn't fall back to shared  spring.ai.google.genai.api-key  and misleadingly requires project-id",bug,https://github.com/spring-projects/spring-ai/issues/7037
+7039,2026-09-24,"`BedrockProxyChatModel.builder()` times out long non-streaming GPT-6 Astra calls (30s socket timeout  Boot uses 90s)",bug,https://github.com/spring-projects/spring-ai/issues/7039
+7046,2026-09-24,"spring-ai-starter-vector-store-pgvector transitively pulls in spring-boot-starter-jdbc causing DataSource auto-configuration failure",bug,https://github.com/spring-projects/spring-ai/issues/7046
+7047,2026-09-24,"ToolSearchToolCallingAdvisor: let some tools stay declared (not deferred)",enhancement,https://github.com/spring-projects/spring-ai/issues/7047
+7048,2026-09-24,"LuceneToolIndex: accept a custom Analyzer",enhancement,https://github.com/spring-projects/spring-ai/issues/7048
+7049,2026-09-24,"SyncMcpToolCallback: tool result JSON drops each content part's `type`",bug,https://github.com/spring-projects/spring-ai/issues/7049
+7050,2026-09-24,"MCP tool callbacks send the whole ToolContext to the remote server as `_meta` by default",bug,https://github.com/spring-projects/spring-ai/issues/7050
+7051,2026-09-24,"Stateless MCP server: no server customizer (instructions come from properties only)",enhancement,https://github.com/spring-projects/spring-ai/issues/7051
+7057,2026-09-26,"Add an opt-in caching decorator for EmbeddingModel",enhancement,https://github.com/spring-projects/spring-ai/issues/7057
+7058,2026-09-26,"SafeGuardAdvisor matches sensitive words as substrings; add opt-in whole-word matching",enhancement,https://github.com/spring-projects/spring-ai/issues/7058
+7063,2026-09-27,"PDF document readers never close their PDDocument and are not Closeable",bug,https://github.com/spring-projects/spring-ai/issues/7063
+7069,2026-09-28," user-scoped long-term memory via Memcode MCP",enhancement,https://github.com/spring-projects/spring-ai/issues/7069
+7071,2026-09-29,"Google GenAI: tool schemas with $defs fail; send them via FunctionDeclaration.parametersJsonSchema",bug,https://github.com/spring-projects/spring-ai/issues/7071
+7076,2026-09-29,"When using ChatClient  the audio parameter of OpenAiChatOptions should be customizable rather than an enum",enhancement,https://github.com/spring-projects/spring-ai/issues/7076
+7090,2026-10-01,"JsonSchemaGenerator inserts 'additionalProperties': false into the properties map when a field is named 'properties'",bug,https://github.com/spring-projects/spring-ai/issues/7090
+7105,2026-10-06,"OpenAI: tool call with null id from an OpenAI-compatible gateway NPEs when building the follow-up request",bug,https://github.com/spring-projects/spring-ai/issues/7105
+7106,2026-10-06,"Honor client-level HTTP timeouts in OpenAI and Anthropic models",bug,https://github.com/spring-projects/spring-ai/issues/7106
+7118,2026-10-07,"DefaultUsage.fromJson silently drops generationTokens from legacy payloads despite Javadoc claiming support",bug,https://github.com/spring-projects/spring-ai/issues/7118
+7122,2026-10-08,"OpenAiChatModel.getDefaultUsage() throws OpenAIInvalidDataException when a streaming chunk omits completion_tokens",bug,https://github.com/spring-projects/spring-ai/issues/7122
+7124,2026-10-09,"OpenAI Responses API via Azure: Request URL construction invalid (2.1.0-M1)",bug,https://github.com/spring-projects/spring-ai/issues/7124
+7130,2026-10-10,"`AnthropicChatModel` drops stop reason and usage for responses with empty `content`",bug,https://github.com/spring-projects/spring-ai/issues/7130
+7133,2026-10-10,"WebMvcStreamableServerTransportProvider: idle-session eviction stops permanently after a NullPointerException when a session is deleted mid-sweep",bug,https://github.com/spring-projects/spring-ai/issues/7133
+7135,2026-10-11,"`CachedContentRequest.addTextContent()` creates content without a role  rejected by Gemini with 400",bug,https://github.com/spring-projects/spring-ai/issues/7135
+7150,2026-10-13,"`ChatClient` and `PromptTemplate` read prompt resources with the platform charset instead of UTF-8",bug,https://github.com/spring-projects/spring-ai/issues/7150
+7151,2026-10-13,"TokenTextSplitter cuts multi-byte characters and emits `�` in chunks",bug,https://github.com/spring-projects/spring-ai/issues/7151
+7153,2026-10-14,"Elasticsearch metadata NE filters generate invalid field: NOT value queries",bug,https://github.com/spring-projects/spring-ai/issues/7153
+7155,2026-10-14,"No way to close OpenAiChatModel — rebuilding it at runtime leaks openai-java client threads (DefaultSleeper)",bug,https://github.com/spring-projects/spring-ai/issues/7155
+7166,2026-10-15,"How to use the built-in tools with mcp",question,https://github.com/spring-projects/spring-ai/issues/7166
+7172,2026-10-15,"ElevenLabsTextToSpeechModel ignores portable TextToSpeechOptions and drops enableLogging when merging",bug,https://github.com/spring-projects/spring-ai/issues/7172
+7179,2026-10-16,"Streamed OpenAI/Anthropic HTTP observations lose the caller's context: the SDKs hop to ForkJoinPool.commonPool before the dispatcher's ContextExecutorService",bug,https://github.com/spring-projects/spring-ai/issues/7179
+7181,2026-10-16,"`OpenAiResponsesChatModel` fails when a usage token count is missing",bug,https://github.com/spring-projects/spring-ai/issues/7181
+7192,2026-10-17,"Server-side SPI to filter and wrap `@McpTool` registrations per caller",enhancement,https://github.com/spring-projects/spring-ai/issues/7192
+7194,2026-10-17,"SpringAiOpenAiHttpClient.Builder does not expose the OkHttp Dispatcher limits (maxRequestsPerHost defaults to 5)",enhancement,https://github.com/spring-projects/spring-ai/issues/7194
+7198,2026-10-19,"ToolCallingAdvisor.advisorOrder field javadoc inverts the sort direction",documentation,https://github.com/spring-projects/spring-ai/issues/7198
+7204,2026-10-19,"AnthropicChatModel for 5.x models reorders thinking/text blocks in tool-loop history causing HTTP 400 (prefix_mismatch_behavior=error)",bug,https://github.com/spring-projects/spring-ai/issues/7204
+7206,2026-10-19,"ToolCallbackProvider AutoConfiguration does not preserve tool order",bug,https://github.com/spring-projects/spring-ai/issues/7206
+7207,2026-10-20,"MCP server: `spring.ai.mcp.server.protocol` defaults to `STREAMABLE`  but when it is unset the auto-configuration activates SSE (streamable-http clients get 404 on `/mcp`)",bug,https://github.com/spring-projects/spring-ai/issues/7207
+7214,2026-10-20,"`DeepSeekChatModel` streaming returns no content when chunks have no `id`",bug,https://github.com/spring-projects/spring-ai/issues/7214
+7219,2026-10-21,"MCP tool method callbacks: a hook to map a thrown exception to the error result text",enhancement,https://github.com/spring-projects/spring-ai/issues/7219
+7226,2026-10-25,"Docs: clarify `spring.ai.mcp.server.protocol=STATELESS` vs.  MCP 2026-07-28 stateless server mode",documentation,https://github.com/spring-projects/spring-ai/issues/7226
+7227,2026-10-25,"Plugin system support for Spring AI: Agent Plugins 1.0 and runtime JAR plugins",enhancement,https://github.com/spring-projects/spring-ai/issues/7227
+7228,2026-10-25,"Add configurable tool-result size limits before results enter model context",enhancement,https://github.com/spring-projects/spring-ai/issues/7228
+7231,2026-10-27,"McpToolUtils: support reactive tools when building (Stateless)AsyncToolSpecification",enhancement,https://github.com/spring-projects/spring-ai/issues/7231
+7236,2026-10-28,"Support configuring video `fps` in `GoogleGenAiChatOptions`",enhancement,https://github.com/spring-projects/spring-ai/issues/7236
+7238,2026-10-28,"ChatClient silently drops registered tools and toolContext when ChatModel uses default ChatOptions",bug,https://github.com/spring-projects/spring-ai/issues/7238
+7239,2026-10-28,"Expose MCP tool annotations from SyncMcpToolCallback and AsyncMcpToolCallback",enhancement,https://github.com/spring-projects/spring-ai/issues/7239
+7243,2026-10-28,"Adopt GenAI names instead of custom observation keys",enhancement,https://github.com/spring-projects/spring-ai/issues/7243
+7244,2026-10-29,"Add SQL Server support to `JdbcSessionRepository`",enhancement,https://github.com/spring-projects/spring-ai/issues/7244
+7245,2026-10-29,"`GoogleGenAiChatModel` doesn't close the response stream on cancellation",bug,https://github.com/spring-projects/spring-ai/issues/7245
+7251,2026-10-29,"ChatClientAutoConfiguration logs a startup warning when the optional spring-ai-autoconfigure-model-tool is absent",bug,https://github.com/spring-projects/spring-ai/issues/7251
+7254,2026-10-29,"Make tool-input failures consistently recoverable  including for returnDirect tools",enhancement,https://github.com/spring-projects/spring-ai/issues/7254
+7257,2026-10-29,"Add prompt and completion content to observations",enhancement,https://github.com/spring-projects/spring-ai/issues/7257
+7260,2026-10-29,"Support `gen_ai.tool.definitions` on GenAI spans",enhancement,https://github.com/spring-projects/spring-ai/issues/7260
+7262,2026-10-29,"Replace gen_ai.system with gen_ai.provider.name",enhancement,https://github.com/spring-projects/spring-ai/issues/7262
+7264,2026-10-29,"Rename the cache-write token observation attribute",enhancement,https://github.com/spring-projects/spring-ai/issues/7264
+7265,2026-10-29,"Replace `db.system` with `db.system.name`",enhancement,https://github.com/spring-projects/spring-ai/issues/7265
+7266,2026-10-29,"Replace `gen_ai.request.embedding.dimensions` with `gen_ai.embeddings.dimension.count`",bug,https://github.com/spring-projects/spring-ai/issues/7266
+7268,2026-10-29,"Underreported gen_ai.usage.input_tokens",bug,https://github.com/spring-projects/spring-ai/issues/7268
+7269,2026-10-29,"Use `embeddings` in `gen_ai.operation.name`",bug,https://github.com/spring-projects/spring-ai/issues/7269
+7270,2026-10-29,"Add reasoning token usage to observations",enhancement,https://github.com/spring-projects/spring-ai/issues/7270
+7271,2026-10-29,"Add missing GenAI request attributes to observations",enhancement,https://github.com/spring-projects/spring-ai/issues/7271
+7276,2026-10-30,"[Documentation] Clarify retry properties for OpenAI Chat in Spring AI 2.0.x",documentation,https://github.com/spring-projects/spring-ai/issues/7276
+7277,2026-10-30,"Support persisting ToolCallingChatOptions and ChatResponse for cross-JVM tool-call confirmation",enhancement,https://github.com/spring-projects/spring-ai/issues/7277
+7279,2026-10-30,"Support model-initiated user interactions in tool-calling workflows",enhancement,https://github.com/spring-projects/spring-ai/issues/7279
+7285,2026-10-30,"Batch MongoDB Atlas upsert writes",enhancement,https://github.com/spring-projects/spring-ai/issues/7285
+7295,2026-11-01,"DeepSeekChatModel drops thinking_blocks (signed thinking) from OpenAI-compatible responses  so they aren't replayed in tool-calling loops",enhancement,https://github.com/spring-projects/spring-ai/issues/7295
+7297,2026-11-02,"Add annotation format to org.springframework.ai.mistralai.ocr",enhancement,https://github.com/spring-projects/spring-ai/issues/7297
+7305,2026-11-03,"Upgrade the Anthropic Java SDK to 3.x",enhancement,https://github.com/spring-projects/spring-ai/issues/7305
+7307,2026-11-03,"DeepSeek streaming chunks arrive out of order (DeepSeekApi stream pipeline ends with flatMap)",bug,https://github.com/spring-projects/spring-ai/issues/7307
+7312,2026-11-03,"Unsupported LOW and MEDIUM reasoning effort for Mistral Large 4",bug,https://github.com/spring-projects/spring-ai/issues/7312
+7313,2026-11-03,"Add HSQLDB support to `JdbcSessionRepository`",enhancement,https://github.com/spring-projects/spring-ai/issues/7313
+7317,2026-11-03,"WeaviateVectorStore similarity search fails on GraphQL-disabled Weaviate clusters — gRPC query path needed",bug,https://github.com/spring-projects/spring-ai/issues/7317
+7321,2026-11-04,"Feature Request: Add lightweight LangGraph-style state graph orchestration (non-core agent runtime  align with Spring AI’s positioning)",enhancement,https://github.com/spring-projects/spring-ai/issues/7321
+7323,2026-11-04,"StructuredOutputValidationAdvisor: allow custom validators in addition to JSON Schema",enhancement,https://github.com/spring-projects/spring-ai/issues/7323
+7326,2026-11-04,"`AnthropicChatOptions.outputSchema` removes `$defs` but keeps the `$ref`s that point into it",bug,https://github.com/spring-projects/spring-ai/issues/7326
+7330,2026-11-04,"Non-String request parameters in Bedrock Converse ChatOptions",bug,https://github.com/spring-projects/spring-ai/issues/7330
+7343,2026-11-06,"Support `invoke_agent` observations in `ChatClient`",enhancement,https://github.com/spring-projects/spring-ai/issues/7343
+7345,2026-11-06,"MCP - support Skills Extension (SEP-2640)",enhancement,https://github.com/spring-projects/spring-ai/issues/7345
+7353,2026-11-09,"[2.1.0-RC2]-WebClientStreamableHttpTransport: a 2xx application/json response that is not JSON-RPC leaves the request pending until the timeout",bug,https://github.com/spring-projects/spring-ai/issues/7353
+7355,2026-11-10,"MODERN protocol: transport answers 503 forever after Lifecycle stop()/start() (closing flag never reset)",bug,https://github.com/spring-projects/spring-ai/issues/7355
+7358,2026-11-10,"`DeepSeekChatModel` fails on the `insufficient_system_resource` and `aborted` finish reasons",bug,https://github.com/spring-projects/spring-ai/issues/7358
+7360,2026-11-10,"`ToolCallingAdvisor` executes tool calls from a response truncated by the token limit",bug,https://github.com/spring-projects/spring-ai/issues/7360
+7363,2026-11-11,"Preserve history and context in `ContextualQueryAugmenter`",bug,https://github.com/spring-projects/spring-ai/issues/7363
+7374,2026-11-11,"Support `gen_ai.tool.definitions` on GenAI spans",enhancement,https://github.com/spring-projects/spring-ai/issues/7374
+7375,2026-11-11,"Integration tests failing on local setup",bug,https://github.com/spring-projects/spring-ai/issues/7375
+7381,2026-11-12,"Support deferred tool loading (defer_loading / tool_search) to keep the prompt cache valid with tool search",enhancement,https://github.com/spring-projects/spring-ai/issues/7381
+7383,2026-11-12,"`@McpTool`: every tool gets `'annotations': {'title': ''}` when `@McpAnnotations(title)` is not set",bug,https://github.com/spring-projects/spring-ai/issues/7383
+7401,2026-11-15,"GoogleGenAiChatModel drops Gemini safety feedback",bug,https://github.com/spring-projects/spring-ai/issues/7401
+7404,2026-11-15,"toolSearchTool returns a bare empty list when no tool fits; the result should say so",enhancement,https://github.com/spring-projects/spring-ai/issues/7404
+7407,2026-11-16,"Support image inputs in SystemOneDecisionModel (DecisionInput MediaPart)",enhancement,https://github.com/spring-projects/spring-ai/issues/7407
+7414,2026-11-17,"GoogleGenAI streaming: tool calls are lost when an empty text generation precedes them",bug,https://github.com/spring-projects/spring-ai/issues/7414
+7416,2026-11-17,"ToolCallingAdvisor streaming: long-blocking tool on shared boundedElastic() starves tool-batch scheduling of other agents — conversations hang silently (no error/timeout)",bug,https://github.com/spring-projects/spring-ai/issues/7416
+7419,2026-11-18,"Support XHIGH thinking level in GoogleGenAiThinkingLevel (needs google-genai 2.3.0+)",enhancement,https://github.com/spring-projects/spring-ai/issues/7419
+7422,2026-11-19,"OpenAiChatModel.stream() fails when one chunk contains multiple tool-call deltas for the same index",bug,https://github.com/spring-projects/spring-ai/issues/7422
+7427,2026-11-19,"SystemOneDecisionModel: allow sending chat_template_kwargs to /v1/systemone",enhancement,https://github.com/spring-projects/spring-ai/issues/7427
+7431,2026-11-20,"Enable custom OpenAI parameters",enhancement,https://github.com/spring-projects/spring-ai/issues/7431
+7441,2026-11-22,"ToolSearchToolCallingAdvisor with SessionAdvisors: tools discovered in earlier turns fail with 'No ToolCallback found'",bug,https://github.com/spring-projects/spring-ai/issues/7441
+7446,2026-11-22,"OllamaEmbeddingProperties's dimensions config properties supports",enhancement,https://github.com/spring-projects/spring-ai/issues/7446
+7448,2026-11-23,"`AnthropicChatModel` drops thinking blocks after metadata JSON round-trip",bug,https://github.com/spring-projects/spring-ai/issues/7448
+7450,2026-11-23,"Gemini streaming finish reason is stop on every chunk",bug,https://github.com/spring-projects/spring-ai/issues/7450
+7455,2026-11-24,"A closed ApplicationContext is never garbage-collected: the SDK HTTP client holds the context's ObservationRegistry  and the SDK's Cleaner holds the HTTP client",bug,https://github.com/spring-projects/spring-ai/issues/7455
+7456,2026-11-24,"GoogleGenAiChatOptions always sends temperature=0.7 and topP=1.0  which can't be turned off",bug,https://github.com/spring-projects/spring-ai/issues/7456
+7458,2026-11-25,"Tool call limits: a breach handler that sets the response text and sees the `ToolContext`",enhancement,https://github.com/spring-projects/spring-ai/issues/7458
+7459,2026-11-25,"Google GenAI: keep the candidate's `finishMessage` in the message metadata",enhancement,https://github.com/spring-projects/spring-ai/issues/7459
+7460,2026-11-25,"A MongoDB SessionRepository  next to the JDBC one",enhancement,https://github.com/spring-projects/spring-ai/issues/7460
+7464,2026-11-25,"AnthropicChatModel warns about a missing thinking block when adaptive thinking chose not to think",bug,https://github.com/spring-projects/spring-ai/issues/7464
+7465,2026-11-25,"Add FileChunk (file_id) and DocumentURLChunk support to Mistral AI Chat Completion",enhancement,https://github.com/spring-projects/spring-ai/issues/7465
+7467,2026-11-25,"Support streaming in StructuredOutputValidationAdvisor",enhancement,https://github.com/spring-projects/spring-ai/issues/7467
+7468,2026-11-25,"Streamed tool-call confirmation loses the streamed reply text",bug,https://github.com/spring-projects/spring-ai/issues/7468
+7470,2026-11-25,"OpenAiChatModel replays reasoning as `reasoning_content`  which vLLM ≥ 0.16 silently ignores (reasoning lost between tool calls)",bug,https://github.com/spring-projects/spring-ai/issues/7470
+7479,2026-11-26,"MCP server transports answer errors with the serialized McpError exception  including its stack trace",bug,https://github.com/spring-projects/spring-ai/issues/7479
+7480,2026-11-26,"MCP streamable WebMVC transport serialises the whole McpError exception  including its stack trace  as the error response body",bug,https://github.com/spring-projects/spring-ai/issues/7480
+7481,2026-11-26,"`GoogleGenAiChatModel` wraps Gemini API errors in a plain `RuntimeException`  so `spring.ai.retry` never retries 429/503",bug,https://github.com/spring-projects/spring-ai/issues/7481
+7486,2026-11-26,"Support Jakarta Bean Validation annotations when generating the MCP tool JSON schema",enhancement,https://github.com/spring-projects/spring-ai/issues/7486
+7487,2026-11-27,"GoogleGenAiChatModel returns a partial or empty reply as a success when Gemini stops for SAFETY  RECITATION etc.",bug,https://github.com/spring-projects/spring-ai/issues/7487
+7491,2026-11-27,"MessageAggregator drops cached tokens from usage  so streamed tool loops under-report cache hits",bug,https://github.com/spring-projects/spring-ai/issues/7491
+7497,2026-11-29,"Allow per-request metadata for events created by SessionMemoryAdvisor",enhancement,https://github.com/spring-projects/spring-ai/issues/7497
+7503,2026-11-30,"OpenAiResponsesChatModel reasoning gets 'prefix_mismatch' with JDBC Session memory and RAG",bug,https://github.com/spring-projects/spring-ai/issues/7503
+7510,2026-12-01,"Missing session ID during streaming completion: possible empty-stream context loss in `SessionMemoryAdvisor`",bug,https://github.com/spring-projects/spring-ai/issues/7510
+7524,2026-12-02,"WebFluxStreamableServerTransportProvider does not log failures to send a message",bug,https://github.com/spring-projects/spring-ai/issues/7524
+7528,2026-12-02,"`OpenAiChatOptions` default `gpt-5-mini` shuts down on 2026-12-11",enhancement,https://github.com/spring-projects/spring-ai/issues/7528
+7530,2026-12-02,"Tool input schema uses `'$ref': '#'` for self-referencing parameter types  pointing to the wrong schema",bug,https://github.com/spring-projects/spring-ai/issues/7530
+7531,2026-12-02,"`Optional<T>` tool parameters get `'type': 'object'` in the schema and receive `null` when omitted",bug,https://github.com/spring-projects/spring-ai/issues/7531
+7532,2026-12-02,"`McpToolUtils.getMcpExchange` throws `ClassCastException` for tools on a stateless MCP server",bug,https://github.com/spring-projects/spring-ai/issues/7532
+7533,2026-12-02,"`spring.ai.mcp.client.root-change-notification` has no effect",bug,https://github.com/spring-projects/spring-ai/issues/7533
+7536,2026-12-03,"[Bug]: DeepSeekChatModel drops MediaPart (multimodal) & [Feature Request]: Provide a fluent API to customize raw HTTP request body",bug,https://github.com/spring-projects/spring-ai/issues/7536
+7537,2026-12-03,"# Streaming: text streamed alongside tool-call deltas never reaches `stream().content()`",bug,https://github.com/spring-projects/spring-ai/issues/7537
+7547,2026-12-04,"[BUG]: RedisFilterExpressionConverter.escapeTagValue() does not escape '.' in tag values  breaking tag equality filters",bug,https://github.com/spring-projects/spring-ai/issues/7547
+7555,2026-12-05,"ConcatenationDocumentJoiner does not preserve retrieval order for unscored or equal-scored documents",bug,https://github.com/spring-projects/spring-ai/issues/7555
+7557,2026-12-05,"RetrievalAugmentationAdvisor fails with 'Duplicate key' when query expansion returns a duplicate query",bug,https://github.com/spring-projects/spring-ai/issues/7557
+7566,2026-12-06,"Support for latest google genai transcription options",enhancement,https://github.com/spring-projects/spring-ai/issues/7566
