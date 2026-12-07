@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: triage-service
+
+triage:
+  llm:
+    base-url: ${TRIAGE_LLM_BASE_URL:https://api.deepseek.com/v1}
+    api-key: ${TRIAGE_LLM_API_KEY:}
+    model: ${TRIAGE_LLM_MODEL:deepseek-chat}
+    timeout-seconds: 60
+    max-tokens: 64
+  data:
+    issues-path: ${TRIAGE_ISSUES:../data/issues.jsonl}
+    fewshot-path: ${TRIAGE_FEWSHOT:../data/fewshot_v1.jsonl}
+    eval-path: ${TRIAGE_EVAL:../data/split_type_test_nonempty.jsonl}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

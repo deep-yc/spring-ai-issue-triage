@@ -15,12 +15,22 @@ data/*
 # 向量缓存（几 MB，可重算）
 *.npz
 
+# ===== Java / Maven =====
+service/target/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+service/*.out
+service/*.err
+
 # ===== Python =====
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
+*.out
+*.err
 
 # ===== 系统 / 编辑器 =====
 .DS_Store
