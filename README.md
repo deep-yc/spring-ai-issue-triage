@@ -102,16 +102,36 @@ java -jar target/triage-service-0.1.0.jar
 ### Docker
 
 ```bash
-# 前置：data/ 下要有 issues.jsonl + fewshot_v1.jsonl，仓库根目录要有 .env
-docker compose up --build
+docker compose up -d --build     # 新版 Docker（带 compose 插件）
+# 或，没装 compose 插件时：
+docker-compose up -d --build
+
+docker compose logs -f           # 看日志
+docker compose down              # 停掉
 ```
 
-`data/` 以只读方式挂到容器的 `/data`，镜像本身不含语料。容器用非 root 用户运行，
+前置：`data/` 下要有 `issues.jsonl` + `fewshot_v1.jsonl`（见 [data/README.md](data/README.md)），
+仓库根目录有 `.env`——compose 会自动读它做变量替换，**不会把 `.env` 文件本身传进容器**。
+
+`data/` 以只读方式挂载到容器的 `/data`，镜像本身不含语料。容器用**非 root**（uid 1001）运行，
 `JAVA_OPTS` 默认 `-XX:MaxRAMPercentage=75`。
 
-> Dockerfile 采用多阶段构建：`eclipse-temurin:21-jdk` 里用 Maven wrapper 打包，
-> 再拷到 `eclipse-temurin:21-jre` 运行。**本机没有 Docker 环境，这条路径没有实跑验证过**；
-> 非 Docker 方式（上面的手动运行 / 一键启动）是验证过的。
+不用 compose 也行：
+
+```bash
+docker build -t spring-ai-issue-triage:0.1.0 ./service
+docker run -d --name triage -p 8080:8080 \
+  -v "$PWD/data:/data:ro" \
+  -e TRIAGE_LLM_API_KEY=sk-... \
+  spring-ai-issue-triage:0.1.0
+```
+
+> **实测**：镜像约 515 MB，容器启动后约 3–5 秒 Spring 才就绪。
+> **端口通了不代表能请求** —— 首次探活请用 `/actuator/health`，否则会拿到
+> 「连接被意外关闭」。这是我在实测时踩到的坑。
+>
+> 本机环境：Docker 29.4.0。`docker compose`（插件形式）没注册，用的是
+> 独立的 `docker-compose`（v5.1.2）；两者配置文件完全兼容。
 
 ### 接口文档
 
