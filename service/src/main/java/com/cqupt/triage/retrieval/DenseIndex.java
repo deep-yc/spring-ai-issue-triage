@@ -66,6 +66,14 @@ public class DenseIndex {
         return dim;
     }
 
+    /** 取某条文档的向量；越界或未加载返回 null。用于从全量索引里切出子集建小索引。 */
+    public float[] vectorAt(int docId) {
+        if (docId < 0 || docId >= vectors.length) {
+            return null;
+        }
+        return vectors[docId];
+    }
+
     /**
      * 余弦 top-k。query 已归一化，所以点积就是余弦。
      *

@@ -53,6 +53,15 @@ class DenseIndexTest {
     }
 
     @Test
+    void exposesVectorsSoSubsetIndexCanBeBuilt() {
+        DenseIndex idx = index();
+        assertEquals(1f, idx.vectorAt(0)[0], 1e-6);
+        assertEquals(index().dim(), idx.vectorAt(2).length);
+        org.junit.jupiter.api.Assertions.assertNull(idx.vectorAt(5));
+        org.junit.jupiter.api.Assertions.assertNull(idx.vectorAt(-1));
+    }
+
+    @Test
     void emptyIndexIsUnavailable() {
         DenseIndex idx = new DenseIndex(new float[0][]);
         assertFalse(idx.available());
