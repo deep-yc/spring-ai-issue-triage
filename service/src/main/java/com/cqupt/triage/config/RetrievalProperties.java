@@ -19,7 +19,9 @@ public record RetrievalProperties(
         int candidateDepth,
         int rrfK,
         int timeoutSeconds,
-        boolean enabled
+        boolean enabled,
+        String fusion,
+        double linearAlpha
 ) {
     public RetrievalProperties {
         embPath = (embPath == null || embPath.isBlank()) ? "../data/emb_ebe42f20.npz" : embPath;
@@ -31,10 +33,18 @@ public record RetrievalProperties(
         rrfK = rrfK <= 0 ? 60 : rrfK;
         timeoutSeconds = timeoutSeconds <= 0 ? 30 : timeoutSeconds;
         embApiKey = embApiKey == null ? "" : embApiKey.trim();
+        // 默认 linear：P2 实测 R@1 0.797→0.873、MRR 0.861→0.916，CI 不跨 0（reports/rerank.md）。
+        // alpha=0.5 是「等权」这个先验，不是在这批 query 上调出来的；调到 0.7 反而更差
+        fusion = (fusion == null || fusion.isBlank()) ? "linear" : fusion.trim().toLowerCase(java.util.Locale.ROOT);
+        linearAlpha = (linearAlpha <= 0 || linearAlpha >= 1) ? 0.5 : linearAlpha;
     }
 
     /** 只配了 key 还不够，缓存里也得有文档向量，否则稠密那一路无从谈起。 */
     public boolean semanticReady() {
         return enabled && !embApiKey.isBlank();
+    }
+
+    public boolean usesLinearFusion() {
+        return "linear".equals(fusion);
     }
 }

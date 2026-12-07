@@ -29,7 +29,7 @@ class HybridRetrieverTest {
     }
 
     private RetrievalProperties props() {
-        return new RetrievalProperties(null, null, "test-key", null, 50, 60, 5, true);
+        return new RetrievalProperties(null, null, "test-key", null, 50, 60, 5, true, null, 0);
     }
 
     /** 固定返回 e2 方向：稠密那一路偏爱 2 号文档（{0,1,0}）。 */
@@ -86,6 +86,47 @@ class HybridRetrieverTest {
         assertFalse(hits.isEmpty());
         assertTrue(hits.stream().anyMatch(h -> h.number() == 2L),
                 "融合后应至少包含稠密给出的候选：" + hits);
+    }
+
+    @Test
+    void fusionStrategyIsConfigurable() {
+        // α=0.1 ≈ 只听词法，α=0.9 ≈ 只听语义。假向量固定指向 2 号文档的方向
+        List<Issue> docs = corpus();
+        Bm25Index bm25 = new Bm25Index(docs);
+        DenseIndex dense = new DenseIndex(new float[][]{
+                {1f, 0f, 0f}, {0f, 1f, 0f}, {0f, 0f, 1f}});
+        QueryEmbedder towardSecond = new QueryEmbedder() {
+            @Override
+            public boolean available() {
+                return true;
+            }
+
+            @Override
+            public float[] embed(String text) {
+                return new float[]{0f, 1f, 0f};
+            }
+
+            @Override
+            public String model() {
+                return "fake";
+            }
+        };
+        HybridRetriever lexicalish = new HybridRetriever(bm25, dense, towardSecond,
+                new RetrievalProperties(null, null, "k", null, 50, 60, 5, true, "linear", 0.1));
+        HybridRetriever semanticish = new HybridRetriever(bm25, dense, towardSecond,
+                new RetrievalProperties(null, null, "k", null, 50, 60, 5, true, "linear", 0.9));
+
+        assertEquals(1L, lexicalish.search("ollama timeout", 1).get(0).number());
+        assertEquals(2L, semanticish.search("ollama timeout", 1).get(0).number());
+    }
+
+    @Test
+    void rrfRemainsAvailableAsAnOption() {
+        HybridRetriever r = new HybridRetriever(new Bm25Index(corpus()),
+                new DenseIndex(new float[][]{{1f, 0f, 0f}, {0f, 1f, 0f}, {0f, 0f, 1f}}),
+                fixedEmbedder(true),
+                new RetrievalProperties(null, null, "k", null, 50, 60, 5, true, "rrf", 0.5));
+        assertFalse(r.rank("ollama timeout", 3, -1).isEmpty());
     }
 
     @Test

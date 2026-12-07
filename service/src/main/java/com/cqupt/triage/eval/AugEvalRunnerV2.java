@@ -114,7 +114,7 @@ public class AugEvalRunnerV2 implements ApplicationRunner {
         System.out.printf("[v2] 有标签示例池 %d 条（缺向量 %d 条）%n", pool.size(), skipped);
         HybridRetriever poolRetriever = new HybridRetriever(
                 new Bm25Index(pool), new DenseIndex(poolVectors), embedder,
-                new com.cqupt.triage.config.RetrievalProperties(null, null, "x", null, 40, 60, 20, true));
+                new com.cqupt.triage.config.RetrievalProperties(null, null, "x", null, 40, 60, 20, true, "rrf", 0.5));
 
         // 2) 为每条样本检索：池内、时间窗内、每类最多一条
         List<List<Issue>> retrieved = new ArrayList<>(items.size());

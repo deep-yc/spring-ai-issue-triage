@@ -44,6 +44,9 @@ triage:
     # 与 retrieval_eval.py 对齐：两路各取 50 条候选，RRF k=60 不调参
     candidate-depth: 50
     rrf-k: 60
+    # 融合策略：linear（默认，实测 R@1/MRR 显著优于 RRF）或 rrf
+    fusion: ${TRIAGE_FUSION:linear}
+    linear-alpha: ${TRIAGE_LINEAR_ALPHA:0.5}
     timeout-seconds: 30
     enabled: ${TRIAGE_RETRIEVAL_ENABLED:true}
 

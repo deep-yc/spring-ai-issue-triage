@@ -110,7 +110,10 @@ public class HybridRetriever {
         if (semantic.isEmpty()) {
             return trim(lexical, topK);
         }
-        return rrf(lexical, semantic, topK, props.rrfK());
+        // 融合策略由配置决定：默认 linear（实测 R@1/MRR 都显著优于 RRF），可切回 rrf
+        return props.usesLinearFusion()
+                ? Fusion.linear(lexical, semantic, topK, props.linearAlpha())
+                : Fusion.rrf(lexical, semantic, topK, props.rrfK());
     }
 
     /**
@@ -146,21 +149,9 @@ public class HybridRetriever {
     /**
      * Reciprocal Rank Fusion：{@code score = Σ 1/(k + rank)}，rank 从 1 开始。
      *
-     * <p>只用名次不用分数，所以两路的分数量纲差异被绕开 —— 这也是它「无调参」的原因。</p>
+     * <p>实现移到 {@link Fusion}，这里保留同名入口只是为了不打断已有调用方。</p>
      */
     public static List<Hit> rrf(List<Hit> a, List<Hit> b, int topK, int k) {
-        Map<Integer, Double> fused = new HashMap<>();
-        for (int i = 0; i < a.size(); i++) {
-            fused.merge(a.get(i).docId(), 1.0 / (k + i + 1), Double::sum);
-        }
-        for (int i = 0; i < b.size(); i++) {
-            fused.merge(b.get(i).docId(), 1.0 / (k + i + 1), Double::sum);
-        }
-        List<Hit> out = new ArrayList<>(fused.size());
-        for (Map.Entry<Integer, Double> e : fused.entrySet()) {
-            out.add(new Hit(e.getKey(), e.getValue()));
-        }
-        out.sort((x, y) -> Double.compare(y.score(), x.score()));
-        return out.size() <= topK ? out : new ArrayList<>(out.subList(0, topK));
+        return Fusion.rrf(a, b, topK, k);
     }
 }

@@ -93,7 +93,7 @@ class TriageServiceTest {
             }
         };
         retriever = new HybridRetriever(new Bm25Index(corpus), dense, embedder,
-                new RetrievalProperties(null, null, "k", null, 20, 60, 5, true));
+                new RetrievalProperties(null, null, "k", null, 20, 60, 5, true, null, 0));
     }
 
     private TriageService service(String fewShotMode) {
@@ -127,7 +127,7 @@ class TriageServiceTest {
         return new HybridRetriever(new Bm25Index(List.of(
                 new Issue(1, "Ollama read timeout", "request times out", "2025-01-01", List.of(), "bug"),
                 new Issue(2, "Add Voyage embedding", "please support voyage", "2025-01-02", List.of(), "enhancement")
-        )), dense, off, new RetrievalProperties(null, null, "k", null, 20, 60, 5, true));
+        )), dense, off, new RetrievalProperties(null, null, "k", null, 20, 60, 5, true, null, 0));
     }
 
     @SuppressWarnings("unchecked")

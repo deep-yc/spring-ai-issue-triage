@@ -29,6 +29,14 @@ public class LlmClient {
     }
 
     public String chat(List<Map<String, String>> messages) {
+        return chat(messages, props.maxTokens());
+    }
+
+    /**
+     * 指定输出上限的调用。重排这类「要吐一个列表」的用途需要比标签分类更大的预算，
+     * 但整体默认值不该跟着它涨（分类调用每多一个 token 都是白花的钱）。
+     */
+    public String chat(List<Map<String, String>> messages, int maxTokens) {
         if (props.apiKey() == null || props.apiKey().isBlank()) {
             throw new IllegalStateException("Missing API key: set TRIAGE_LLM_API_KEY");
         }
@@ -36,7 +44,7 @@ public class LlmClient {
                 "model", props.model(),
                 "messages", messages,
                 "temperature", 0,
-                "max_tokens", props.maxTokens()
+                "max_tokens", maxTokens
         );
 
         RuntimeException last = null;
