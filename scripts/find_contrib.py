@@ -188,6 +188,9 @@ def main():
     ap.add_argument("--repo", default="spring-projects/spring-ai")
     ap.add_argument("--issues", default="data/issues.jsonl")
     ap.add_argument("--module", default="", help="只看某个模块标签，如 mcp")
+    ap.add_argument("--keyword", default="",
+                    help="逗号分隔，按标题+正文匹配。label 不可靠时（最近的 issue 还没打标）用它")
+    ap.add_argument("--since", default="", help="只保留该日期之后创建的，如 2026-06-01")
     ap.add_argument("--enrich", type=int, default=100, help="对前 N 条拉 timeline")
     ap.add_argument("--top", type=int, default=40)
     ap.add_argument("--skip-enrich", action="store_true")
@@ -236,6 +239,16 @@ def main():
         unassigned = [r for r in unassigned
                       if any(m == lb.lower() for lb in module_labels(r))]
 
+    if args.since:
+        unassigned = [r for r in unassigned if r["created_at"][:10] >= args.since]
+
+    if args.keyword:
+        kws = [k.strip().lower() for k in args.keyword.split(",") if k.strip()]
+        def _hit(r):
+            blob = ((r.get("title") or "") + " " + (r.get("body") or "")).lower()
+            return any(k in blob for k in kws)
+        unassigned = [r for r in unassigned if _hit(r)]
+
     print(f"[info] 全部 {len(rows)} → open {len(open_)} → 无人认领 {len(unassigned)}"
           + (f" → 模块 {args.module}" if args.module else ""))
 
@@ -279,6 +292,10 @@ def main():
                f"无提交/PR 引用 **{len(final)}**")
     if args.module:
         out.append(f"- 模块过滤：`{args.module}`")
+    if args.keyword:
+        out.append(f"- 关键词：`{args.keyword}`")
+    if args.since:
+        out.append(f"- 创建时间 ≥ `{args.since}`")
     out.append("")
     out.append("## 评判标准\n")
     out.append("| 信号 | 权重 | 说明 |")
