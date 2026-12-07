@@ -8,6 +8,21 @@
 #      （compose 会自动读 .env 做变量替换，不会把文件本身传进容器）
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: triage-db
+    environment:
+      POSTGRES_DB: triage
+      POSTGRES_USER: triage
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-triage}
+    volumes:
+      - triage-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U triage -d triage"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   triage:
     build:
       context: ./service
@@ -15,13 +30,22 @@ services:
     container_name: triage
     ports:
       - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
     environment:
       TRIAGE_LLM_API_KEY: ${DEEPSEEK_API_KEY:-}
       TRIAGE_LLM_MODEL: ${TRIAGE_LLM_MODEL:-deepseek-chat}
       TRIAGE_ISSUES: /data/issues.jsonl
       TRIAGE_FEWSHOT: /data/fewshot_v1.jsonl
       TRIAGE_EVAL: /data/split_type_test_nonempty.jsonl
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/triage
+      SPRING_DATASOURCE_USERNAME: triage
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-triage}
     volumes:
       # 只读挂载，容器不会改语料
       - ./data:/data:ro
     restart: unless-stopped
+
+volumes:
+  triage-db:

@@ -71,9 +71,36 @@ class TriageControllerTest {
     @Test
     void statsExposesCorpusSize() throws Exception {
         given(service.corpusSize()).willReturn(3027);
+        given(service.recordCount()).willReturn(12L);
 
         mvc.perform(get("/api/stats"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.corpusSize").value(3027));
+                .andExpect(jsonPath("$.corpusSize").value(3027))
+                .andExpect(jsonPath("$.records").value(12));
+    }
+
+    @Test
+    void batchDelegatesAndReturnsCounts() throws Exception {
+        given(service.triageBatch(org.mockito.ArgumentMatchers.anyList())).willReturn(
+                new BatchTriageResponse(2, 1, 1, 42L, java.util.List.of(
+                        new BatchTriageResponse.Item("a", "bug", 10L, false, null),
+                        new BatchTriageResponse.Item("b", null, 0L, false, "boom"))));
+
+        mvc.perform(post("/api/triage/batch")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[{\"title\":\"a\"},{\"title\":\"b\",\"body\":\"x\"}]}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(2))
+                .andExpect(jsonPath("$.ok").value(1))
+                .andExpect(jsonPath("$.failed").value(1))
+                .andExpect(jsonPath("$.results[1].error").value("boom"));
+    }
+
+    @Test
+    void emptyBatchIsRejected() throws Exception {
+        mvc.perform(post("/api/triage/batch")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[]}"))
+                .andExpect(status().isBadRequest());
     }
 }

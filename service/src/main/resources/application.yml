@@ -4,6 +4,22 @@ server:
 spring:
   application:
     name: triage-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    # 默认用本地 H2 文件库；compose 里用环境变量切到 PostgreSQL
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./db/triage;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 30
 
 triage:
   llm:

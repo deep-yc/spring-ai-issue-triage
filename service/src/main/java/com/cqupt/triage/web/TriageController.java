@@ -44,9 +44,18 @@ public class TriageController {
         return service.similar(q, Math.min(Math.max(k, 1), 20));
     }
 
+    /** 批量分诊：一次最多 50 条，虚拟线程并发，单条失败不影响其它。 */
+    @PostMapping("/triage/batch")
+    @Operation(summary = "批量分诊",
+            description = "一次最多 50 条。每条一个虚拟线程，打到模型的并发被限制在 8；"
+                    + "单条失败只在该条的 error 字段里体现，不影响整体。")
+    public BatchTriageResponse triageBatch(@Valid @RequestBody BatchTriageRequest req) {
+        return service.triageBatch(req.items());
+    }
+
     @GetMapping("/stats")
-    @Operation(summary = "语料规模")
+    @Operation(summary = "语料规模与落库记录数")
     public Map<String, Object> stats() {
-        return Map.of("corpusSize", service.corpusSize());
+        return Map.of("corpusSize", service.corpusSize(), "records", service.recordCount());
     }
 }

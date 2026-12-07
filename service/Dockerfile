@@ -22,6 +22,8 @@ RUN groupadd --system --gid 1001 app \
  && useradd  --system --uid 1001 --gid app app
 
 COPY --from=build /workspace/target/triage-service-*.jar /app/app.jar
+# 内置 H2 需要在 /app/db 建库；/app 默认属 root，非 root 用户写不进去
+RUN mkdir -p /app/db && chown -R app:app /app
 
 USER app
 EXPOSE 8080

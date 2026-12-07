@@ -40,6 +40,10 @@ desktop.ini
 .vscode/
 *.swp
 
+# ===== 本地数据库（H2 文件库）=====
+service/db/
+db/
+
 # ===== 临时 =====
 *.tmp
 *.log

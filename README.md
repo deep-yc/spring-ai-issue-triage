@@ -188,6 +188,20 @@ curl -X POST localhost:8080/api/triage -H 'Content-Type: application/json' -d '{
 
 > 这两个正是评测集里发现的真实重复对。检索能力在服务里是可用的，不是只存在于报告里。
 
+**`POST /api/triage/batch`** —— 批量分诊，一次最多 50 条：
+
+```bash
+curl -X POST localhost:8080/api/triage/batch -H 'Content-Type: application/json' -d '{
+  "items": [
+    {"title": "MCP client hangs on startup"},
+    {"title": "Remove explicit protobuf-java version properties"}
+  ]
+}'
+```
+
+每条跑一个虚拟线程，打到模型的并发被限制在 8；**单条失败不影响其它**，
+失败原因写在对应条目的 `error` 字段里。
+
 **`GET /api/stats`**、`GET /actuator/health|metrics`、`GET /api-docs`、`GET /swagger-ui.html`
 
 ### 工程要点
@@ -196,11 +210,28 @@ curl -X POST localhost:8080/api/triage -H 'Content-Type: application/json' -d '{
 | --- | --- |
 | 模型调用 | `RestClient` + 连接/读取超时 + 3 次重试 |
 | 结构化输出 | `LabelParser` 容忍 markdown 包裹、退化正则 |
-| 缓存 | Caffeine，按 (title, body) 作键；重复请求 **760ms → 1ms** |
+| 缓存 | Caffeine，按内容 SHA-256 作键；重复请求 **760ms → 1ms** |
 | 检索 | 内存 BM25（k1=1.5, b=0.75），倒排索引 + 优先队列取 top-k |
-| 校验 | Bean Validation（title 非空、长度上限） |
+| **批量并发** | JDK 21 虚拟线程，信号量把上游并发压到 8；单条失败隔离 |
+| **落库** | Spring Data JPA，内容 SHA-256 为唯一键；并发插入冲突时自动退化为 UPDATE |
+| **一致性** | 插入/更新各自 `REQUIRES_NEW`，避免唯一键冲突把外层事务标记为 rollback-only |
+| 校验 | Bean Validation（title 非空、长度上限、批量 ≤50） |
 | 可观测 | Actuator + Micrometer |
-| 测试 | JUnit 5，16 个用例（分词 / 解析 / BM25 / 指标） |
+| 测试 | JUnit 5，**22 个用例**（分词 / 解析 / BM25 / 指标 / 控制器） |
+
+### 性能
+
+检索路径（3027 条内存索引，纯检索不调模型）：
+
+| 并发 | QPS | P50 | P95 | P99 | 错误 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1,754 | 0 ms | 1 ms | 2 ms | 0 |
+| 8 | 20,636 | 0 ms | 0 ms | 1 ms | 0 |
+| **32** | **30,592** | 0 ms | 2 ms | **3 ms** | 0 |
+| 64 | 27,546 | 1 ms | 5 ms | 7 ms | 0 |
+
+> 32 并发是拐点，64 并发反而下降（CPU 抢占）。完整的压测方法、批量并发效果和
+> **诚实的边界**见 [reports/loadtest.md](reports/loadtest.md)。
 
 ### 用 Java 复现同一组指标
 
@@ -319,10 +350,12 @@ python scripts/find_contrib.py --validate 8
 ├── service/                 Java · Spring Boot 服务（主项目）
 │   ├── pom.xml
 │   ├── mvnw / mvnw.cmd      Maven wrapper（CI 用它构建）
-│   ├── Dockerfile           多阶段构建（未在本机实测）
+│   ├── Dockerfile           多阶段构建
+│   ├── db/                  本地 H2 文件库（不入库）
 │   └── src/main/java/com/cqupt/triage/
 │       ├── web/             控制器与 DTO
-│       ├── service/         分诊编排
+│       ├── service/         分诊编排、批量并发、落库
+│       ├── repository/      Spring Data JPA
 │       ├── retrieval/       BM25 索引与分词
 │       ├── llm/             模型调用、提示词、输出解析
 │       ├── config/          配置、缓存、OpenAPI
