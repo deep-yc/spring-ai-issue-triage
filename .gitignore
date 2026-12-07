@@ -48,3 +48,6 @@ db/
 *.tmp
 *.log
 reports/*.tmp
+
+# 测试 fixture 用的最小向量文件（从 data/ 里切出来的 60 条，约 200 KB），必须进仓库
+!service/src/test/resources/fixtures/retrieval/*.npz
