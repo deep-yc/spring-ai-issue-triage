@@ -25,6 +25,9 @@
 | `cv_module_v2.md` | T2 v2 prompt：5 折 acc **0.6917** / macro-F1 **0.6525** |
 | `score_lc4j_0shot.md` | **跨仓库泛化**：langchain4j 零样本 acc 0.9100 / F1 0.9382 |
 | `score_lc4j_12shot.md` | 同上，带 spring-ai 的 12 条示例：acc 0.9050 |
+| `java_retrieval.md` | **Java 服务侧复现检索指标**：BM25 0.8983（与 Python 一致）/ 稠密 0.8644 / 混合 0.9492 |
+| `aug_prompt.md` | **检索增强 few-shot 三臂实验**：静态 12-shot 0.9110 / 检索 3-shot 0.9041 / 两者拼接 0.9110 —— 配对检验分不出高下，默认保持静态 |
+| `improvement-plan.md` | 现状与缺口：本轮做了什么、三个静默 bug、下一步 P0–P3 |
 
 ## 3. 配对比较（判定「改动到底有没有用」）
 

@@ -37,6 +37,10 @@
 | **近重复检索**（118 组） | Recall@5 **0.941** / MRR **0.853** | 0.0074 | **127×** |
 | **积压实战**（1089 条无标签） | 检出 **20 组**近重复（可合并 20 条） | — | — |
 
+> 检索这一行现在**服务里也在跑同一个混合检索**（BM25 + 稠密 + RRF），
+> 并用 Java 侧 runner 独立复现：BM25 Recall@5 0.8983（与 Python 完全一致）、
+> 稠密 0.8644、混合 **0.9492**。见 [reports/java_retrieval.md](reports/java_retrieval.md)。
+
 ---
 
 ## 为什么做这个
@@ -55,7 +59,11 @@
 flowchart TB
     subgraph Java["Java · Spring Boot 服务（service/）"]
         C[TriageController<br/>/api/triage · /api/similar] --> S[TriageService]
-        S --> R[Bm25Index<br/>内存倒排索引 · 3027 条]
+        S --> H[HybridRetriever<br/>RRF 融合]
+        H --> R[Bm25Index<br/>内存倒排 · 3027 条]
+        H --> V[DenseIndex<br/>3027×1024 向量]
+        V -.启动时加载.-> N[(emb.npz<br/>离线缓存)]
+        V --> E[EmbeddingClient<br/>query 侧一次调用]
         S --> K[Caffeine 缓存]
         S --> P[PromptBuilder<br/>few-shot 提示词]
         S --> L[LlmClient<br/>RestClient · 超时/重试]
@@ -186,7 +194,7 @@ curl -X POST localhost:8080/api/triage -H 'Content-Type: application/json' -d '{
 }
 ```
 
-**`GET /api/similar?q=...&k=3`** —— 只做近重复检索（不调模型、不花钱）：
+**`GET /api/similar?q=...&k=3`** —— 只做近重复检索，默认纯 BM25（不调模型、不花钱）：
 
 ```
 #3573  12.95  When calling the Ollama chat model, Ollama responds slowly...
@@ -194,6 +202,17 @@ curl -X POST localhost:8080/api/triage -H 'Content-Type: application/json' -d '{
 ```
 
 > 这两个正是评测集里发现的真实重复对。检索能力在服务里是可用的，不是只存在于报告里。
+
+加 `mode=hybrid` 走混合检索（BM25 + 稠密向量 RRF 融合），代价是多一次 query embedding 调用：
+
+```bash
+curl "localhost:8080/api/similar?q=MCP%20client%20hangs&k=3&mode=hybrid"
+```
+
+实测同一个 query，BM25 把泛化的「Lazy ToolCallbackConverterAutoConfiguration」排在第一，
+混合检索则把语义更贴的 `#2881`（MCP client 断线不重连）提了上来 ——
+词面不重合、语义重合的那类重复，只有第二路能捞到。
+`GET /api/stats` 的 `retrieval` 字段会告诉你当前走的是 `HYBRID` 还是 `BM25`（无 key 时自动降级）。
 
 **`POST /api/triage/batch`** —— 批量分诊，一次最多 50 条：
 
@@ -218,13 +237,16 @@ curl -X POST localhost:8080/api/triage/batch -H 'Content-Type: application/json'
 | 模型调用 | `RestClient` + 连接/读取超时 + 3 次重试 |
 | 结构化输出 | `LabelParser` 容忍 markdown 包裹、退化正则 |
 | 缓存 | Caffeine，按内容 SHA-256 作键；重复请求 **760ms → 1ms** |
-| 检索 | 内存 BM25（k1=1.5, b=0.75），倒排索引 + 优先队列取 top-k |
+| **检索（词法）** | 内存 BM25（k1=1.5, b=0.75），倒排索引 + 优先队列取 top-k；N/avgdl/df 全部按时间窗计算 |
+| **检索（语义）** | 离线向量缓存（npz，Java 侧自己解析，不引 Python 运行时）+ query 侧一次 embedding |
+| **融合** | RRF（k=60 不调参），两路各取 50 候选；任何一路失败自动退回纯 BM25 |
+| **可复现** | Java runner 独立复现 Python 的检索指标（`--spring.profiles.active=retrieval-eval`） |
 | **批量并发** | JDK 21 虚拟线程，信号量把上游并发压到 8；单条失败隔离 |
 | **落库** | Spring Data JPA，内容 SHA-256 为唯一键；并发插入冲突时自动退化为 UPDATE |
 | **一致性** | 插入/更新各自 `REQUIRES_NEW`，避免唯一键冲突把外层事务标记为 rollback-only |
 | 校验 | Bean Validation（title 非空、长度上限、批量 ≤50） |
 | 可观测 | Actuator + Micrometer |
-| 测试 | JUnit 5，**22 个用例**（分词 / 解析 / BM25 / 指标 / 控制器） |
+| 测试 | JUnit 5，**38 个用例**（分词 / 解析 / BM25 / 稠密 / RRF 融合 / 降级 / npz / 指标 / 控制器） |
 
 ### 性能
 
@@ -249,8 +271,10 @@ java -jar target/triage-service-0.1.0.jar --spring.profiles.active=eval
 会跑完 146 条评测集、打印 accuracy / macro-F1 / 分类别指标，并写出
 `reports/java_eval.json` 与逐条预测 `reports/java_pred.jsonl`。
 
-**结果：146 条中 145 条与 Python 侧一致**，唯一分歧是 `#6376`
-（documentation vs enhancement 的边界样本）。
+**结果：146 条中 145 条与 Python 侧一致**，唯一分歧是 `#6090`
+（Python 判成 bug，Java 判 enhancement —— 人工看是 enhancement，这一条是 Python 侧错）。
+这正好解释了两边的差值：Java 0.9110 / 0.8923 vs Python 0.9041 / 0.8874，
+差的就是这 1 条（132/146 vs 133/146）。
 
 ---
 
@@ -280,6 +304,10 @@ python scripts/run_all.py               # 数据集 + 检索评测（跳过已�
    若是记忆驱动，换仓库必然下降。说明难度在标签一致性，不在任务。
 5. **标注员不合格** → 作者无该仓库维护者上下文，自判比双模型审计宽松 3 条且偏向自己。
    改用双模型独立审计，一致率 0.95 / **PABAK 0.90**，金标噪声 **6.7%**。
+6. **检索示例不如精挑的静态示例** → 三臂 A/B/C 在 146 条上做过配对检验：
+   静态 0.9110 / 检索 0.9041 / 拼接 0.9110，CI 全跨 0、McNemar p=1.0。
+   原因不是「检索没用」，而是语料 70% 无标签、近邻同质（3 条常全是 bug）。
+   **负结果也是结果**：它挡住了「把默认值改成看起来更先进的那个」。
 
 ---
 
@@ -337,8 +365,7 @@ python scripts/find_contrib.py --validate 8
 
 ## 诚实的局限
 
-1. **没有人工验证。** 全部裁定来自两个 LLM，虽不同家族但同属当前一代。
-2. **LLM 有 run-to-run 波动。** 同一份代码、同一份数据，两次跑 accuracy 都是 0.8973，
+1. **没有人工验证。** 全部裁定来自两个 LLM，虽不同家族但同属当前一代。2. **LLM 有 run-to-run 波动。** 同一份代码、同一份数据，两次跑 accuracy 都是 0.8973，
    但 macro-F1 分别是 0.855 和 0.873。**±2 个点以内的差异不应被解读为改进**——
    这也是所有 prompt 改动都必须做配对检验的原因。
 3. **样本量小。** 类型分类测试集 146 条（CI 约 ±5 点）；检索只有 118 条 query（语料 3.9%）。
@@ -348,6 +375,27 @@ python scripts/find_contrib.py --validate 8
 7. **积压的分布对比是混淆的。** backlog 上 `documentation` 预测占比 3.1%，已分诊子集真实 16.6%；
    这个缺口既可能是协变量漂移，也可能是模型对该类保守（测试集 precision 1.000 / recall 0.846）。
    没有 backlog 金标，两者无法分离。
+8. **「检索增强 few-shot」做了，但没赢。** 静态 12-shot 换成本检索到的 3 条近邻，
+   acc 0.9110 → 0.9041、macro-F1 0.8923 → 0.8619；「静态 + 检索」acc 不变、F1 更低。
+   两组配对比较的 95% CI 全部跨 0、McNemar p = 1.0000，逐条分歧 1–2 条 ——
+   **分不出高下，所以生产默认仍是静态示例**，检索版作为可切换开关保留。
+   失败原因有据可查：146 条里只有 85 条能凑齐 3 条带标签近邻，且近邻高度同质。
+   见 [reports/aug_prompt.md](reports/aug_prompt.md) 与
+   [reports/improvement-plan.md](reports/improvement-plan.md) 的「P0.5」。
+9. **CI 覆盖的是「检索编排」，不是「整份语料」。** 混合检索、降级、few-shot 开关、
+   窗口语义都有不需要 API key 的单元测试（CI 里会跑）；
+   但 3027 条语料 + 真实 npz 的端到端链路仍只在本地验证过 ——
+   把向量切一份小 fixture 进仓库是下一步。
+10. **一个解析 bug 曾伪装成科学结论。** `fewshot_v1.jsonl` 用的是单数 `label`，
+   而代码只读 `labels` 数组，于是 12 条示例全部渲染成 `{"label": "unknown"}`。
+   `compare_dev_zero_vs_12.md` 里「示例几乎没起作用」这条结论，
+   很大程度上是这个 bug 造成的，不能当成「few-shot 无效」的证据。
+
+> **两个静默 bug 值得单独记一笔**：`Issue.createdAt` 漏了 `@JsonProperty("created_at")`，
+> 导致所有时间窗口失效；检索 API 又把 `0` 同时当作「不限」和「窗口为空」。
+> 两者都不会报错，指标看起来也「像那么回事」——直到把 Java 的数和 Python 的数并排放，
+> R@1 差出 0.75 才对上号。教训写在 [reports/improvement-plan.md](reports/improvement-plan.md)：
+> **数字对不上时，先怀疑口径，再怀疑精度。**
 
 ---
 
