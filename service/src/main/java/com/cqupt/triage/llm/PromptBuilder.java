@@ -13,9 +13,19 @@ import java.util.Map;
  *
  * <p><b>这里必须与 Python 侧 run_baseline.py 的 SYSTEM_V1 逐字节一致</b>，
  * 否则 Java 与 Python 的指标不可比。</p>
+ *
+ * <p>示例从哪来是可插拔的：静态文件（{@code fewshot_v1.jsonl}）或检索出来的近邻。
+ * 两条路径共用同一个渲染函数，保证「示例变了」是唯一的变量 ——
+ * 否则 A/B 比较里混进了格式差异，结论就没法要。</p>
  */
 @Component
 public class PromptBuilder {
+
+    /** 单个示例的正文上限：和 Python 侧一致，避免把上下文撑爆。 */
+    private static final int SHOT_BODY_CHARS = 600;
+
+    /** 待分类 issue 的正文上限。 */
+    private static final int TARGET_BODY_CHARS = 1500;
 
     public static final String SYSTEM_V1 = """
             You are triaging issues in the spring-projects/spring-ai repository.
@@ -38,19 +48,24 @@ public class PromptBuilder {
     }
 
     public List<Map<String, String>> build(List<Issue> fewShot, Issue target) {
+        return build(SYSTEM_V1, fewShot, target);
+    }
+
+    /** 用指定 system prompt 与任意示例列表构造消息。 */
+    public List<Map<String, String>> build(String system, List<Issue> examples, Issue target) {
         List<Map<String, String>> messages = new ArrayList<>(2);
-        messages.add(Map.of("role", "system", "content", SYSTEM_V1));
+        messages.add(Map.of("role", "system", "content", system));
 
         StringBuilder sb = new StringBuilder("Here are labelled examples:\n\n");
         List<String> shots = new ArrayList<>();
-        for (Issue ex : fewShot) {
+        for (Issue ex : examples) {
             shots.add("### Issue #" + ex.number() + "\nTitle: " + ex.title() + "\nBody: "
-                    + clip(ex.body(), 600) + "\nAnswer: {\"label\": \"" + goldLabel(ex) + "\"}");
+                    + clip(ex.body(), SHOT_BODY_CHARS) + "\nAnswer: {\"label\": \"" + goldLabel(ex) + "\"}");
         }
         sb.append(String.join("\n\n", shots));
         sb.append("\n\n### Issue #").append(target.number())
           .append(" (classify this one)\nTitle: ").append(target.title())
-          .append("\nBody: ").append(clip(target.body(), 1500))
+          .append("\nBody: ").append(clip(target.body(), TARGET_BODY_CHARS))
           .append("\n\nReply with JSON only.");
 
         Map<String, String> user = new LinkedHashMap<>();
@@ -60,8 +75,12 @@ public class PromptBuilder {
         return messages;
     }
 
-    /** few-shot 文件里已经带了 label，放在 labels 的第一个位置。 */
+    /**
+     * 示例必须是「带标签的」—— 渲染成 {@code {"label": "unknown"}} 的示例不但没用，
+     * 还会教模型忽略标签。这个坑本项目真实踩过（见 ADR 与 reports/improvement-plan.md）。
+     */
     private String goldLabel(Issue ex) {
-        return ex.labels().isEmpty() ? "unknown" : ex.labels().get(0);
+        String l = ex.goldLabel();
+        return l.isEmpty() ? "unknown" : l;
     }
 }
