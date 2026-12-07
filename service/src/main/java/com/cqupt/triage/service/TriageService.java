@@ -1,5 +1,6 @@
 package com.cqupt.triage.service;
 
+import com.cqupt.triage.config.LlmProperties;
 import com.cqupt.triage.domain.Issue;
 import com.cqupt.triage.domain.Label;
 import com.cqupt.triage.domain.SimilarIssue;
@@ -7,7 +8,7 @@ import com.cqupt.triage.domain.TriageResult;
 import com.cqupt.triage.llm.LabelParser;
 import com.cqupt.triage.llm.LlmClient;
 import com.cqupt.triage.llm.PromptBuilder;
-import com.cqupt.triage.retrieval.Bm25Index;
+import com.cqupt.triage.retrieval.HybridRetriever;
 import com.cqupt.triage.retrieval.IssueStore;
 import com.cqupt.triage.repository.TriageRecordRepository;
 import com.cqupt.triage.web.BatchTriageRequest;
@@ -39,22 +40,25 @@ public class TriageService {
 
     private final LlmClient llm;
     private final PromptBuilder prompts;
-    private final Bm25Index index;
+    private final HybridRetriever retriever;
     private final IssueStore store;
     private final Cache<String, Label> labelCache;
     private final TriageRecordWriter writer;
     private final TriageRecordRepository recordRepository;
+    private final LlmProperties llmProps;
 
-    public TriageService(LlmClient llm, PromptBuilder prompts, Bm25Index index,
+    public TriageService(LlmClient llm, PromptBuilder prompts, HybridRetriever retriever,
                          IssueStore store, Cache<String, Label> labelCache,
-                         TriageRecordWriter writer, TriageRecordRepository recordRepository) {
+                         TriageRecordWriter writer, TriageRecordRepository recordRepository,
+                         LlmProperties llmProps) {
         this.llm = llm;
         this.prompts = prompts;
-        this.index = index;
+        this.retriever = retriever;
         this.store = store;
         this.labelCache = labelCache;
         this.writer = writer;
         this.recordRepository = recordRepository;
+        this.llmProps = llmProps;
     }
 
     public TriageResult triage(long number, String title, String body) {
@@ -62,7 +66,10 @@ public class TriageService {
         String fingerprint = fingerprint(title, body);
         Issue target = new Issue(number, title, body, "", List.of());
 
-        List<SimilarIssue> similar = index.search(title + "\n" + body, 5);
+        // 两路检索各用各的文本（与离线评测脚本逐字对齐），再 RRF 融合
+        String lexical = Issue.bm25Text(title, body);
+        String semantic = Issue.embedText(title, body);
+        List<SimilarIssue> similar = retriever.search(lexical, semantic, 5, -1);
 
         Label cached = labelCache.getIfPresent(fingerprint);
         boolean hit = cached != null;
@@ -71,7 +78,7 @@ public class TriageService {
         if (hit) {
             label = cached;
         } else {
-            String raw = llm.chat(prompts.build(store.fewShot(), target));
+            String raw = llm.chat(prompts.build(examplesFor(lexical, semantic), target));
             label = LabelParser.parse(raw);
             if (label != Label.UNKNOWN) {
                 labelCache.put(fingerprint, label);
@@ -126,12 +133,53 @@ public class TriageService {
         return new BatchTriageResponse(results.size(), ok, results.size() - ok, elapsedMs, results);
     }
 
+    /**
+     * few-shot 示例从哪来。
+     *
+     * <p>默认 {@code static}—— 这不是偷懒：A/B/C 三臂在同一批 146 条上做过配对检验，
+     * 检索示例和「静态 + 检索」都没有打赢静态 12-shot（CI 全部跨 0，见
+     * {@code reports/aug_prompt.md}）。默认值跟着证据走，不跟着先进感走。</p>
+     */
+    private List<Issue> examplesFor(String lexical, String semantic) {
+        String mode = llmProps.fewShotMode();
+        if ("static".equalsIgnoreCase(mode)) {
+            return store.fewShot();
+        }
+        List<Issue> retrieved = retriever.labeledNeighbors(
+                lexical, semantic, llmProps.retrievedShots(), -1);
+        if (retrieved.size() < llmProps.retrievedShots()) {
+            // 带标签的近邻不够就整段退回静态示例，别混着用 —— 混用会让示例数量和构成都不受控
+            return store.fewShot();
+        }
+        if ("hybrid".equalsIgnoreCase(mode)) {
+            List<Issue> out = new ArrayList<>(store.fewShot().size() + retrieved.size());
+            out.addAll(store.fewShot());
+            out.addAll(retrieved);
+            return out;
+        }
+        return retrieved;
+    }
+
+    /** 纯词法检索：不调模型、不产生费用，供 {@code GET /api/similar} 使用。 */
     public List<SimilarIssue> similar(String query, int topK) {
-        return index.search(query, topK);
+        return retriever.bm25().search(query, topK);
+    }
+
+    /**
+     * 混合检索：多花一次 query embedding 调用，换更高的召回。
+     *
+     * <p>没配 embedding key 或向量文件缺失时自动退回纯 BM25，调用方无须判断。</p>
+     */
+    public List<SimilarIssue> similarHybrid(String query, int topK) {
+        return retriever.search(query, topK);
+    }
+
+    public String retrievalMode() {
+        return retriever.mode().name();
     }
 
     public int corpusSize() {
-        return index.size();
+        return retriever.bm25().size();
     }
 
     /** 已落库的分诊记录数（去重后）。 */

@@ -97,6 +97,24 @@ class TriageControllerTest {
     }
 
     @Test
+    void similarDefaultsToLexicalAndRoutesHybridOnDemand() throws Exception {
+        given(service.similar(anyString(), anyInt()))
+                .willReturn(List.of(new SimilarIssue(7, "lexical hit", 9.9)));
+        given(service.similarHybrid(anyString(), anyInt()))
+                .willReturn(List.of(new SimilarIssue(11, "hybrid hit", 0.03)));
+
+        mvc.perform(get("/api/similar").param("q", "x"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].number").value(7));
+
+        mvc.perform(get("/api/similar").param("q", "x").param("mode", "hybrid"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].number").value(11));
+
+        org.mockito.Mockito.verify(service).similarHybrid("x", 5);
+    }
+
+    @Test
     void emptyBatchIsRejected() throws Exception {
         mvc.perform(post("/api/triage/batch")
                         .contentType(MediaType.APPLICATION_JSON)

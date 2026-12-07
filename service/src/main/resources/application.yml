@@ -28,10 +28,24 @@ triage:
     model: ${TRIAGE_LLM_MODEL:deepseek-chat}
     timeout-seconds: 60
     max-tokens: 64
+    # few-shot 示例来源：static（默认，实测最优）/ retrieved / hybrid
+    few-shot-mode: ${TRIAGE_FEWSHOT_MODE:static}
+    retrieved-shots: ${TRIAGE_RETRIEVED_SHOTS:3}
   data:
     issues-path: ${TRIAGE_ISSUES:../data/issues.jsonl}
     fewshot-path: ${TRIAGE_FEWSHOT:../data/fewshot_v1.jsonl}
     eval-path: ${TRIAGE_EVAL:../data/split_type_test_nonempty.jsonl}
+  retrieval:
+    # 文档侧向量由 Python 离线算好（text-embedding-v4，L2 归一化），服务启动直接读，不重复花钱
+    emb-path: ${TRIAGE_EMB_PATH:../data/emb_ebe42f20.npz}
+    emb-base-url: ${TRIAGE_EMB_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    emb-api-key: ${QWEN_API_KEY:}
+    emb-model: ${TRIAGE_EMB_MODEL:text-embedding-v4}
+    # 与 retrieval_eval.py 对齐：两路各取 50 条候选，RRF k=60 不调参
+    candidate-depth: 50
+    rrf-k: 60
+    timeout-seconds: 30
+    enabled: ${TRIAGE_RETRIEVAL_ENABLED:true}
 
 management:
   endpoints:

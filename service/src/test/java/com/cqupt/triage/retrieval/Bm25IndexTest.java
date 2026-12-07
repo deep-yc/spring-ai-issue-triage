@@ -48,6 +48,13 @@ class Bm25IndexTest {
     }
 
     @Test
+    void zeroWindowMeansNothingNotUnlimited() {
+        Bm25Index index = new Bm25Index(corpus());
+        assertTrue(index.rank("ollama", 3, 0).isEmpty());
+        assertFalse(index.rank("ollama", 3, -1).isEmpty());
+    }
+
+    @Test
     void emptyQueryReturnsNothing() {
         Bm25Index index = new Bm25Index(corpus());
         assertTrue(index.search("", 5).isEmpty());
