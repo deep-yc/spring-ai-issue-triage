@@ -1,5 +1,8 @@
 # Issue 分诊服务 —— Java + Spring Boot + LLM
 
+[![CI](https://github.com/deep-yc/spring-ai-issue-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/deep-yc/spring-ai-issue-triage/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 一个可运行的分诊后端：给一条新 issue，返回**类型判断**和**最相似的历史 issue**。
 语料是 `spring-projects/spring-ai` 仓库的 **3027 条真实 issue**，没有编造场景，也没有编造指标。
 
@@ -258,6 +261,7 @@ python scripts/find_contrib.py --validate 8
 ```
 ├── service/                 Java · Spring Boot 服务（主项目）
 │   ├── pom.xml
+│   ├── mvnw / mvnw.cmd      Maven wrapper（CI 用它构建）
 │   └── src/main/java/com/cqupt/triage/
 │       ├── web/             控制器与 DTO
 │       ├── service/         分诊编排
@@ -267,9 +271,13 @@ python scripts/find_contrib.py --validate 8
 │       └── eval/            评测入口与指标
 ├── scripts/                 Python · 离线数据与评测
 ├── data/                    语料（不入库，见 data/README.md）
-├── reports/                 所有评测报告与 Java 评测结果
+├── reports/                 73 份评测报告（有索引：[reports/README.md](reports/README.md)）
 ├── docs/adr/                5 份架构决策记录
 ├── eval/                    评测集模板与标注协议
-├── 项目蓝图.md              计划与进度
-└── 简历.md
+├── .github/workflows/       CI：./mvnw verify + Python compileall
+├── start.bat / .ps1 / .sh   一键启动（纯 ASCII，见 CONTRIBUTING）
+├── LICENSE                  MIT
+├── CONTRIBUTING.md
+├── 项目蓝图.md              计划与进度记录
+└── 简历.md                  项目在简历里的写法
 ```
