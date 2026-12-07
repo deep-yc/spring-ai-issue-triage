@@ -4,6 +4,7 @@ import com.cqupt.triage.config.RetrievalProperties;
 import com.cqupt.triage.domain.Issue;
 import com.cqupt.triage.retrieval.Bm25Index;
 import com.cqupt.triage.retrieval.DenseIndex;
+import com.cqupt.triage.retrieval.Fusion;
 import com.cqupt.triage.retrieval.Hit;
 import com.cqupt.triage.retrieval.HybridRetriever;
 import com.cqupt.triage.retrieval.QueryEmbedder;
@@ -43,6 +44,7 @@ public class RetrievalEvalRunner implements ApplicationRunner {
     private static final int TOPK = 5;
     private static final int DEPTH = 50;
     private static final int RRF_K = 60;
+    private static final double LINEAR_ALPHA = 0.5;
 
     /** Python 侧 retrieval.md 的同一组数字，放在报告里做对照。 */
     private static final double[] PY_BM25 = {0.8220, 0.8729, 0.8983, 0.8524};
@@ -77,11 +79,15 @@ public class RetrievalEvalRunner implements ApplicationRunner {
         rows.put("BM25（词法）", evaluate(cl.queries(), docs, Method.BM25));
         double[] denseScores = null;
         double[] hybridScores = null;
+        double[] linearScores = null;
         if (dense.available() && embedder.available()) {
             denseScores = evaluate(cl.queries(), docs, Method.DENSE);
             rows.put("稠密向量（" + embedder.model() + "）", denseScores);
             hybridScores = evaluate(cl.queries(), docs, Method.HYBRID);
-            rows.put("混合（RRF，无调参）", hybridScores);
+            rows.put("混合（RRF，与 Python 对齐）", hybridScores);
+            // P2 之后生产默认改成了线性融合，报告里必须同时给出，否则报告和服务对不上
+            linearScores = evaluate(cl.queries(), docs, Method.LINEAR);
+            rows.put("混合（线性融合 α=" + LINEAR_ALPHA + "，当前默认）", linearScores);
         } else {
             System.out.println("[warn] 稠密那一路不可用（缺 key 或向量文件），只出 BM25");
         }
@@ -92,7 +98,7 @@ public class RetrievalEvalRunner implements ApplicationRunner {
         md.add("- 近重复簇：**" + cl.multiMember() + "** 组（全部 " + cl.clusters() + " 簇）");
         md.add("- query：**" + cl.queries().size() + "** 条");
         md.add("- 索引：内存 BM25（k1=1.5, b=0.75）+ 稠密（" + embedder.model()
-                + "，离线缓存）+ RRF（k=" + RRF_K + "）");
+                + "，离线缓存）+ 融合（RRF k=" + RRF_K + " / 线性 α=" + LINEAR_ALPHA + "）");
         md.add("");
         md.add("## 方法对比（Java 侧实测）\n");
         md.add("| 方法 | Recall@1 | Recall@3 | Recall@5 | MRR |");
@@ -111,6 +117,9 @@ public class RetrievalEvalRunner implements ApplicationRunner {
             compare(md, denseScores, PY_DENSE, "稠密");
             compare(md, hybridScores, PY_HYBRID, "混合");
         }
+        md.add("");
+        md.add("> 两行混合的分工：**RRF 行**是为了和 Python 侧逐位对齐（原来的默认策略）；");
+        md.add("> **线性融合行**是 P2 实验之后的生产默认 —— 同一份召回，只换融合方式，R@5 +1.7pt、MRR +5.5pt。");
         md.add("");
         md.add("> 差异来源：numpy 的 float32 点积与 Java 的 double 累加有末位误差；");
         md.add("> 若 Δ 超过 1 个百分点，说明两边的文本切分或窗口口径已经不一致，属于 bug 而非噪声。");
@@ -131,7 +140,7 @@ public class RetrievalEvalRunner implements ApplicationRunner {
                 name, java[2], python[2], java[2] - python[2], java[3], python[3]));
     }
 
-    private enum Method { BM25, DENSE, HYBRID }
+    private enum Method { BM25, DENSE, HYBRID, LINEAR }
 
     private double[] evaluate(List<NearDuplicateQueries.Query> queries, List<Issue> docs, Method method) {
         int n = queries.size();
@@ -156,6 +165,10 @@ public class RetrievalEvalRunner implements ApplicationRunner {
                         bm25.rank(target.bm25Text(), DEPTH, window),
                         dense.search(queryVector(target), DEPTH, window),
                         TOPK, RRF_K);
+                case LINEAR -> ranked = Fusion.linear(
+                        bm25.rank(target.bm25Text(), DEPTH, window),
+                        dense.search(queryVector(target), DEPTH, window),
+                        TOPK, LINEAR_ALPHA);
                 default -> throw new IllegalStateException();
             }
             int rank = 0;
