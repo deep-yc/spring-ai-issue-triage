@@ -131,6 +131,10 @@ docker compose down              # 停掉
 `data/` 以只读方式挂载到容器的 `/data`，镜像本身不含语料。容器用**非 root**（uid 1001）运行，
 `JAVA_OPTS` 默认 `-XX:MaxRAMPercentage=75`。
 
+compose 会同时拉起一个 **PostgreSQL 16**（`triage-db`，带 `pg_isready` 健康检查），
+应用通过 `SPRING_DATASOURCE_*` 指向它；容器内不再用内置 H2。
+数据落在命名卷 `javaai_triage-db` 里，`docker compose down` 不会丢，除非加 `-v`。
+
 不用 compose 也行：
 
 ```bash
@@ -144,6 +148,9 @@ docker run -d --name triage -p 8080:8080 \
 > **实测**：镜像约 515 MB，容器启动后约 3–5 秒 Spring 才就绪。
 > **端口通了不代表能请求** —— 首次探活请用 `/actuator/health`，否则会拿到
 > 「连接被意外关闭」。这是我在实测时踩到的坑。
+>
+> `docker-compose up` 拉起 triage + postgres 两个容器，批量分诊 2 条 → 1229 ms，
+> 落库后 `/api/stats` 返回 `records=2`，`psql` 直查确认 PostgreSQL 里 1 条 bug + 1 条 enhancement。
 >
 > 本机环境：Docker 29.4.0。`docker compose`（插件形式）没注册，用的是
 > 独立的 `docker-compose`（v5.1.2）；两者配置文件完全兼容。
