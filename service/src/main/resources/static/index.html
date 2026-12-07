@@ -107,6 +107,16 @@
   ol.similar a { color: var(--accent); text-decoration: none; font-weight: 500; }
   ol.similar a:hover { text-decoration: underline; }
   .score { float: right; font-size: 12px; color: var(--muted); }
+  .self {
+    font-size: 12px;
+    color: #9a6700;
+    background: #fff8c5;
+    border: 1px solid #d4a72c;
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
   .err {
     background: #ffebe9;
     border: 1px solid #ff8182;
@@ -213,13 +223,19 @@ function card(html) {
 function fail(msg) {
   card('<div class="err">' + msg + '</div>');
 }
-function similarList(items) {
+function similarList(items, inputTitle) {
   if (!items || !items.length) return '<p class="meta">没有找到相似的历史 issue。</p>';
-  return '<ol class="similar">' + items.map((s) =>
-    '<li><span class="score">' + s.score.toFixed(1) + '</span>'
-    + '<a href="https://github.com/spring-projects/spring-ai/issues/' + s.number +
-    '" target="_blank" rel="noopener">#' + s.number + '</a> — ' + s.title
-    + '</li>').join('') + '</ol>';
+  const norm = (s) => (s || '').trim().toLowerCase();
+  const input = norm(inputTitle);
+  return '<ol class="similar">' + items.map((s) => {
+    // 样例本身就是语料里的 issue，检索会命中它自己 —— 标出来，别当成"相似历史"
+    const isSelf = input && norm(s.title) === input;
+    return '<li><span class="score">' + s.score.toFixed(1) + '</span>'
+      + '<a href="https://github.com/spring-projects/spring-ai/issues/' + s.number +
+      '" target="_blank" rel="noopener">#' + s.number + '</a> — ' + s.title
+      + (isSelf ? '<span class="self">就是这条本身（已在语料里）</span>' : '')
+      + '</li>';
+  }).join('') + '</ol>';
 }
 
 async function triage() {
@@ -241,7 +257,7 @@ async function triage() {
       + '<span class="meta">耗时 ' + d.latencyMs + ' ms'
       + (d.cacheHit ? ' · 命中缓存' : '') + '</span></div>'
       + '<h2 style="margin-top:22px">最相似的历史 issue</h2>'
-      + similarList(d.similar)
+      + similarList(d.similar, title)
     );
   } catch (e) {
     fail('请求失败：' + e.message + '（检查服务是否在运行、API key 是否配置）');
@@ -259,7 +275,8 @@ async function dupOnly() {
     const r = await fetch('/api/similar?q=' + encodeURIComponent(q) + '&k=5');
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
-    card('<h2>相似的历史 issue（纯检索，未调用模型）</h2>' + similarList(d));
+    card('<h2>相似的历史 issue（纯检索，未调用模型）</h2>'
+      + similarList(d, $('title').value));
   } catch (e) {
     fail('请求失败：' + e.message);
   } finally {
@@ -282,9 +299,14 @@ $('sampleSel').addEventListener('change', (e) => {
 
 loadCorpus();
 
-// ?demo=1 时自动填演示样例并跑一次，方便截图和现场演示
-if (new URLSearchParams(location.search).get('demo') === '1') {
+// ?demo=1  → 自动填演示样例并跑一次（不会自我匹配，用于截图）
+// ?sample=N → 自动填第 N 个样例并跑一次（0 缺陷 / 1 需求 / 2 文档 / 3 提问）
+const qs = new URLSearchParams(location.search);
+if (qs.get('demo') === '1') {
   fillSample(4);
+  triage();
+} else if (qs.has('sample')) {
+  fillSample(Number(qs.get('sample')));
   triage();
 }
 </script>
