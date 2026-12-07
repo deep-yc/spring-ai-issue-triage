@@ -1,26 +1,21 @@
 number,score,created_at,labels,title,url
 6435,5.00,2026-06-16,"","Provide a Tool Execution Callback API After `streamToolCallResponses` Removal",https://github.com/spring-projects/spring-ai/issues/6435
-6683,5.00,2026-07-24,"","[Feature Request] Governance Advisor for tool-call authorization  PII scanning  and cost budget enforcement",https://github.com/spring-projects/spring-ai/issues/6683
 6740,5.00,2026-08-05,"","MCP server - Support OAuth scopes",https://github.com/spring-projects/spring-ai/issues/6740
 6950,5.00,2026-09-09,"","MCP generateOutputSchema produces an unsatisfiable schema for optional/nullable fields (non-nullable type + required)",https://github.com/spring-projects/spring-ai/issues/6950
-6996,5.00,2026-09-15,"","Streaming + tool calling: per-round Usage is lost on 2.0.1 (OpenAI and Anthropic)",https://github.com/spring-projects/spring-ai/issues/6996
-7105,5.00,2026-10-06,"","OpenAI: tool call with null id from an OpenAI-compatible gateway NPEs when building the follow-up request",https://github.com/spring-projects/spring-ai/issues/7105
-7239,5.00,2026-10-28,"","Expose MCP tool annotations from SyncMcpToolCallback and AsyncMcpToolCallback",https://github.com/spring-projects/spring-ai/issues/7239
 7277,5.00,2026-10-30,"","Support persisting ToolCallingChatOptions and ChatResponse for cross-JVM tool-call confirmation",https://github.com/spring-projects/spring-ai/issues/7277
 7321,5.00,2026-11-04,"","Feature Request: Add lightweight LangGraph-style state graph orchestration (non-core agent runtime  align with Spring AI’s positioning)",https://github.com/spring-projects/spring-ai/issues/7321
-7360,5.00,2026-11-10,"","`ToolCallingAdvisor` executes tool calls from a response truncated by the token limit",https://github.com/spring-projects/spring-ai/issues/7360
-7414,5.00,2026-11-17,"","GoogleGenAI streaming: tool calls are lost when an empty text generation precedes them",https://github.com/spring-projects/spring-ai/issues/7414
 6274,4.00,2026-06-03,"","NPE when using MCP streamable transport: ServerSentEvent.id(null) with Spring Boot 3.5.x (Spring 6.2)",https://github.com/spring-projects/spring-ai/issues/6274
 6436,4.00,2026-06-16,"","spring ai 2.0 Tool call arguments are null or empty for tool: list_databases. Using empty JSON object as default.",https://github.com/spring-projects/spring-ai/issues/6436
-6486,4.00,2026-06-22,"","Feature request: provider-agnostic Model Capabilities registry (context window  token limits  feature support)",https://github.com/spring-projects/spring-ai/issues/6486
-6505,4.00,2026-06-24,"","MCP Client Streamable HTTP Transport Does Not Support URL Query Parameters",https://github.com/spring-projects/spring-ai/issues/6505
 6544,4.00,2026-07-02,"","Add `name` attribute to `@McpToolParam` for custom MCP tool argument names",https://github.com/spring-projects/spring-ai/issues/6544
 6579,4.00,2026-07-08,"","Title: GoogleGenAiChatModel: enabling thinkingBudget/includeThoughts causes tool calls to silently not fire (model narrates intent in text instead of emitting toolCalls)",https://github.com/spring-projects/spring-ai/issues/6579
-6617,4.00,2026-07-14,"","[Feature request] Support non-String params for resources",https://github.com/spring-projects/spring-ai/issues/6617
-6723,4.00,2026-08-02,"","MethodToolCallback: a missing primitive tool parameter throws a raw IllegalArgumentException that bypasses ToolExecutionException",https://github.com/spring-projects/spring-ai/issues/6723
-6730,4.00,2026-08-03,"","'$schema' is removed from elicitation requests  despite being supported since MCP 2025-11-25",https://github.com/spring-projects/spring-ai/issues/6730
-6749,4.00,2026-08-06,"","[Bug - MCP server] `McpResource.annotations` is ignored/does nothing",https://github.com/spring-projects/spring-ai/issues/6749
 6762,4.00,2026-08-07,"","Streaming tool calls fail with No value present in OpenAiChatModel$ChunkMerger",https://github.com/spring-projects/spring-ai/issues/6762
-6786,4.00,2026-08-12,"","[Bug - MCP server] `@McpResource(title = ...)` is dropped by the resource providers",https://github.com/spring-projects/spring-ai/issues/6786
-6842,4.00,2026-08-24,"","ToolCallingAdvisor loses advisor-injected messages after a subsequent tool call in 2.0.1 streaming mode",https://github.com/spring-projects/spring-ai/issues/6842
-6855,4.00,2026-08-25,"","MCP server transports serialize `McpError` instead of JSON-RPC error responses",https://github.com/spring-projects/spring-ai/issues/6855
+6898,4.00,2026-09-02,"","Feature Request: Expose advisor context to tool functions for read and write access during tool execution",https://github.com/spring-projects/spring-ai/issues/6898
+7257,4.00,2026-10-29,"","Add prompt and completion content to observations",https://github.com/spring-projects/spring-ai/issues/7257
+7279,4.00,2026-10-30,"","Support model-initiated user interactions in tool-calling workflows",https://github.com/spring-projects/spring-ai/issues/7279
+7398,4.00,2026-11-14,"","Re-exposed modern MCP client tools lose the caller",https://github.com/spring-projects/spring-ai/issues/7398
+7399,4.00,2026-11-14,"","Downstream MCP protocol errors are relayed as the server's own",https://github.com/spring-projects/spring-ai/issues/7399
+6511,3.00,2026-06-25,"","Skills Support: Roadmap for integration of spring-ai-agent-utils SkillsTool into Spring AI core",https://github.com/spring-projects/spring-ai/issues/6511
+6650,3.00,2026-07-20,"","Provide a supported extension point for JsonSchemaGenerator",https://github.com/spring-projects/spring-ai/issues/6650
+6960,3.00,2026-09-11,"","No vuln-free 1.1.X release due to https://www.cve.org/CVERecord?id=CVE-2026-35568",https://github.com/spring-projects/spring-ai/issues/6960
+7069,3.00,2026-09-28,""," user-scoped long-term memory via Memcode MCP",https://github.com/spring-projects/spring-ai/issues/7069
+7166,3.00,2026-10-15,"","How to use the built-in tools with mcp",https://github.com/spring-projects/spring-ai/issues/7166

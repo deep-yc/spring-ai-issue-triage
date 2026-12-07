@@ -155,6 +155,39 @@ def save_cache(cache):
         json.dump(cache, fh, ensure_ascii=False)
 
 
+def fetch_open_pr_mentions(repo, token):
+    """
+    扫所有 open PR 的标题+正文，抽出出现的 #数字，返回被提及的 issue 号集合。
+
+    为什么需要它
+        timeline 的 cross-referenced 只在 PR 用 closing keyword 或 @提及 时产生；
+        PR 里写「6723」（不带 #）、或只在 commit message 里提到，都不会有事件。
+        实测 #6723 的 timeline 只有 3 个事件，但已有两个 open PR 在修它。
+        只靠 timeline 会漏掉「已经被认领」的情况。
+    """
+    import re as _re
+
+    mentioned = set()
+    page = 1
+    while page <= 20:
+        url = f"https://api.github.com/repos/{repo}/pulls?state=open&per_page=100&page={page}"
+        try:
+            prs, _, _ = get_json(url, token)
+        except Exception as e:  # noqa: BLE001
+            print(f"  [warn] 拉 open PR 失败: {e}", file=sys.stderr)
+            break
+        if not prs:
+            break
+        for pr in prs:
+            blob = (pr.get("title") or "") + " " + (pr.get("body") or "")
+            for m in _re.finditer(r"#?(\d{2,5})\b", blob):
+                mentioned.add(int(m.group(1)))
+        if len(prs) < 100:
+            break
+        page += 1
+    return mentioned
+
+
 def fetch_signals(repo, numbers, token):
     """对每条 issue 拉 timeline，返回 {number: {"prs": [...], "refs": int} 或 None}。"""
     cache = load_cache()
@@ -258,19 +291,26 @@ def main():
     unassigned.sort(key=lambda r: -r["_score"])
 
     signals = {}
+    pr_mentions = set()
     if not args.skip_enrich and token:
         shortlist = [r["number"] for r in unassigned[: args.enrich]]
         print(f"[info] 拉 timeline：{len(shortlist)} 条（需要 GITHUB_TOKEN）")
         signals = fetch_signals(args.repo, shortlist, token)
+        print("[info] 扫 open PR 的提及（防漏「已被认领」）")
+        pr_mentions = fetch_open_pr_mentions(args.repo, token)
+        print(f"[info] open PR 提及了 {len(pr_mentions)} 个编号")
     elif not args.skip_enrich and not token:
         print("[warn] 没有 GITHUB_TOKEN，跳过 timeline（用 --skip-enrich 可消除此提示）",
               file=sys.stderr)
 
     # ---- 3. 排除「已经有人动过」的 ----
     final = []
-    dropped_ref = dropped_err = 0
+    dropped_ref = dropped_err = dropped_pr = 0
     for r in unassigned:
         n = r["number"]
+        if n in pr_mentions:
+            dropped_pr += 1
+            continue
         sig = signals.get(n)
         if sig is None and n in signals:
             dropped_err += 1
@@ -281,7 +321,8 @@ def main():
         r["_sig"] = sig or {"refs": 0, "prs": []}
         final.append(r)
 
-    print(f"[info] 已有提交/PR 引用被排除：{dropped_ref}；timeline 失败被排除：{dropped_err}")
+    print(f"[info] 已有提交引用被排除：{dropped_ref}；"
+          f"被 open PR 提及排除：{dropped_pr}；timeline 失败排除：{dropped_err}")
 
     # ---- 4. 输出 ----
     top = final[: args.top]
@@ -308,6 +349,7 @@ def main():
     out.append("| 有讨论 | +0~2 | 评论 ≥3 / ≥10 各 +1 |")
     out.append("| 已被认领 | 排除 | assignee 非空 |")
     out.append("| 已有提交/PR 引用 | 排除 | timeline 里有 referenced / connected / cross-referenced 事件 |")
+    out.append("| 被 open PR 提及 | 排除 | 扫所有 open PR 正文里的编号（timeline 抓不到的情况）|")
     out.append("")
     out.append(f"## 排名前 {len(top)}\n")
     out.append("| # | 分数 | 创建 | 标签 | 标题 |")

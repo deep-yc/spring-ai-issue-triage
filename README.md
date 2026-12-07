@@ -210,15 +210,26 @@ python scripts/find_contrib.py --validate 8
 | --- | --- | --- |
 | **assignee** | `issues.jsonl` 的 `assignees` 字段 | 非空 → 排除 |
 | **是否有代码引用** | 调 `/issues/{n}/timeline` | 出现 `referenced` / `connected` / `cross-referenced` → 排除 |
+| **是否被 open PR 提及** | 扫所有 open PR 的标题+正文 | 出现该编号 → 排除 |
 | **贡献标签** | `good first issue` / `help wanted` | 加权（+5 / +4） |
 
-> **一个坑**：REST 的 issue timeline 里，同仓库 PR 关闭 issue 的关系**并不出现在
-> `connected` 或 `cross-referenced` 里**。实测已关闭的 issue（如 #11 Add Redis as a Vector Store）
-> 两个事件都没有，只有 `referenced`（引用它的 commit）。所以这里用「有没有任何提交/PR 引用过它」
-> 作为「有人在动」的代理信号，并用 `--validate` 在已关闭 issue 上验证过（5 条里 4 条 refs > 0）。
+> **三个坑，都是实测踩出来的**
+>
+> 1. **timeline 里同仓库 PR 关闭 issue 的关系不可见**。实测 `#11 Add Redis as a Vector Store`（必然有 PR 修它）
+>    既没有 `connected` 也没有 `cross-referenced`，只有 `referenced`（引用它的 commit）。
+>    所以加了「有没有任何提交/PR 引用过它」作为代理信号，并用 `--validate` 在已关闭 issue 上验证过。
+> 2. **只靠 timeline 会漏掉「已有人提 PR」**。实测 `#6723` 的 timeline 只有 3 个事件，
+>    但已经有 **open PR #6743** 在做同样的修复——PR 正文里的编号不会产生 cross-referenced 事件。
+>    因此新增「扫 open PR 提及」，这一条在 spring-ai 上排除了 **75/80** 条，在 langchain4j 上排除了 **281** 条。
+> 3. **模块标签对最新 issue 失效**。最近的 issue 还堆在 `waiting-for-triage` 里没打标，
+>    按 `--module mcp` 筛出来的全是旧的。对最新 issue 要用 `--keyword` + `--since`。
 
-实测（spring-ai）：**open 1035 → 无人认领 977 → 无代码引用 924**，
-只看 `mcp` 模块是 **30 → 20**。
+**实测命中率（重要）**：在 spring-ai 上抽查 7 条候选，**0 条可用** ——
+分别被「代码路径已废弃 / 已在新版本修复 / 已被认领 / 已有 open PR / 用户配置问题」淘汰。
+
+> 结论：**核心仓库的新人切入窗口极窄。** spring-ai 的 977 条无人认领 issue 过滤后只剩 22 条，
+> 而 langchain4j 过滤后还有 381 条。**选题阶段工具能帮到，但「这条是不是真的还没修、够不够小」
+> 只能靠人工逐条验证。**
 
 > ⚠️ **工具只解决「选哪个」。** 读懂代码、写对修复、过 review 一点都省不了。
 > 挑中之后仍要：看最新评论有没有人说「我在做」、搜一下是否已有 PR、

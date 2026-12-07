@@ -1,0 +1,26 @@
+number,score,created_at,labels,title,url
+2890,6.00,2025-04-18,"Gemini|Tools|Memory","[BUG] Tool calling with Persistent Chat Memory - Google Gemini API",https://github.com/langchain4j/langchain4j/issues/2890
+4232,6.00,2025-12-16,"Tools|MCP","[BUG] AiServices.builder().toolProvider(ToolProvider)不生效",https://github.com/langchain4j/langchain4j/issues/4232
+7348,6.00,2026-11-29,"","[BUG]",https://github.com/langchain4j/langchain4j/issues/7348
+2292,5.00,2024-12-18,"Elasticsearch","[BUG]  co.elastic.clients.elasticsearch._types.ElasticsearchException: [es/search] failed: [search_phase_execution_exception] all shards failed",https://github.com/langchain4j/langchain4j/issues/2292
+2297,5.00,2024-12-18,"Streaming|Android","[BUG] Andorid OllamaStreamingChatModel Exception",https://github.com/langchain4j/langchain4j/issues/2297
+2510,5.00,2025-02-05,"Gemini","[BUG] Unable to provide Google Cloud Storage URI containing space character",https://github.com/langchain4j/langchain4j/issues/2510
+2570,5.00,2025-02-18,"Gemini|Streaming","[BUG] Gemini streaming using Flux<String> is not working",https://github.com/langchain4j/langchain4j/issues/2570
+2608,5.00,2025-02-26,"Memory","[BUG] ChatMessage AiMessage and  the other data package should implements Serializable interface",https://github.com/langchain4j/langchain4j/issues/2608
+2836,5.00,2025-04-10,"Android|HTTP","[BUG] The 1.0.0-beta2 version crashes when running on the Android platform.",https://github.com/langchain4j/langchain4j/issues/2836
+2857,5.00,2025-04-13,"RAG|Dependencies","[BUG] Can't run testing suite on mac since ai.djl.hugginface.tokenizers 0.30.0",https://github.com/langchain4j/langchain4j/issues/2857
+2950,5.00,2025-05-02,"P1|Observability","[BUG] Unable to create nested traces / spans for Evals",https://github.com/langchain4j/langchain4j/issues/2950
+2968,5.00,2025-05-07,"Memory|AI Services","[BUG] How to stop the AIService request?",https://github.com/langchain4j/langchain4j/issues/2968
+3022,5.00,2025-05-15,"Tools","[BUG] The AI returned an empty result in the next round after the function call.",https://github.com/langchain4j/langchain4j/issues/3022
+3104,5.00,2025-05-26,"","[BUG] Chinese userMessage model response exception",https://github.com/langchain4j/langchain4j/issues/3104
+3119,5.00,2025-05-28,"Streaming","[BUG] Unable to send ollama message in streaming way by use sseEmitter",https://github.com/langchain4j/langchain4j/issues/3119
+3190,5.00,2025-06-10,"MCP","[BUG] Exception encountered when calling MCP SERVER",https://github.com/langchain4j/langchain4j/issues/3190
+3322,5.00,2025-07-08,"MCP","[BUG] McpClient init timeout?",https://github.com/langchain4j/langchain4j/issues/3322
+3382,5.00,2025-07-18,"","[FEATURE] Support Custom HTTP Clients",https://github.com/langchain4j/langchain4j/issues/3382
+3540,5.00,2025-08-13,"Spring Boot","[BUG] openAI model - proxy is not supported in 1.2.0-beta8",https://github.com/langchain4j/langchain4j/issues/3540
+3558,5.00,2025-08-18,"Streaming|AI Services|Guardrails","[BUG] ConcurrentModificationException when starting multiple AiServiceTokenStream created from the same AiService at the same time",https://github.com/langchain4j/langchain4j/issues/3558
+3854,5.00,2025-10-10,"AWS Bedrock","[BUG] Unknown stop reason: content_filtered",https://github.com/langchain4j/langchain4j/issues/3854
+3887,5.00,2025-10-15,"Gemini","[BUG] VertexAiGeminiChatModel With Search Grounding and Response Schema Fails",https://github.com/langchain4j/langchain4j/issues/3887
+3925,5.00,2025-10-21,"HTTP","[BUG] OpenAiChatModel.builder().timeout(Duration.ofSeconds(1))  第一不生效",https://github.com/langchain4j/langchain4j/issues/3925
+4039,5.00,2025-11-13,"Multimodality","[BUG] multimodal use openai chatmodel to invoke alibaba dashscope multimodal meet error",https://github.com/langchain4j/langchain4j/issues/4039
+4267,5.00,2025-12-21,"","[FEATURE] Automatic Prompt Optimization for LangChain4j",https://github.com/langchain4j/langchain4j/issues/4267
