@@ -414,6 +414,21 @@ python scripts/find_contrib.py --validate 8
 
 ---
 
+## 配套项目：PR Hunter
+
+[PR Hunter](https://github.com/deep-yc/pr-hunter) 解决的是同一条链的另一端：
+
+| | 本项目（Issue 分诊） | 配套项目（PR Hunter） |
+|---|---|---|
+| 用户 | 仓库维护者 | 代码贡献者 |
+| 输入 | 一条新 issue | 一个仓库 / 一次改动 |
+| 输出 | 类型 + 相似 issue | 该不该做、是不是真缺陷、能不能过 CI、PR 包 |
+| ground truth | issue 的最终标签与结局 | 历史 PR 的合并 / 被拒记录 |
+
+两个项目共用同一条方法论：**用真实结局当 ground truth，而不是自报指标**。
+刻意分成两个仓库：用户不同、运行时依赖不同（一个要语料与向量，一个要起子进程跑构建）、
+评测资产也不同。合并会让两边的可复现性一起变差。
+
 ## 目录
 
 ```
