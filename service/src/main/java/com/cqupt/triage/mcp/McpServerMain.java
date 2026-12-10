@@ -31,6 +31,9 @@ public final class McpServerMain {
                 .web(WebApplicationType.NONE)
                 .bannerMode(Banner.Mode.OFF)
                 .logStartupInfo(false)
+                // MCP 客户端的工作目录是它自己的，不是项目根目录：默认用内存库，
+                // 否则会在客户端的 CWD 下凭空建一个 db/triage.mv.db。命令行/环境变量仍可覆盖。
+                .properties("spring.datasource.url=jdbc:h2:mem:mcp;DB_CLOSE_DELAY=-1")
                 .run(args);
 
         IssueStore store = ctx.getBean(IssueStore.class);

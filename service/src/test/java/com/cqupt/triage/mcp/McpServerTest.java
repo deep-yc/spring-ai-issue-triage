@@ -55,6 +55,14 @@ class McpServerTest {
     }
 
     @Test
+    void utf8BomOnFirstLineIsTolerated() throws Exception {
+        String out = run("\uFEFF{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"ping\"}\n");
+
+        JsonNode resp = mapper.readTree(out.strip());
+        assertEquals(9, resp.get("id").asInt(), "BOM 不该把第一条消息变成 parse error");
+    }
+
+    @Test
     void badJsonYieldsParseError() throws Exception {
         String out = run("{not json\n");
 

@@ -57,7 +57,10 @@ public class McpServer {
     }
 
     /** 单行处理；包级可见以便测试直接喂字符串。 */
-    void handleLine(String line) {
+    void handleLine(String rawLine) {
+        // 少数客户端/脚本落文件时会带 UTF-8 BOM，它会让第一行 JSON 直接解析失败
+        String line = (!rawLine.isEmpty() && rawLine.charAt(0) == '\uFEFF')
+                ? rawLine.substring(1) : rawLine;
         JsonNode req;
         try {
             req = mapper.readTree(line);
