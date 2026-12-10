@@ -313,6 +313,34 @@ curl -X POST localhost:8080/api/triage/agent -H 'Content-Type: application/json'
 **剩下的问题也很清楚**：v4 里 `triage_now` 仍占有结论样本的 89%（129/145），动作几乎没有区分度。
 所以这套东西现在的定位是 **「候选 + 一条可粘贴的回复 + 可回放的 trace」**，不是决策器。
 
+### 复现这份评测
+
+上面每一张表都能从零跑出来（146 条、约 20 分钟、几块钱）：
+
+```bash
+# 1) held-out 语料：把 146 条测试样本从语料里剔除（否则检索会命中它自己）
+python scripts/build_heldout.py
+# [heldout] corpus=3027  test=146  kept=2881
+
+# 2) 代理金标：拉真实关闭原因与评论（需要 GITHUB_TOKEN）
+export GITHUB_TOKEN=ghp_xxx
+python scripts/fetch_action_gold.py            # 146 条 × 2 次请求
+# -> data/action_gold.jsonl、data/action_gold_comments.jsonl
+
+# 3) 三臂评测（需要 TRIAGE_LLM_API_KEY；146 条 × 3 臂）
+TRIAGE_ISSUES=../data/issues_heldout.jsonl \
+  java -jar service/target/triage-service-0.1.0.jar \
+  --spring.profiles.active=agent-eval --concurrency=4
+# -> reports/agent_eval.{json,md}、reports/agent_eval_items.jsonl
+
+# 4) 动作级统计（precision / recall / 动作分布）
+python scripts/score_actions.py
+# 想复现 v1 的 6.9%：--items reports/agent_eval_items_v1.jsonl
+```
+
+- Windows：`export` 换成 `$env:NAME='...'`，行尾的 `\` 去掉；
+- `--concurrency` 不要超过账号并发上限（这里用 4；用 6 撞过一次 429，评测里留了 1 条降级记录）。
+
 ### 工程要点
 
 | 点 | 做法 |

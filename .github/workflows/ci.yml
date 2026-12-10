@@ -48,4 +48,4 @@ jobs:
       - name: Check the scripts import cleanly
         run: |
           cd scripts
-          python -c "import fetch_issues, label_stats, build_dataset, score, compare, retrieval_eval, find_contrib"
+          python -c "import fetch_issues, label_stats, build_dataset, score, compare, retrieval_eval, find_contrib, build_heldout, fetch_action_gold, score_actions"

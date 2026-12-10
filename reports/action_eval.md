@@ -91,9 +91,11 @@ Agent 只剩 `assign_module / ask_reporter / triage_now` 三种动作。
 ## 复现
 
 ```bash
-# 1) 拉真实结局（需要 GITHUB_TOKEN）
-#    见 README「Agent 分诊」一节里的命令；产物是 data/action_gold*.jsonl
-# 2) 跑三臂评测，得到 reports/agent_eval_items.jsonl
-java -jar target/triage-service-0.1.0.jar --spring.profiles.active=agent-eval --concurrency=4
-# 3) 用 items + gold 交叉统计（本文件的表就是 join 出来的）
+python scripts/build_heldout.py        # 剔除测试样本，生成 held-out 语料
+python scripts/fetch_action_gold.py    # 拉 state_reason 与评论（需要 GITHUB_TOKEN）
+# 跑三臂评测得到 reports/agent_eval_items.jsonl（见 README「复现这份评测」）
+python scripts/score_actions.py        # join 两份 jsonl，输出上面的表
+python scripts/score_actions.py --items reports/agent_eval_items_v1.jsonl   # 复现 v1 的 6.9%
 ```
+
+三个脚本都不依赖第三方库（只用标准库 `urllib`），产物在 `data/` 下且已被 `.gitignore` 忽略。
