@@ -90,6 +90,16 @@
 > 这两份的价值不在「做成了」，而在**记录了什么情况下不该做**。
 > spring-ai 上抽查 7 条候选，0 条可用——核心仓库的新人窗口极窄。
 
+## 10. Agent 链路（2026-12）
+
+| 文件 | 内容 |
+| --- | --- |
+| `agent_eval.md` | **三臂评测 v4**：标签四版无提升、可用结论 145/146、动作分布与停止原因 |
+| `action_eval.md` | **动作级代理金标**：真重复基率 2.7%，`close_duplicate` precision 6.9% → 3.8% → 移除 |
+| `agent_eval.json` | 机器可读的汇总（acc / F1 / 延迟分位 / 动作分布） |
+| `agent_eval_items.jsonl` | 逐条三臂结果（动作、停止原因、工具调用数、耗时） |
+| `agent_eval_v1.md` + `agent_eval_v1.json` + `agent_eval_items_v1.jsonl` | 第一版存档，保留用于口径对比 |
+
 ---
 
 ## 复现

@@ -61,7 +61,23 @@ public class TriageService {
         this.llmProps = llmProps;
     }
 
-    public TriageResult triage(long number, String title, String body) {
+    /**
+     * 只算不落库。
+     *
+     * <p>级联分诊需要先看 one-shot 的结论（标签是否解析失败、检索有没有命中）再决定要不要升级，
+     * 升级后的最终标签只落一次库；因此把「算」和「存」拆开，
+     * {@link #triage} 仍然保持原来的语义（算完就落库）。</p>
+     */
+    public TriageResult classify(long number, String title, String body) {
+        return classify(number, title, body, java.util.Set.of());
+    }
+
+    /**
+     * 同 {@link #classify}，但检索时排除指定编号。
+     *
+     * <p>评测集样本本身就在语料里，不排除会命中自己（见 ADR-0001 的语义泄漏）。</p>
+     */
+    public TriageResult classify(long number, String title, String body, java.util.Set<Long> excludeNumbers) {
         long start = System.nanoTime();
         String fingerprint = fingerprint(title, body);
         Issue target = new Issue(number, title, body, "", List.of());
@@ -69,7 +85,7 @@ public class TriageService {
         // 两路检索各用各的文本（与离线评测脚本逐字对齐），再 RRF 融合
         String lexical = Issue.bm25Text(title, body);
         String semantic = Issue.embedText(title, body);
-        List<SimilarIssue> similar = retriever.search(lexical, semantic, 5, -1);
+        List<SimilarIssue> similar = retriever.searchExcluding(lexical, semantic, 5, excludeNumbers);
 
         Label cached = labelCache.getIfPresent(fingerprint);
         boolean hit = cached != null;
@@ -86,8 +102,13 @@ public class TriageService {
         }
 
         long latencyMs = (System.nanoTime() - start) / 1_000_000L;
-        persist(fingerprint, label, latencyMs, hit);
         return new TriageResult(label, similar, latencyMs, hit);
+    }
+
+    public TriageResult triage(long number, String title, String body) {
+        TriageResult result = classify(number, title, body);
+        persist(fingerprint(title, body), result.label(), result.latencyMs(), result.cacheHit());
+        return result;
     }
 
     /**
@@ -200,7 +221,7 @@ public class TriageService {
         }
     }
 
-    static String fingerprint(String title, String body) {
+    public static String fingerprint(String title, String body) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             md.update((title + "\u0000" + (body == null ? "" : body)).getBytes(StandardCharsets.UTF_8));

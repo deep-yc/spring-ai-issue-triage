@@ -1,0 +1,39 @@
+{
+  "items" : 146,
+  "escalated" : 18,
+  "errors" : 0,
+  "accuracy" : {
+    "off" : 0.9041095890410958,
+    "always" : 0.8904109589041096,
+    "cascade" : 0.9041095890410958
+  },
+  "macroF1" : {
+    "off" : 0.8779855084065861,
+    "always" : 0.8702079646366421,
+    "cascade" : 0.8779855084065861
+  },
+  "latencyP50Ms" : {
+    "off" : 507,
+    "always" : 5624,
+    "cascade" : 544
+  },
+  "latencyP95Ms" : {
+    "off" : 848,
+    "always" : 11109,
+    "cascade" : 6716
+  },
+  "actions" : {
+    "ask_reporter" : 15,
+    "assign_module" : 1,
+    "triage_now" : 129,
+    "unknown" : 1
+  },
+  "stopReasons" : {
+    "decided" : 145,
+    "max_steps" : 1
+  },
+  "avgToolCalls" : 4.602739726027397,
+  "labelChangedVsOneShot" : 6,
+  "selfDuplicateDecisions" : 0,
+  "note" : "动作无金标，只报标签指标与决策可用率；146 条样本、单次运行，臂间差异 <2pt 不可解读"
+}

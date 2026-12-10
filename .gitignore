@@ -51,3 +51,6 @@ reports/*.tmp
 
 # ²âÊÔ fixture ÓÃµÄ×îĞ¡ÏòÁ¿ÎÄ¼ş£¨´Ó data/ ÀïÇĞ³öÀ´µÄ 60 Ìõ£¬Ô¼ 200 KB£©£¬±ØĞë½ø²Ö¿â
 !service/src/test/resources/fixtures/retrieval/*.npz
+
+# ä¸ªäººç®€å†è‰ç¨¿ï¼šä¸è¿›å…¬å¼€ä»“åº“ï¼ˆæœ¬åœ°ä¿ç•™ï¼‰
+ç®€å†.md

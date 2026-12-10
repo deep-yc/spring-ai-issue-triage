@@ -3,6 +3,9 @@
 [![CI](https://github.com/deep-yc/spring-ai-issue-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/deep-yc/spring-ai-issue-triage/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> **两分钟版本**：[FINDINGS.md](FINDINGS.md) —— 10 条结论，每条带证据链接与置信度。
+> 长报告按开发顺序索引在 [reports/README.md](reports/README.md)。
+
 一个可运行的分诊后端：给一条新 issue，返回**类型判断**和**最相似的历史 issue**。
 
 ![Web UI](docs/images/ui.png)
@@ -231,6 +234,85 @@ curl -X POST localhost:8080/api/triage/batch -H 'Content-Type: application/json'
 
 **`GET /api/stats`**、`GET /actuator/health|metrics`、`GET /api-docs`、`GET /swagger-ui.html`
 
+### Agent 分诊（级联，默认开启）
+
+上面三个接口都是 one-shot：检索 → 一次模型调用 → 解析标签。分类能回答「这条是什么」，
+回答不了维护者真正要做的三件事：**该不该关成重复、该谁来做、该不该先要复现信息**。
+
+这三件事都需要查证，一次调用做不到。所以新增一条链路，但**不清一色走 Agent**：
+
+| 阶段 | 做什么 | 成本 |
+| --- | --- | --- |
+| 闸门 | 先跑 one-shot | 1 次调用（与原来完全一致） |
+| 只在三种情况下升级 | 标签解析失败 / 检索零命中 / 标题高度重合，或报告人自称重复 | — |
+| Agent | 最多 4 步、6 次工具调用，自己决定查什么、什么时候收口 | 额外 0–4 次调用 |
+
+四个工具：
+
+| 工具 | 作用 |
+| --- | --- |
+| `search_issues(query, k)` | 自己改写 query 再检索（异常类名 / 模块 / 配置项 / API 名） |
+| `get_issue(number)` | 打开候选对照真实症状，而不是只看标题 |
+| `check_linked_pr(number)` | 有没有 PR 已经在做（需 `GITHUB_TOKEN`；没配就诚实返回 `unavailable`，不假装「没有关联 PR」） |
+| `propose_decision(...)` | 终止工具，带 schema：`label` / `action` / `duplicate_of` / `evidence` / `reply` |
+
+`action` 四个取值：`close_duplicate`（必须给出 `duplicate_of`）、`assign_module`、
+`ask_reporter`、`triage_now`。**没有 evidence 的判决不算数** ——
+模型说「是重复」却指不出证据，维护者没有理由信它。
+
+```bash
+# 默认 cascade：只有拿不准的样本会升级成 Agent
+curl -X POST localhost:8080/api/triage/agent -H 'Content-Type: application/json' \
+  -d '{"title":"MCP client hangs on startup","body":"blocks forever"}'
+```
+
+响应里的 `escalated` / `escalationReason` / `steps` 是给回放和评测用的：
+`GET /api/triage/agent/traces` 取最近 20 条，`agent_trace` 表里存了每一步的工具、参数与返回摘要。
+
+配置在 `application.yml` 的 `triage.agent` 下：`mode=cascade|always|off`、
+`max-steps`、`max-tool-calls`、`duplicate-title-overlap`。
+`always` 用于 A/B 对照，`off` 完全退回改造前的行为。
+
+**一次真实运行**（`mode=always`、`deepseek-chat`、本机 6.9 s、5 次工具调用）：
+
+| 步 | 工具调用 | 结果 |
+| --- | --- | --- |
+| 1 | `get_issue(6930)` | 「MCP client eagerly connects during context refresh…」 |
+| 1 | `get_issue(7355)` | 503 传输问题，与本条无关 |
+| 2 | `search_issues("McpClientAutoConfiguration mcpSyncClients initialize request timeout")` | 命中 #6930 等 |
+| 3 | `check_linked_pr(6930)` | 无关联 PR |
+| 4 | `propose_decision` | `bug` / `close_duplicate` / `duplicate_of=6930` / 2 条证据 + 可直接粘贴的回复 |
+
+第一版**不是**这样：模型连着查了 5 个候选、烧完工具预算也不收口，最后 `stopReason=max_steps`、零判决。
+修法不是把 `max-steps` 调大，而是在最后一回合把 `tool_choice` 锁到 `propose_decision` ——
+**预算见底时模型没有「继续查」这个选项**，这是服务端的刹车，不是提示词里的「请尽快决定」。
+
+**三臂评测**（146 条测试样本，已从语料中剔除，避免检索命中自己；见 [reports/agent_eval.md](reports/agent_eval.md)）：
+
+| 臂 | accuracy | macro-F1 | p50 | p95 |
+| --- | --- | --- | --- | --- |
+| off（one-shot） | 0.9041 | 0.8780 | 507 ms | 848 ms |
+| cascade（默认） | 0.9041 | 0.8780 | 544 ms | 6716 ms |
+| always（全量 Agent） | 0.8904 | 0.8702 | 5624 ms | 11109 ms |
+
+**标签指标没有提升**（四版一致：cascade 与 one-shot 完全持平，always 低 0.8–3.4 个点）。
+
+**动作层面做了一轮完整的「发现 → 修复 → 验证」**：
+
+| 版本 | 改了什么 | `close_duplicate` | precision | 可用结论 |
+| --- | --- | --- | --- | --- |
+| v1 | 初版 | 29 条 | 6.9% | 124/146（84.9%） |
+| v2 | 提示词加严 + 目标必须看过 | 26 条 | 3.8% | 116/146（79.5%） |
+| v3 | **移除该动作** | **0 条** | — | 119/146（81.5%） |
+| v4 | 收口失败后再补两次「只准交卷」 | 0 条 | — | **145/146（99.3%）** |
+
+代理金标：146 条里只有 4 条真重复（2.7%），所以 v1/v2 判出的 26–29 条基本都是误关。
+结论是**把 `close_duplicate` 从动作集里拿掉**，让 Agent 只做「摆候选 + 路由 / 要信息」。
+详见 [reports/action_eval.md](reports/action_eval.md) 与 [reports/agent_eval.md](reports/agent_eval.md)。
+
+**剩下的问题也很清楚**：v4 里 `triage_now` 仍占有结论样本的 89%（129/145），动作几乎没有区分度。
+所以这套东西现在的定位是 **「候选 + 一条可粘贴的回复 + 可回放的 trace」**，不是决策器。
+
 ### 工程要点
 
 | 点 | 做法 |
@@ -247,7 +329,7 @@ curl -X POST localhost:8080/api/triage/batch -H 'Content-Type: application/json'
 | **一致性** | 插入/更新各自 `REQUIRES_NEW`，避免唯一键冲突把外层事务标记为 rollback-only |
 | 校验 | Bean Validation（title 非空、长度上限、批量 ≤50） |
 | 可观测 | Actuator + Micrometer |
-| 测试 | JUnit 5，**85 个用例**（分词 / 解析 / BM25 / 稠密 / 融合 / 降级 / npz / 真实语料 fixture / 指标 / 控制器） |
+| 测试 | JUnit 5，**114 个用例**（分词 / 解析 / BM25 / 稠密 / 融合 / 降级 / npz / 真实语料 fixture / 指标 / 控制器 / Agent 循环 / 闸门 / 级联） |
 
 ### 性能
 
@@ -437,6 +519,10 @@ python scripts/find_contrib.py --validate 8
 - 类型分类 macro-F1 **0.887**（基线 0.190）、模块分类 acc **0.692**、近重复检索 Recall@5 **0.941**
 - 跨仓库泛化 langchain4j 0-shot **acc 0.910**；双模型审计（qwen + glm）替代人工标注（ADR-0005）
 - 84 份评测报告、5 篇 ADR、CI（`./mvnw verify` + Python compileall）全绿
+- 级联 Agent（2026-12）：四个工具 + 步数/工具预算 + 参数非法自纠 + 收口补交 + trace 落库，
+  默认只升级「标签失败 / 检索空 / 疑似重复」三类的样本；新增 35 个测试（85 → 120），
+  `POST /api/triage` 行为不变；四轮评测：**标签持平、`close_duplicate` 已移除、可用结论 145/146**（见
+  [reports/agent_eval.md](reports/agent_eval.md) 与 [reports/action_eval.md](reports/action_eval.md)）
 
 **明确未做（不是遗漏）**
 

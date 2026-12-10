@@ -49,6 +49,21 @@ triage:
     linear-alpha: ${TRIAGE_LINEAR_ALPHA:0.5}
     timeout-seconds: 30
     enabled: ${TRIAGE_RETRIEVAL_ENABLED:true}
+  agent:
+    # 级联分诊：one-shot 打底，只有拿不准的样本才升级到 Agent
+    enabled: ${TRIAGE_AGENT_ENABLED:true}
+    # cascade（默认）/ always（全量走 Agent，做 A/B 对照）/ off（完全退回 one-shot）
+    mode: ${TRIAGE_AGENT_MODE:cascade}
+    # 硬预算：模型不能靠「自觉」省钱
+    max-steps: ${TRIAGE_AGENT_MAX_STEPS:4}
+    max-tool-calls: ${TRIAGE_AGENT_MAX_TOOL_CALLS:6}
+    search-top-k: 5
+    # 标题词集重合度达到这个值就升级去查证（与 BM25/向量分数无关，换检索策略不用重调）
+    duplicate-title-overlap: ${TRIAGE_AGENT_DUP_OVERLAP:0.45}
+    repo: ${TRIAGE_AGENT_REPO:spring-projects/spring-ai}
+    # 没配就诚实地报 unavailable，不假装「没有关联 PR」
+    github-token: ${GITHUB_TOKEN:}
+    max-tokens: 512
 
 management:
   endpoints:

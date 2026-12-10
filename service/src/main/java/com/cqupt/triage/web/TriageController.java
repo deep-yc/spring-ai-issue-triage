@@ -1,5 +1,8 @@
 package com.cqupt.triage.web;
 
+import com.cqupt.triage.agent.AgentTriageResult;
+import com.cqupt.triage.agent.AgentTriageService;
+import com.cqupt.triage.domain.AgentTraceRecord;
 import com.cqupt.triage.domain.SimilarIssue;
 import com.cqupt.triage.domain.TriageResult;
 import com.cqupt.triage.service.TriageService;
@@ -22,9 +25,11 @@ import java.util.Map;
 public class TriageController {
 
     private final TriageService service;
+    private final AgentTriageService agent;
 
-    public TriageController(TriageService service) {
+    public TriageController(TriageService service, AgentTriageService agent) {
         this.service = service;
+        this.agent = agent;
     }
 
     /** 给一条新 issue 出分诊建议：类型 + 最相似的历史 issue。 */
@@ -34,6 +39,26 @@ public class TriageController {
     public TriageResponse triage(@Valid @RequestBody TriageRequest req) {
         TriageResult r = service.triage(0L, req.title(), req.body() == null ? "" : req.body());
         return new TriageResponse(r.label().text(), r.similar(), r.latencyMs(), r.cacheHit());
+    }
+
+    /**
+     * 级联分诊：先 one-shot，拿不准才升级成语义 Agent（会调工具查证）。
+     *
+     * <p>响应里带 {@code escalated} 与整条 {@code steps} —— 没升级的样本可以当老的 /api/triage 用。</p>
+     */
+    @PostMapping("/triage/agent")
+    @Operation(summary = "级联分诊（one-shot + Agent 查证）",
+            description = "默认只有「标签解析失败 / 检索无命中 / 疑似重复」的样本会升级到 Agent。"
+                    + "升级时模型会自主调用 search_issues / get_issue / check_linked_pr，"
+                    + "并以 propose_decision 收口；返回动作、证据链与逐步 trace。")
+    public AgentTriageResult triageAgent(@Valid @RequestBody TriageRequest req) {
+        return agent.triage(0L, req.title(), req.body() == null ? "" : req.body());
+    }
+
+    @GetMapping("/triage/agent/traces")
+    @Operation(summary = "最近 20 条 Agent trace（回放用）")
+    public List<AgentTraceRecord> traces() {
+        return agent.recentTraces();
     }
 
     /** 只做相似检索（近重复检测）。默认纯 BM25：不调模型、不产生费用。 */

@@ -1,0 +1,43 @@
+{
+  "items" : 146,
+  "escalated" : 18,
+  "errors" : 1,
+  "accuracy" : {
+    "always" : 0.8767123287671232,
+    "cascade" : 0.9041095890410958,
+    "off" : 0.9041095890410958
+  },
+  "macroF1" : {
+    "always" : 0.8536525974025974,
+    "cascade" : 0.8805567690589516,
+    "off" : 0.8805567690589516
+  },
+  "latencyP50Ms" : {
+    "always" : 5152,
+    "cascade" : 580,
+    "off" : 535
+  },
+  "latencyP95Ms" : {
+    "always" : 13001,
+    "cascade" : 5409,
+    "off" : 1047
+  },
+  "actions" : {
+    "ask_reporter" : 7,
+    "assign_module" : 13,
+    "close_duplicate" : 29,
+    "none" : 1,
+    "triage_now" : 73,
+    "unknown" : 23
+  },
+  "stopReasons" : {
+    "decided" : 122,
+    "degraded" : 1,
+    "max_steps" : 22,
+    "none" : 1
+  },
+  "avgToolCalls" : 4.3493150684931505,
+  "labelChangedVsOneShot" : 7,
+  "selfDuplicateDecisions" : 0,
+  "note" : "动作无金标，只报标签指标与决策可用率；146 条样本、单次运行，臂间差异 <2pt 不可解读"
+}

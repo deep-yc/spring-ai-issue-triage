@@ -94,6 +94,37 @@ public class HybridRetriever {
         return rank(query, query, topK, maxDocExclusive);
     }
 
+    /**
+     * 检索时排除若干 issue 编号。
+     *
+     * <p>只给评测用：评测集里的样本本身就在语料里，不排除的话 top-1 永远是它自己
+     * （标题重合度 1.00、检索分数最高），于是闸门 100% 升级、Agent 判「自己重复自己」。
+     * 这就是 ADR-0001 里那种语义泄漏，只不过从切分阶段挪到了检索阶段。</p>
+     *
+     * <p>实现的取巧之处：先按 {@code topK + 排除数} 取候选再过滤 —— 候选深度本来就有 50，
+     * 排除几个不会改变排序，只是为了不在截断之后再丢掉。</p>
+     */
+    public List<SimilarIssue> searchExcluding(String lexicalQuery, String semanticQuery, int topK,
+                                              java.util.Set<Long> excludeNumbers) {
+        if (excludeNumbers == null || excludeNumbers.isEmpty()) {
+            return search(lexicalQuery, semanticQuery, topK, -1);
+        }
+        List<Issue> docs = bm25.docs();
+        List<Hit> hits = rank(lexicalQuery, semanticQuery, topK + excludeNumbers.size(), -1);
+        List<SimilarIssue> out = new ArrayList<>(topK);
+        for (Hit h : hits) {
+            Issue d = docs.get(h.docId());
+            if (excludeNumbers.contains(d.number())) {
+                continue;
+            }
+            out.add(new SimilarIssue(d.number(), d.title(), h.score()));
+            if (out.size() >= topK) {
+                break;
+            }
+        }
+        return out;
+    }
+
     public List<Hit> rank(String lexicalQuery, String semanticQuery, int topK, int maxDocExclusive) {
         List<Hit> lexical = bm25.rank(lexicalQuery, props.candidateDepth(), maxDocExclusive);
         if (mode() == Mode.BM25) {

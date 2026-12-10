@@ -34,6 +34,9 @@ class TriageControllerTest {
     @MockBean
     private TriageService service;
 
+    @MockBean
+    private com.cqupt.triage.agent.AgentTriageService agent;
+
     @Test
     void triageReturnsLabelAndSimilarIssues() throws Exception {
         given(service.triage(anyLong(), anyString(), anyString())).willReturn(
@@ -77,6 +80,39 @@ class TriageControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.corpusSize").value(3027))
                 .andExpect(jsonPath("$.records").value(12));
+    }
+
+    @Test
+    void agentEndpointExposesEscalationAndTrace() throws Exception {
+        given(agent.triage(anyLong(), anyString(), anyString())).willReturn(
+                new com.cqupt.triage.agent.AgentTriageResult(
+                        true, "label unresolved", Label.UNKNOWN, Label.ENHANCEMENT,
+                        com.cqupt.triage.agent.TriageAction.TRIAGE_NOW, 0L,
+                        List.of("no duplicate found"), "Looks like a feature request.",
+                        com.cqupt.triage.agent.AgentRun.DECIDED,
+                        List.of(new com.cqupt.triage.agent.AgentStep(
+                                1, "search_issues", "{\"query\":\"x\"}", "2 hits", 3L, false)),
+                        1, 900L, false,
+                        List.of(new SimilarIssue(11, "Add Voyage embedding", 3.2))));
+
+        mvc.perform(post("/api/triage/agent")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Add vector store\",\"body\":\"please\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.escalated").value(true))
+                .andExpect(jsonPath("$.escalationReason").value("label unresolved"))
+                .andExpect(jsonPath("$.label").value("enhancement"))
+                .andExpect(jsonPath("$.action").value("triage_now"))
+                .andExpect(jsonPath("$.steps[0].tool").value("search_issues"))
+                .andExpect(jsonPath("$.evidence[0]").value("no duplicate found"));
+    }
+
+    @Test
+    void agentEndpointRejectsBlankTitle() throws Exception {
+        mvc.perform(post("/api/triage/agent")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"  \"}"))
+                .andExpect(status().isBadRequest());
     }
 
     @Test

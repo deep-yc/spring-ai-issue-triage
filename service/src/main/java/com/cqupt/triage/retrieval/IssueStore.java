@@ -11,7 +11,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 /** 启动时把 jsonl 读进内存。3027 条 issue 约 30 MB，常驻没问题。 */
 @Component
@@ -20,10 +23,18 @@ public class IssueStore {
     private final List<Issue> issues;
     private final List<Issue> fewShot;
 
+    /** Agent 的 get_issue 要按编号取原文，线性扫 3027 条×每步一次不值得。 */
+    private final Map<Long, Issue> byNumber;
+
     public IssueStore(DataProperties props, ObjectMapper mapper) throws IOException {
         this.issues = load(Path.of(props.issuesPath()), mapper);
         this.fewShot = load(Path.of(props.fewshotPath()), mapper);
         issues.sort(Comparator.comparing(Issue::createdAt));
+        Map<Long, Issue> index = new HashMap<>(issues.size() * 2);
+        for (Issue issue : issues) {
+            index.putIfAbsent(issue.number(), issue);
+        }
+        this.byNumber = Map.copyOf(index);
     }
 
     private List<Issue> load(Path path, ObjectMapper mapper) throws IOException {
@@ -51,5 +62,9 @@ public class IssueStore {
 
     public List<Issue> fewShot() {
         return fewShot;
+    }
+
+    public Optional<Issue> byNumber(long number) {
+        return Optional.ofNullable(byNumber.get(number));
     }
 }

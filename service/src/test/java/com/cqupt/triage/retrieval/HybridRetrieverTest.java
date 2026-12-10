@@ -66,6 +66,19 @@ class HybridRetrieverTest {
     }
 
     @Test
+    void searchExcludingDropsTheTargetItself() {
+        HybridRetriever r = retriever(false);
+        List<SimilarIssue> all = r.search("Ollama chat model read timeout", "Ollama chat model read timeout", 3, -1);
+        assertEquals(1, all.get(0).number(), "不排除时 top-1 就是它自己 —— 评测集不做排除就会这样");
+
+        // 这个 query 同时命中 1 号和 2 号，排除 1 号后应该还有命中
+        List<SimilarIssue> excluding = r.searchExcluding(
+                "ollama timeout vector store", "ollama timeout vector store", 3, java.util.Set.of(1L));
+        assertFalse(excluding.stream().anyMatch(s -> s.number() == 1), "自己必须被排除");
+        assertFalse(excluding.isEmpty(), "还有其他匹配文档时不该返回空");
+    }
+
+    @Test
     void reportsModeHonestly() {
         assertEquals(HybridRetriever.Mode.HYBRID, retriever(true).mode());
         assertEquals(HybridRetriever.Mode.BM25, retriever(false).mode());
