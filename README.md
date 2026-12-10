@@ -313,6 +313,49 @@ curl -X POST localhost:8080/api/triage/agent -H 'Content-Type: application/json'
 **剩下的问题也很清楚**：v4 里 `triage_now` 仍占有结论样本的 89%（129/145），动作几乎没有区分度。
 所以这套东西现在的定位是 **「候选 + 一条可粘贴的回复 + 可回放的 trace」**，不是决策器。
 
+### MCP server（只读）
+
+同一套检索也以 MCP server 暴露，Claude Desktop / Cursor 这类客户端可以直接调用：
+
+```bash
+java -jar service/target/triage-service-0.1.0.jar --mcp
+```
+
+- **传输**：stdio，一行一条 JSON-RPC 2.0（协议版本 `2024-11-05`）
+- **方法**：`initialize` / `tools/list` / `tools/call` / `ping`
+- **工具**：`search_issues`、`get_issue` —— **只有读，没有写**。一个能关 issue 的 MCP server
+  等于把自动误关的风险交给任何接入它的客户端（这正是砍掉 `close_duplicate` 的原因，
+  见 [reports/action_eval.md](reports/action_eval.md)）
+- **stdout 只输出协议 JSON**：Spring 与 Logback 的日志在启动前就被整体改道到 stderr。
+  混进一行日志，客户端就会解析失败 —— 这是 MCP stdio 最常见的坑
+
+Claude Desktop 配置（`claude_desktop_config.json`）：
+
+```json
+{
+  "mcpServers": {
+    "issue-triage": {
+      "command": "java",
+      "args": ["-jar", "D:/path/to/triage-service-0.1.0.jar", "--mcp"],
+      "env": {
+        "TRIAGE_ISSUES": "D:/path/to/data/issues.jsonl",
+        "TRIAGE_FEWSHOT": "D:/path/to/data/fewshot_v1.jsonl"
+      }
+    }
+  }
+}
+```
+
+> 客户端的工作目录不是项目根目录，所以**语料路径必须写绝对路径**，否则启动即报
+> `Data file not found`。
+
+冒烟（不需要 key、不需要起容器）：
+
+```bash
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' \
+  | java -jar service/target/triage-service-0.1.0.jar --mcp
+```
+
 ### 复现这份评测
 
 上面每一张表都能从零跑出来（146 条、约 20 分钟、几块钱）：
@@ -551,6 +594,8 @@ python scripts/find_contrib.py --validate 8
   默认只升级「标签失败 / 检索空 / 疑似重复」三类的样本；新增 35 个测试（85 → 120），
   `POST /api/triage` 行为不变；四轮评测：**标签持平、`close_duplicate` 已移除、可用结论 145/146**（见
   [reports/agent_eval.md](reports/agent_eval.md) 与 [reports/action_eval.md](reports/action_eval.md)）
+- MCP server（2026-12）：`--mcp` 启动 stdio 版 JSON-RPC 服务，暴露 `search_issues` / `get_issue`
+  两个只读工具（`initialize` / `tools/list` / `tools/call`），日志改道 stderr；新增 9 个测试（120 → 129）
 
 **明确未做（不是遗漏）**
 

@@ -207,8 +207,8 @@ public class TriageTools {
         }
     }
 
-    /** 只取四类业务标签；没有就返回空串，不拿流程标签冒充类型。 */
-    static String typeLabel(Issue issue) {
+    /** 只取四类业务标签；没有就返回空串，不拿流程标签冒充类型。MCP 侧复用同一套规则。 */
+    public static String typeLabel(Issue issue) {
         for (String l : issue.labels()) {
             if (TYPE_LABELS.contains(l)) {
                 return l;
